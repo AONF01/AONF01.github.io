@@ -554,9 +554,10 @@
       var mode = $("#kl-mode", root).value;
       var years = Math.max(0.5, val($("#kl-years", root), 30));
       var months = Math.round(years * 12);
+      var principal = val($("#kl-principal", root), 300000000);
 
       var res = C.krLoan({
-        principal: val($("#kl-principal", root), 300000000),
+        principal: principal,
         annualRatePct: val($("#kl-rate", root), 4.5),
         months: months,
         mode: mode
