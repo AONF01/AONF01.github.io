@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Compound Interest & Retirement Calculator (2026) | PayCalc</title>
+<meta name="description" content="Project savings growth with monthly contributions, any compounding frequency and an inflation-adjusted real value. Free compound interest and retirement calculator." />
+<link rel="canonical" href="https://aonf01.github.io/en/compound-interest-calculator.html" />
+<link rel="alternate" hreflang="en" href="https://aonf01.github.io/en/compound-interest-calculator.html" />
+<link rel="alternate" hreflang="ko" href="https://aonf01.github.io/ko/interest-calculator.html" />
+<link rel="alternate" hreflang="x-default" href="https://aonf01.github.io/en/compound-interest-calculator.html" />
+<meta name="google-adsense-account" content="ca-pub-1311619608444698" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0f766e" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="PayCalc" />
+<meta property="og:title" content="Compound Interest & Retirement Calculator (2026) | PayCalc" />
+<meta property="og:description" content="Project savings growth with monthly contributions, any compounding frequency and an inflation-adjusted real value. Free compound interest and retirement calculator." />
+<meta property="og:url" content="https://aonf01.github.io/en/compound-interest-calculator.html" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/style.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Compound Interest & Retirement Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","url":"https://aonf01.github.io/en/compound-interest-calculator.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compound interest projection with monthly contributions and inflation adjustment."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PayCalc","item":"https://aonf01.github.io/en/"},{"@type":"ListItem","position":2,"name":"Compound Interest Calculator"}]}]}</script>
+<script src="/assets/js/calc.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1311619608444698" crossorigin="anonymous"></script>
+</head>
+<body class="page-tool">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/en/index.html" aria-label="PayCalc home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text"><strong>PayCalc</strong><small>Salary, tax & finance calculators</small></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Menu">
+      <a href="/en/salary-calculator.html">Salary</a>
+      <a href="/en/compound-interest-calculator.html" class="is-active">Compound Interest</a>
+      <a href="/en/freelance-tax-calculator.html">Freelance Tax</a>
+      <a href="/en/loan-calculator.html">Loan</a>
+      <a href="/en/guides.html">Guides</a>
+      <a href="/en/about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="/ko/interest-calculator.html" title="View this page in Korean" hreflang="ko">한국어</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <div class="tool-page-head">
+    <p class="crumb"><a href="/en/index.html">PayCalc</a> / Compound interest</p>
+    <h1>Compound Interest &amp; Retirement Calculator</h1>
+    <p class="lead">Start with a balance, add money every month, and watch the curve bend. This calculator compounds month by month, so it handles a lump sum, recurring contributions, monthly or annual compounding and deposits made at the start or the end of each month — and it shows what the total is worth after inflation, which is the number that matters for retirement planning.</p>
+  </div>
+
+  <section id="calc-compound" aria-label="Compound interest calculator">
+    <div class="calc">
+      <form class="panel" onsubmit="return false">
+        <div class="panel-head"><h2>Your plan</h2><span class="hint">USD</span></div>
+        <div class="field">
+          <label for="ci-principal">Starting balance</label>
+          <div class="input-wrap"><span class="prefix">$</span>
+            <input type="number" id="ci-principal" inputmode="decimal" min="0" step="100" value="10000" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="ci-monthly">Monthly contribution</label>
+          <div class="input-wrap"><span class="prefix">$</span>
+            <input type="number" id="ci-monthly" inputmode="decimal" min="0" step="50" value="500" />
+          </div>
+          <span class="sub">What you add each month, before any employer match</span>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="ci-rate">Annual return</label>
+            <div class="input-wrap">
+              <input type="number" id="ci-rate" inputmode="decimal" min="-20" max="30" step="0.1" value="7" />
+              <span class="suffix">%</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="ci-years">Years</label>
+            <input type="number" id="ci-years" inputmode="numeric" min="0" max="70" step="1" value="25" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="ci-freq">Compounding</label>
+            <select id="ci-freq">
+              <option value="12" selected>Monthly</option>
+              <option value="4">Quarterly</option>
+              <option value="1">Annually</option>
+              <option value="365">Daily</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ci-timing">Contribution timing</label>
+            <select id="ci-timing">
+              <option value="end" selected>End of month</option>
+              <option value="begin">Start of month</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="ci-inflation">Expected inflation</label>
+          <div class="input-wrap">
+            <input type="number" id="ci-inflation" inputmode="decimal" min="0" max="15" step="0.1" value="2.5" />
+            <span class="suffix">%</span>
+          </div>
+          <span class="sub">Used for the real (today's-money) value; 0 to ignore</span>
+        </div>
+        <p class="assume">Returns are applied as a constant nominal annual rate. Real portfolios are not this smooth — the point of the projection is the shape of the curve, not a promise of a balance.</p>
+      </form>
+
+      <div class="panel panel--result">
+        <div class="result-hero">
+          <div class="k">Balance after <span id="ci-out-years">25</span> years</div>
+          <div class="v" id="ci-out-fv">$462,290</div>
+          <div class="s">Nominal value, before tax on withdrawals</div>
+          <div class="result-split">
+            <div>You contributed<b id="ci-out-contrib">$160,000</b></div>
+            <div>Interest earned<b id="ci-out-interest">$302,290</b></div>
+            <div>In today's money<b id="ci-out-real">$249,355</b></div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="k">Effective annual rate</div><div class="v" id="ci-out-ear">7.23%</div></div>
+          <div class="stat"><div class="k">Money multiple</div><div class="v" id="ci-out-multiple">2.89x</div></div>
+        </div>
+        <div class="chart-box">
+          <canvas id="compound-chart" data-height="210" role="img" aria-label="Balance and contributions over time"></canvas>
+          <div class="chart-legend">
+            <span><i style="background:#0f766e"></i>Balance</span>
+            <span><i style="background:#94a3b8"></i>Money you put in</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <div class="panel-head"><h3>Year by year</h3><span class="hint">Long projections show every 2nd or 5th year</span></div>
+      <div class="table-scroll">
+        <table class="data" id="compound-table">
+          <thead><tr><th>Year</th><th>Contributed</th><th>Interest</th><th>Balance</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose section">
+    <h2>The compound interest formula, and why this calculator iterates instead</h2>
+    <p>The textbook formula for a lump sum is simple:</p>
+    <div class="formula">A = P × (1 + r/n)<span>^(n·t)</span>
+A = final amount · P = principal · r = annual rate · n = compounds per year · t = years</div>
+    <p>Add a monthly contribution and the closed form becomes awkward, because each deposit starts compounding on a different date. The future value of an annuity formula handles equal deposits at period end:</p>
+    <div class="formula">FV = P × (1 + r/n)<span>^(n·t)</span> + PMT × [ ((1 + i)<span>^(12t)</span> − 1) / i ]
+i = monthly rate implied by the nominal rate and compounding frequency</div>
+    <p>That works for a constant deposit. It does not work when you change the deposit, switch from end-of-month to start-of-month, or want a year-by-year table. So this calculator does the arithmetic the way a bank account would: 300 months, one at a time, each month multiplying the balance by (1 + monthly rate) and then adding or subtracting the contribution. The result matches the closed form to the cent when the assumptions are the same, and transparency is easier to audit than a long formula.</p>
+    <p>The monthly rate comes from the annual rate and the compounding frequency rather than being r/12 unconditionally. At 7% compounded annually, the monthly equivalent is (1.07)<sup>1/12</sup> − 1 = 0.565%, not 0.583%. That difference is worth about $16,500 on a 25-year projection with these inputs.</p>
+
+    <h2>Worked example: $10,000 now, $500 a month, 7% for 25 years</h2>
+    <ul>
+      <li>You put in $10,000 + ($500 × 300 months) = <strong>$160,000</strong></li>
+      <li>The balance reaches <strong>$462,290</strong> at the end of year 25</li>
+      <li>Interest does <strong>$302,290</strong> of the work — about 65 cents of every dollar in the final balance</li>
+      <li>At 2.5% inflation, that balance buys what <strong>$249,355</strong> buys today</li>
+    </ul>
+    <p>Two things flip in that example. First, the contributions dominate early and interest dominates late: in year 5 the balance is still mostly deposits, by year 20 the growth is larger than the deposits. Second, the inflation adjustment is not a rounding detail — it removes roughly 46% of the headline number over 25 years.</p>
+    <table>
+      <thead><tr><th>Year</th><th>Contributed</th><th>Interest</th><th>Balance</th></tr></thead>
+      <tbody>
+        <tr><td>5</td><td>$40,000</td><td>$9,973</td><td>$49,973</td></tr>
+        <tr><td>10</td><td>$70,000</td><td>$36,639</td><td>$106,639</td></tr>
+        <tr><td>15</td><td>$100,000</td><td>$86,971</td><td>$186,971</td></tr>
+        <tr><td>20</td><td>$130,000</td><td>$170,851</td><td>$300,851</td></tr>
+        <tr><td>25</td><td>$160,000</td><td>$302,290</td><td>$462,290</td></tr>
+      </tbody>
+    </table>
+
+    <h2>What the settings actually change</h2>
+    <h3>Compounding frequency</h3>
+    <p>More frequent compounding raises the effective annual rate, but the effect is small and shrinking. At a 7% nominal rate the effective rate is 7.00% annually, 7.19% quarterly, 7.23% monthly and 7.25% daily. Going from annual to monthly on the example above adds about $16,500 over 25 years; going from monthly to daily adds about $1,550. Monthly is the meaningful step; beyond that, frequency is a rounding detail.</p>
+    <h3>Start versus end of month</h3>
+    <p>Contributing at the start of each month gives every deposit one extra month of growth. On a 25-year, $500-a-month plan at 7% that is worth about $2,360 — a real number, but smaller than the effect of contributing $50 more each month.</p>
+    <h3>The rate assumption</h3>
+    <p>A 7% nominal return is a common long-run assumption for a mostly-equity portfolio, historically closer to 10% before inflation and fees and closer to 5–6% after. Testing 5% instead of 7% on the same plan drops the 25-year balance from $462,290 to $332,568. That spread is the honest uncertainty in any retirement projection.</p>
+
+    <h2>Fees: the quiet subtraction</h2>
+    <p>A 1% annual fee does not cost 1% of the balance; it costs 1% of the balance every year, compounded. On a $10,000 lump sum left alone for 30 years, 7% grows to $76,123 and 6% grows to $57,435 — the fee takes 24.5% of the final balance. Model it by lowering the return field by the fee, for example 7% gross becomes 6% net.</p>
+    <blockquote><p><strong>Useful shortcut — the rule of 72.</strong> Divide 72 by the annual return to get the doubling time: at 6%, money doubles in about 12 years; at 9%, in 8. It is accurate to within a few months for rates between 5% and 12%.</p></blockquote>
+
+    <h2>Using this for retirement planning</h2>
+    <ol>
+      <li><strong>Project the accumulation phase</strong> with your current balance, monthly saving and a conservative return.</li>
+      <li><strong>Add the employer match</strong> to the monthly contribution — it is part of your saving and belongs in the projection.</li>
+      <li><strong>Subtract fees</strong> from the return before you project; that is the number you actually keep.</li>
+      <li><strong>Compare the result with a target</strong> — commonly 25 times annual spending, or the 4% rule in reverse — and see how much more per month closes the gap.</li>
+      <li><strong>Re-run it in today's money.</strong> A $2 million balance in 35 years is not $2 million of spending power.</li>
+    </ol>
+    <p>Taxes on withdrawals are outside this model. Traditional accounts are taxed as ordinary income when withdrawn; Roth accounts were taxed on the way in. Either way, the compounding mechanics are the same.</p>
+
+    <h2>Frequently asked questions</h2>
+    <details class="faq"><summary>Should I use a nominal or a real return?</summary>
+      <div class="faq-body"><p>Pick one and stay consistent. Either enter the nominal return (say 7%) and read the inflation-adjusted number, or enter the real return (7% − 2.5% ≈ 4.5%) and set inflation to 0. Mixing them double-counts inflation.</p></div>
+    </details>
+    <details class="faq"><summary>Why does my bank's calculator give a slightly different number?</summary>
+      <div class="faq-body"><p>Usually compounding frequency or contribution timing. A bank quoting 7% compounded annually applies 1.07 once a year; this calculator spreads that rate across months. Differences also appear when a calculator assumes deposits happen on the first day of the period.</p></div>
+    </details>
+    <details class="faq"><summary>Does this include tax on interest?</summary>
+      <div class="faq-body"><p>No. It projects pre-tax growth. For taxable accounts, either lower the return to reflect tax drag or subtract the tax separately. For Korean interest income, the Korean section has a calculator that applies the 15.4% withholding rate directly.</p></div>
+    </details>
+    <details class="faq"><summary>What if I want to increase my contribution each year?</summary>
+      <div class="faq-body"><p>Not a field on this form. Run two scenarios and compare, or use the yearly table to see where the curve is steepest. Most people do better setting a realistic constant amount than an optimistic rising one.</p></div>
+    </details>
+    <details class="faq"><summary>How long until the interest exceeds what I put in?</summary>
+      <div class="faq-body"><p>At 7% with $10,000 to start and $500 a month, interest overtakes total contributions in year 17. Earlier contributions move that crossover left; later ones barely move it at all.</p></div>
+    </details>
+    <details class="faq"><summary>Is a 7% return realistic?</summary>
+      <div class="faq-body"><p>Over multi-decade periods, broad equity indices have returned roughly 7% nominal after inflation historically depending on the market and period measured, and bond-heavy portfolios have returned less. Use it as a planning case, not a guarantee, and stress test at 4–5%.</p></div>
+    </details>
+
+    <div class="cta-box">
+      <h2>Turning a balance into income</h2>
+      <p>Once you have a projected balance, check what a mortgage or loan payment would cost against the same monthly budget.</p>
+      <a class="btn" href="/en/loan-calculator.html">Open the loan calculator</a>
+    </div>
+
+    <h2>Related calculators</h2>
+    <div class="grid grid-3">
+      <a class="card card-link" href="/en/salary-calculator.html"><h3>Salary &amp; hourly</h3><p>Know what you can afford to contribute.</p></a>
+      <a class="card card-link" href="/en/freelance-tax-calculator.html"><h3>Freelance rate &amp; tax</h3><p>Irregular income makes the monthly amount harder to set.</p></a>
+      <a class="card card-link" href="/en/loan-calculator.html"><h3>Loan &amp; mortgage</h3><p>Compare a loan payment with a savings plan.</p></a>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand--footer" href="/en/index.html">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+        <strong>PayCalc</strong>
+      </a>
+      <p class="footer-note">Salary, tax & finance calculators</p>
+      <p class="footer-lang"><a href="/en/index.html" hreflang="en">English</a> · <a href="/ko/index.html" hreflang="ko">한국어</a></p>
+    </div>
+    <div class="footer-col"><h2>Calculators</h2><ul>
+<li><a href="/en/salary-calculator.html">Salary & Hourly to Annual</a></li>
+<li><a href="/en/compound-interest-calculator.html">Compound Interest & Retirement</a></li>
+<li><a href="/en/freelance-tax-calculator.html">Freelance Tax & Rate</a></li>
+<li><a href="/en/loan-calculator.html">Loan & Mortgage Payment</a></li>
+</ul></div>
+    <div class="footer-col"><h2>Guides</h2><ul>
+<li><a href="/en/guides/hourly-vs-salary.html">Hourly vs. annual pay</a></li>
+<li><a href="/en/guides/compound-interest-explained.html">How compound interest works</a></li>
+<li><a href="/en/guides/freelance-taxes-guide.html">Freelance taxes & rates</a></li>
+<li><a href="/en/guides/mortgage-amortization.html">Mortgage amortization</a></li>
+</ul></div>
+    <div class="footer-col"><h2>Site</h2><ul>
+<li><a href="/en/about.html">About</a></li>
+<li><a href="/en/contact.html">Contact</a></li>
+<li><a href="/en/privacy.html">Privacy Policy</a></li>
+<li><a href="/en/terms.html">Terms & Disclaimer</a></li>
+</ul></div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p class="disclaimer"><strong>Disclaimer</strong> PayCalc provides free estimates for planning and education. Results are not tax, legal, investment, or financial advice. Figures depend on rules that change and on details we do not collect; confirm important decisions with a qualified professional or the official source.</p>
+    <p class="copyright">© 2026 PayCalc. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

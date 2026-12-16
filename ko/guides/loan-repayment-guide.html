@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>원리금균등 vs 원금균등, 무엇이 다른가 | PayCalc</title>
+<meta name="description" content="같은 금리·같은 기간에도 상환 방식에 따라 총 이자가 수천만 원 달라지는 이유와, 첫 달 부담·총 이자·DSR을 기준으로 방식을 고르는 방법을 설명합니다." />
+<link rel="canonical" href="https://aonf01.github.io/ko/guides/loan-repayment-guide.html" />
+<link rel="alternate" hreflang="ko" href="https://aonf01.github.io/ko/guides/loan-repayment-guide.html" />
+<link rel="alternate" hreflang="en" href="https://aonf01.github.io/en/guides/mortgage-amortization.html" />
+<link rel="alternate" hreflang="x-default" href="https://aonf01.github.io/ko/guides/loan-repayment-guide.html" />
+<meta name="google-adsense-account" content="ca-pub-1311619608444698" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0f766e" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="PayCalc" />
+<meta property="og:title" content="원리금균등 vs 원금균등, 무엇이 다른가 | PayCalc" />
+<meta property="og:description" content="같은 금리·같은 기간에도 상환 방식에 따라 총 이자가 수천만 원 달라지는 이유와, 첫 달 부담·총 이자·DSR을 기준으로 방식을 고르는 방법을 설명합니다." />
+<meta property="og:url" content="https://aonf01.github.io/ko/guides/loan-repayment-guide.html" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/style.css" />
+<script src="/assets/js/app.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1311619608444698" crossorigin="anonymous"></script>
+</head>
+<body class="page-guide">
+
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ko/index.html" aria-label="PayCalc home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text"><strong>PayCalc</strong><small>연봉·세금·금융 계산기</small></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="메뉴">
+      <a href="/ko/salary-calculator.html">연봉 실수령액</a>
+      <a href="/ko/interest-calculator.html">이자 계산</a>
+      <a href="/ko/freelance-tax-calculator.html">프리랜서 세금</a>
+      <a href="/ko/loan-calculator.html">대출 상환</a>
+      <a href="/ko/guides.html" class="is-active">가이드</a>
+      <a href="/ko/about.html">소개</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="/en/guides/mortgage-amortization.html" title="View this page in English" hreflang="en">English</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">메뉴</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <article class="prose" style="padding-top:34px">
+    <p class="crumb"><a href="/ko/index.html">페이캘크</a> / <a href="/ko/guides.html">가이드</a> / 대출</p>
+    <header class="article-header" style="padding-top:0">
+      <h1>원리금균등 vs 원금균등</h1>
+      <p class="article-meta"><span>대출</span><span>2026년 12월 16일 업데이트</span><span>8분</span></p>
+      <p class="lead" style="color:var(--muted);font-size:1.06rem">대출 상담에서 "원리금균등으로 하시겠어요, 원금균등으로 하시겠어요"라는 질문을 받으면 대부분 첫 번째를 고릅니다. 매달 나가는 금액이 같아서 편하기 때문입니다. 그런데 3억 원 30년 대출에서 이 선택은 총 이자 4,400만 원의 차이를 만듭니다. 두 방식이 무엇을 바꾸는지 정확히 이해하고 고르는 것이 좋습니다.</p>
+    </header>
+
+    <h2>세 가지 방식을 한눈에</h2>
+    <table>
+      <thead><tr><th>방식</th><th>매달 내는 돈</th><th>총 이자 (3억·4.5%·30년)</th><th>적합한 경우</th></tr></thead>
+      <tbody>
+        <tr><td>원리금균등</td><td>1,520,056원 (고정)</td><td>247,220,135원</td><td>월 예산을 일정하게 유지하고 싶을 때</td></tr>
+        <tr><td>원금균등</td><td>1,958,333원 → 약 836,000원</td><td>203,062,500원</td><td>초기 소득이 넉넉하고 총 이자를 줄이고 싶을 때</td></tr>
+        <tr><td>만기일시</td><td>1,125,000원 (이자만)</td><td>405,000,000원</td><td>만기에 다른 자금으로 상환할 계획이 있을 때</td></tr>
+      </tbody>
+    </table>
+    <p>원리금균등과 원금균등의 차이는 <strong>원금을 얼마나 빨리 갚는가</strong>입니다. 원금이 빨리 줄면 이자가 붙는 대상이 줄어들고, 총 이자가 줄어듭니다. 반대로 원금을 늦게 갚으면 그만큼 이자를 더 냅니다. 만기일시는 원금을 마지막까지 갚지 않으므로 이자가 가장 많습니다.</p>
+
+    <h2>원리금균등: 왜 초반에 이자만 내는 것처럼 보이나</h2>
+    <p>원리금균등은 매달 같은 금액을 내도록 계산된 방식입니다. 첫 달 상환액 1,520,056원 중 이자는 1,125,000원(3억 × 4.5% ÷ 12)이고, 원금은 395,056원만 줄어듭니다. 즉 첫 달 상환액의 <strong>74%가 이자</strong>입니다.</p>
+    <p>시간이 지나면서 잔액이 줄어 이자가 줄고, 그만큼 원금 상환분이 늘어납니다. 하지만 3억 원이 1억 5천만 원으로 줄어드는 시점은 237개월, 즉 <strong>20년 가까이 지나서</strong>입니다. 30년 동안 이자를 2억 4,722만 원 내는 이유가 여기에 있습니다.</p>
+    <div class="formula">월 상환액 = 원금 × r × (1+r)<span>^n</span> ÷ [(1+r)<span>^n</span> − 1]
+r = 연금리 ÷ 12,  n = 개월 수</div>
+
+    <h2>원금균등: 총 이자를 줄이는 대신 초반 부담이 크다</h2>
+    <p>원금균등은 원금을 기간으로 똑같이 나눠 매달 갚습니다. 3억 원 ÷ 360개월 = 833,333원이 매달 고정 원금이고, 여기에 남은 잔액의 이자가 붙습니다. 첫 달 1,958,333원에서 시작해 마지막 달에는 836,000원까지 줄어듭니다.</p>
+    <p>첫 달 부담이 원리금균등보다 44만 원 많지만, 원금이 꾸준히 줄어 이자가 빠르게 감소합니다. 총 이자는 2억 306만 원으로 4,400만 원 적습니다. 30년 동안 매달 44만 원을 더 낼 수 있다면, 그 차이는 확정된 4,400만 원의 절약입니다.</p>
+
+    <h2>무엇을 기준으로 고를까</h2>
+    <ol>
+      <li><strong>월 현금흐름</strong>: 첫 5년의 지출 계획이 핵심입니다. 육아, 이직, 사업 준비 등으로 지출이 몰린다면 원리금균등이 안전합니다.</li>
+      <li><strong>DSR(총부채원리금상환비율)</strong>: 은행은 첫해 원리금상환액을 연소득으로 나눠 한도를 정합니다. 원금균등은 첫해 상환액이 커서 같은 소득으로도 한도가 더 낮게 나올 수 있습니다.</li>
+      <li><strong>중도상환 계획</strong>: 5년 안에 목돈이 생길 가능성이 있다면 원리금균등이 유리합니다. 초반 원금 상환이 적어 목돈을 다른 곳에 쓸 여력이 생기기 때문입니다.</li>
+      <li><strong>금리 수준</strong>: 금리가 높을수록 원금을 빨리 갚는 것이 유리합니다. 4.5%와 2.5%에서는 원금균등의 이점 크기가 다릅니다.</li>
+      <li><strong>투자 수익률</strong>: 대출 금리보다 확실하게 높은 수익을 낼 수 있다면, 원금을 늦게 갚고 그 돈을 투자하는 것이 합리적일 수 있습니다. 다만 '확실하게'가 조건입니다.</li>
+    </ol>
+    <blockquote><p>실무 팁: 원리금균등으로 실행한 뒤 <strong>매달 원금을 추가로 갚는</strong> 방법이 있습니다. 중도상환수수료가 면제되는 시점(보통 3년 후)부터 원금을 더 갚으면, 상환 방식은 그대로 두고 총 이자를 줄일 수 있습니다.</p></blockquote>
+
+    <h2>금리가 오르면 어떻게 되나</h2>
+    <p>변동금리 대출이라면 상환 방식보다 금리 변동이 더 큰 영향을 줍니다. 3억 원 30년 원리금균등 기준으로:</p>
+    <table>
+      <thead><tr><th>금리</th><th>월 상환액</th><th>총 이자</th></tr></thead>
+      <tbody>
+        <tr><td>3.5%</td><td>1,347,134원</td><td>184,968,263원</td></tr>
+        <tr><td>4.5%</td><td>1,520,056원</td><td>247,220,135원</td></tr>
+        <tr><td>5.5%</td><td>1,703,367원</td><td>313,212,121원</td></tr>
+      </tbody>
+    </table>
+    <p>금리 1%포인트 차이가 월 18만 원, 총 이자 6,200만~6,600만 원의 차이를 만듭니다. 그래서 대출을 받을 때는 상환 방식보다 <strong>금리를 0.1%포인트라도 낮추는 것</strong>이 먼저입니다. 금리 인하요구권(승진·이직·소득 증가 시), 주거래 은행 우대금리, 보증서 담보 대출 등을 함께 확인하세요.</p>
+
+    <h2>계산할 때 빠뜨리기 쉬운 것</h2>
+    <ul>
+      <li><strong>거치기간</strong>: 1~2년 거치 후 상환하는 상품은 거치기간에 이자만 내고, 이후 상환액이 커집니다.</li>
+      <li><strong>부대비용</strong>: 인지세, 근저당 설정비, 감정평가비, 보증료는 총 비용에 포함해 비교해야 합니다.</li>
+      <li><strong>중도상환수수료</strong>: 보통 3년 이내 상환 시 잔액의 0.7~1.4%입니다.</li>
+      <li><strong>일수 계산</strong>: 은행은 월별 일수를 반영해 계산하므로 원 단위에서 차이가 날 수 있습니다.</li>
+    </ul>
+
+    <h2>자주 묻는 질문</h2>
+    <details class="faq"><summary>결국 어느 쪽이 유리한가요?</summary>
+      <div class="faq-body"><p>총 이자만 보면 원금균등, 월 부담의 안정성은 원리금균등입니다. 3억 원 30년 기준 차액은 4,400만 원입니다. 그 돈을 다른 곳에 투자해 대출 금리(4.5%)보다 높은 수익을 꾸준히 낼 자신이 없다면, 원금균등이 합리적인 선택입니다.</p></div>
+    </details>
+    <details class="faq"><summary>원리금균등에서 원금을 더 갚으면 어떻게 되나요?</summary>
+      <div class="faq-body"><p>기간이 줄어듭니다. 매달 추가로 원금을 갚으면 그만큼 이자가 줄어들어 만기가 앞당겨집니다. 3억 원 30년 4.5%에서 매달 20만 원을 더 갚으면 약 6년 4개월(76개월) 빨리 끝나고, 총 이자가 약 5,944만 원 줄어듭니다. 은행에 '원금 상환'으로 요청해야 다음 달 이자가 줄어듭니다.</p></div>
+    </details>
+    <details class="faq"><summary>만기일시는 어떤 경우에 쓰나요?</summary>
+      <div class="faq-body"><p>전세자금대출이나 단기 사업자금처럼 만기에 다른 자금으로 갚을 계획이 명확할 때입니다. 총 이자가 가장 많으므로 장기 주택담보대출에는 거의 쓰이지 않습니다.</p></div>
+    </details>
+    <details class="faq"><summary>상환 방식을 중간에 바꿀 수 있나요?</summary>
+      <div class="faq-body"><p>은행과 상품에 따라 가능합니다. 다만 변경 수수료가 붙거나 재심사가 필요할 수 있어, 처음 선택이 중요합니다. 실행 전에 두 방식의 첫 달 상환액과 총 이자를 모두 확인하세요.</p></div>
+    </details>
+    <details class="faq"><summary>DSR은 어떻게 계산되나요?</summary>
+      <div class="faq-body"><p>모든 대출의 연간 원리금상환액을 연소득으로 나눈 비율입니다. 은행별로 기준이 다르지만 스트레스 DSR이 적용되면 변동금리에 가산금리를 붙여 계산해 한도가 줄어듭니다. 원금균등은 첫해 상환액이 커서 DSR이 높게 나올 수 있습니다.</p></div>
+    </details>
+
+    <div class="cta-box">
+      <h2>세 가지 방식을 직접 비교해 보세요</h2>
+      <p>금액과 금리, 기간을 넣고 상환 방식을 바꾸면 첫 달 상환액과 총 이자가 즉시 바뀝니다.</p>
+      <a class="btn" href="/ko/loan-calculator.html">대출 계산기 열기</a>
+    </div>
+
+    <h2>이어 읽기</h2>
+    <div class="grid grid-3">
+      <a class="card card-link" href="/ko/guides/compound-interest-guide.html"><h3>복리 이자</h3><p>대출과 예금의 같은 원리.</p></a>
+      <a class="card card-link" href="/ko/guides/net-salary-guide.html"><h3>실수령액</h3><p>월 상환액이 감당 가능한지.</p></a>
+      <a class="card card-link" href="/ko/interest-calculator.html"><h3>예·적금 이자</h3><p>중도상환과 저축의 비교.</p></a>
+    </div>
+  </article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand--footer" href="/ko/index.html">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+        <strong>PayCalc</strong>
+      </a>
+      <p class="footer-note">연봉·세금·금융 계산기</p>
+      <p class="footer-lang"><a href="/en/index.html" hreflang="en">English</a> · <a href="/ko/index.html" hreflang="ko">한국어</a></p>
+    </div>
+    <div class="footer-col"><h2>계산기</h2><ul>
+<li><a href="/ko/salary-calculator.html">2026 연봉·월급 실수령액</a></li>
+<li><a href="/ko/interest-calculator.html">복리·적금·예금 이자</a></li>
+<li><a href="/ko/freelance-tax-calculator.html">프리랜서 3.3%·종합소득세</a></li>
+<li><a href="/ko/loan-calculator.html">대출 원리금·원금균등</a></li>
+</ul></div>
+    <div class="footer-col"><h2>가이드</h2><ul>
+<li><a href="/ko/guides/net-salary-guide.html">실수령액은 어떻게 정해질까</a></li>
+<li><a href="/ko/guides/compound-interest-guide.html">복리와 적금 이자의 원리</a></li>
+<li><a href="/ko/guides/freelance-3-3-guide.html">3.3% 원천징수와 종합소득세</a></li>
+<li><a href="/ko/guides/loan-repayment-guide.html">원리금균등 vs 원금균등</a></li>
+</ul></div>
+    <div class="footer-col"><h2>사이트</h2><ul>
+<li><a href="/ko/about.html">소개</a></li>
+<li><a href="/ko/contact.html">문의</a></li>
+<li><a href="/ko/privacy.html">개인정보처리방침</a></li>
+<li><a href="/ko/terms.html">이용약관·면책</a></li>
+</ul></div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p class="disclaimer"><strong>면책 안내</strong> 페이캘크의 계산 결과는 계획과 학습을 돕기 위한 참고용 추정치입니다. 세무·법률·투자 자문이 아닙니다. 제도는 바뀌고, 계산기에 입력되지 않은 개인 사정이 결과를 바꿀 수 있으므로 중요한 결정은 전문가나 공식 자료로 확인하세요.</p>
+    <p class="copyright">© 2026 페이캘크(PayCalc). All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

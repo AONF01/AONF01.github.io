@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Freelance Tax & Contractor Rate Calculator (2026) | PayCalc</title>
+<meta name="description" content="Build an hourly and day rate from the income you need to keep, or estimate self-employment tax and federal income tax on 1099 income for 2026. Free calculator." />
+<link rel="canonical" href="https://aonf01.github.io/en/freelance-tax-calculator.html" />
+<link rel="alternate" hreflang="en" href="https://aonf01.github.io/en/freelance-tax-calculator.html" />
+<link rel="alternate" hreflang="ko" href="https://aonf01.github.io/ko/freelance-tax-calculator.html" />
+<link rel="alternate" hreflang="x-default" href="https://aonf01.github.io/en/freelance-tax-calculator.html" />
+<meta name="google-adsense-account" content="ca-pub-1311619608444698" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0f766e" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="PayCalc" />
+<meta property="og:title" content="Freelance Tax & Contractor Rate Calculator (2026) | PayCalc" />
+<meta property="og:description" content="Build an hourly and day rate from the income you need to keep, or estimate self-employment tax and federal income tax on 1099 income for 2026. Free calculator." />
+<meta property="og:url" content="https://aonf01.github.io/en/freelance-tax-calculator.html" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/style.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Freelance Tax & Contractor Rate Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","url":"https://aonf01.github.io/en/freelance-tax-calculator.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Freelance rate builder and 1099 self-employment tax estimator for 2026."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PayCalc","item":"https://aonf01.github.io/en/"},{"@type":"ListItem","position":2,"name":"Freelance Tax & Rate Calculator"}]}]}</script>
+<script src="/assets/js/calc.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1311619608444698" crossorigin="anonymous"></script>
+</head>
+<body class="page-tool">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/en/index.html" aria-label="PayCalc home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text"><strong>PayCalc</strong><small>Salary, tax & finance calculators</small></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Menu">
+      <a href="/en/salary-calculator.html">Salary</a>
+      <a href="/en/compound-interest-calculator.html">Compound Interest</a>
+      <a href="/en/freelance-tax-calculator.html" class="is-active">Freelance Tax</a>
+      <a href="/en/loan-calculator.html">Loan</a>
+      <a href="/en/guides.html">Guides</a>
+      <a href="/en/about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="/ko/freelance-tax-calculator.html" title="View this page in Korean" hreflang="ko">한국어</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <div class="tool-page-head">
+    <p class="crumb"><a href="/en/index.html">PayCalc</a> / Freelance tax &amp; rate</p>
+    <h1>Freelance / Contractor Tax &amp; Rate Calculator</h1>
+    <p class="lead">Two questions, two answers. <strong>Rate builder</strong> starts from the money you need to actually keep and works backwards to a gross income and an hourly rate. <strong>Take-home</strong> starts from a gross figure and shows what self-employment tax and federal income tax leave behind. Both use 2026 US rules: the $184,500 Social Security wage base, the 15.3% self-employment rate and the 2026 brackets with the $16,100 standard deduction.</p>
+  </div>
+
+  <section id="calc-freelance" aria-label="Freelance rate and tax calculator">
+    <div style="display:flex;gap:8px;margin:18px 0 0;flex-wrap:wrap">
+      <button class="btn" type="button" data-fr-tab="rate" aria-selected="true">Rate builder</button>
+      <button class="btn btn--ghost" type="button" data-fr-tab="take" aria-selected="false" style="border-color:var(--line-strong);color:var(--ink-soft)">Take-home on 1099 income</button>
+    </div>
+
+    <div class="calc" data-fr-panel="rate">
+      <form class="panel" onsubmit="return false">
+        <div class="panel-head"><h2>What you need to keep</h2><span class="hint">USD</span></div>
+        <div class="field">
+          <label for="fr-target">Target take-home pay</label>
+          <div class="input-wrap"><span class="prefix">$</span>
+            <input type="number" id="fr-target" inputmode="decimal" min="0" step="1000" value="90000" />
+          </div>
+          <span class="sub">What you want to be left with per year, after tax and business costs</span>
+        </div>
+        <div class="field">
+          <label for="fr-expenses">Business expenses per year</label>
+          <div class="input-wrap"><span class="prefix">$</span>
+            <input type="number" id="fr-expenses" inputmode="decimal" min="0" step="500" value="12000" />
+          </div>
+          <span class="sub">Software, insurance, equipment, accounting, coworking</span>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="fr-hours">Billable hours per week</label>
+            <input type="number" id="fr-hours" inputmode="decimal" min="1" max="80" step="1" value="25" />
+            <span class="sub">Billable, not hours at the desk</span>
+          </div>
+          <div class="field">
+            <label for="fr-weeks">Billable weeks per year</label>
+            <input type="number" id="fr-weeks" inputmode="decimal" min="1" max="52" step="1" value="48" />
+            <span class="sub">52 minus holiday, sick and admin weeks</span>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="fr-filing-rate">Filing status</label>
+            <select id="fr-filing-rate">
+              <option value="single" selected>Single</option>
+              <option value="mfj">Married filing jointly</option>
+              <option value="hoh">Head of household</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fr-state-rate">State income tax</label>
+            <div class="input-wrap">
+              <input type="number" id="fr-state-rate" inputmode="decimal" min="0" max="20" step="0.1" value="0" />
+              <span class="suffix">%</span>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div class="panel panel--result">
+        <div class="result-hero">
+          <div class="k">Hourly rate to charge</div>
+          <div class="v" id="fr-out-hourly">$113.39</div>
+          <div class="s">Across <span id="fr-out-hours">1,200</span> billable hours a year</div>
+          <div class="result-split">
+            <div>Day rate (8 billable hours)<b id="fr-out-day">$907.11</b></div>
+            <div>Gross revenue<b id="fr-out-gross">$136,066</b></div>
+            <div>Monthly gross<b id="fr-out-monthly">$11,339</b></div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="k">Tax you must reserve</div><div class="v" id="fr-out-tax">$34,066</div></div>
+          <div class="stat"><div class="k">Kept after tax</div><div class="v">$90,000</div></div>
+        </div>
+        <div class="note"><p>The gross figure is solved by bisection against the tax calculation — not by adding a flat markup — so the result lands on your target after the real progressive brackets and self-employment tax.</p></div>
+      </div>
+    </div>
+
+    <div class="calc" data-fr-panel="take" hidden>
+      <form class="panel" onsubmit="return false">
+        <div class="panel-head"><h2>Your 1099 income</h2><span class="hint">USD</span></div>
+        <div class="field">
+          <label for="fr-gross">Gross revenue per year</label>
+          <div class="input-wrap"><span class="prefix">$</span>
+            <input type="number" id="fr-gross" inputmode="decimal" min="0" step="1000" value="120000" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="fr-gross-expenses">Deductible business expenses</label>
+          <div class="input-wrap"><span class="prefix">$</span>
+            <input type="number" id="fr-gross-expenses" inputmode="decimal" min="0" step="500" value="15000" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="fr-filing">Filing status</label>
+            <select id="fr-filing">
+              <option value="single" selected>Single</option>
+              <option value="mfj">Married filing jointly</option>
+              <option value="hoh">Head of household</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fr-gross-state">State income tax</label>
+            <div class="input-wrap">
+              <input type="number" id="fr-gross-state" inputmode="decimal" min="0" max="20" step="0.1" value="0" />
+              <span class="suffix">%</span>
+            </div>
+          </div>
+        </div>
+        <p class="assume">Self-employment tax is 15.3% of 92.35% of net profit — 12.4% Social Security on profit up to $184,500 plus 2.9% Medicare with no cap. Half of it is deducted before income tax. The qualified business income deduction, additional Medicare tax and credits are not modelled.</p>
+      </form>
+
+      <div class="panel panel--result">
+        <div class="result-hero">
+          <div class="k">Take-home after tax</div>
+          <div class="v" id="fr-t-out-net">$77,526</div>
+          <div class="s">From $120,000 gross with $15,000 of expenses</div>
+          <div class="result-split">
+            <div>Per month<b id="fr-t-out-monthly">$6,460</b></div>
+            <div>Set aside each quarter<b id="fr-t-out-setaside">$6,869</b></div>
+            <div>Effective rate<b id="fr-t-out-eff">35.4%</b></div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="k">Self-employment tax</div><div class="v" id="fr-t-out-setax">$14,836</div></div>
+          <div class="stat"><div class="k">Federal income tax</div><div class="v" id="fr-t-out-fed">$12,638</div></div>
+          <div class="stat"><div class="k">State income tax</div><div class="v" id="fr-t-out-state">$0</div></div>
+          <div class="stat"><div class="k">Adjusted gross income</div><div class="v" id="fr-t-out-agI">$97,582</div></div>
+        </div>
+        <div class="bar-list" id="fr-bars"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose section">
+    <h2>Why a freelance rate is not "salary ÷ 2,080"</h2>
+    <p>An employee's hourly rate looks low because someone else pays half of FICA, provides equipment and software, funds paid leave and covers the hours that are not billable. A freelancer carries all of it, and the number that has to cover those costs is the rate, not the take-home pay. The gap is large: converting a $90,000 salary by dividing by 2,080 hours gives $43.27 an hour, while the same $90,000 of take-home requires <strong>$113.39</strong> an hour at 25 billable hours a week for 48 weeks.</p>
+    <p>Three forces create that gap:</p>
+    <ul>
+      <li><strong>Fewer billable hours.</strong> 25 × 48 = 1,200 hours, not 2,080. Sales, admin, invoicing, learning and holidays are real time and unbillable.</li>
+      <li><strong>Self-employment tax.</strong> 15.3% instead of the employee's 7.65%, offset partly by the deduction for half of it.</li>
+      <li><strong>Business expenses come out of revenue</strong> before any personal tax calculation — $12,000 in the example, and easily more once health insurance is included.</li>
+    </ul>
+
+    <h2>The self-employment tax, broken down</h2>
+    <div class="formula">SE tax = 15.3% × (net profit × 92.35%)
+Social Security part: 12.4% of profit up to $184,500 (2026)
+Medicare part: 2.9% of profit, no cap
+Deduction: half of the SE tax reduces adjusted gross income</div>
+    <p>The 92.35% factor exists because employees do not pay Social Security and Medicare on the employer's half of their contributions, so the self-employed get roughly the same base. Half of the resulting tax is then deductible, which is why the effective burden is closer to 14.1% of net profit than 15.3%.</p>
+    <p>In the take-home example, $120,000 of revenue minus $15,000 of expenses leaves $105,000 of net profit. The SE tax is $14,836. Half of it ($7,418) comes off before income tax, leaving $97,582 of AGI. After the $16,100 standard deduction, $81,482 is taxed at the 2026 brackets for a federal bill of $12,638. Take-home is $77,526 — 64.6% of gross, and 73.8% of net profit.</p>
+
+    <h2>Setting a rate that survives a slow month</h2>
+    <p>The rate builder assumes all 1,200 hours are sold. They will not be. A useful test is to re-run it with 20% fewer billable hours and see whether the rate is still something a client will pay. If 960 hours forces a rate nobody accepts, either the target income or the expense base has to change — the arithmetic cannot be argued with.</p>
+    <table>
+      <thead><tr><th>Billable mix</th><th>Billable hours/year</th><th>Rate for $90,000 take-home</th></tr></thead>
+      <tbody>
+        <tr><td>25 h/week × 48 weeks</td><td>1,200</td><td>$113.39</td></tr>
+        <tr><td>20 h/week × 48 weeks</td><td>960</td><td>$141.74</td></tr>
+        <tr><td>30 h/week × 46 weeks</td><td>1,380</td><td>$98.60</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Quarterly estimates, in practice</h2>
+    <p>US freelancers generally pay tax four times a year rather than once. The safe approach with irregular income:</p>
+    <ol>
+      <li>Keep a separate account and move a fixed share of every invoice into it the day it is paid — 30–35% is a common starting point at these income levels.</li>
+      <li>Recalculate quarterly with actual year-to-date profit rather than annualising a good month.</li>
+      <li>Remember that state tax, if any, is usually due on a different schedule.</li>
+      <li>In the first year, a mid-year start often means a lower first payment; check the annualised-income method before assuming.</li>
+    </ol>
+    <p>The calculator's quarterly figure is the annual tax bill divided by four. It is a target for the reserve account, not a filing instruction.</p>
+
+    <h2>What this does not include</h2>
+    <ul>
+      <li><strong>Qualified business income deduction (Section 199A)</strong> — up to 20% of qualified business income, which can cut the federal bill meaningfully and is not modelled here.</li>
+      <li><strong>Health insurance premiums</strong>, which a self-employed person may deduct for income tax but which should be counted as an expense in the rate.</li>
+      <li><strong>Retirement contributions</strong> — a SEP-IRA or Solo 401(k) reduces taxable income and is the freelancer's best tax lever.</li>
+      <li><strong>Additional Medicare tax</strong> of 0.9% above $200,000 of wages and self-employment income.</li>
+      <li><strong>State and local rules</strong>, which vary from no tax to complex progressive schedules plus local add-ons.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <details class="faq"><summary>What percentage of freelance income goes to tax?</summary>
+      <div class="faq-body"><p>At $100,000–$150,000 of net profit, a single filer in a no-tax state typically sees 28–35% go to federal self-employment and income tax combined. The exact figure depends on expenses, deductions and filing status, which is why this calculator asks for them instead of quoting one number.</p></div>
+    </details>
+    <details class="faq"><summary>Should I include my hours on admin and sales as billable?</summary>
+      <div class="faq-body"><p>No. Billable hours are hours a client pays for. If you spend 40 hours a week working and 25 of them are invoiced, enter 25 — otherwise the rate you calculate will not survive a real month.</p></div>
+    </details>
+    <details class="faq"><summary>Is it better to be a sole proprietor or an S-corp?</summary>
+      <div class="faq-body"><p>An S-corp election can reduce self-employment tax at higher profit levels because only a reasonable salary is subject to FICA, but it adds payroll, filings and state fees. The break-even is usually somewhere above $60,000–$80,000 of net profit; this is a conversation for an accountant, not a calculator.</p></div>
+    </details>
+    <details class="faq"><summary>Why is my take-home lower than gross minus expenses minus a flat 30%?</summary>
+      <div class="faq-body"><p>Because US tax is progressive, not flat. Self-employment tax applies from the first dollar of profit, while income tax starts only after the standard deduction. At lower profit levels the effective rate is under 20%; at higher levels it climbs past 35%.</p></div>
+    </details>
+    <details class="faq"><summary>How do I price a fixed-fee project?</summary>
+      <div class="faq-body"><p>Estimate the hours, multiply by the rate this calculator gives you, and add a buffer for revisions and scope change — commonly 15–25%. Then track actual hours against the estimate; after two or three projects you will know your own multiplier.</p></div>
+    </details>
+    <details class="faq"><summary>Do I charge clients tax on top of my rate?</summary>
+      <div class="faq-body"><p>Income tax is not added to an invoice; it is paid from what you receive. Sales tax and VAT are a separate matter and depend on what you sell and where the client is. The rate here is pre-tax revenue per hour.</p></div>
+    </details>
+
+    <div class="cta-box">
+      <h2>Compare the freelance path with a salary</h2>
+      <p>A salaried offer includes paid leave and an employer contribution to FICA. Put both on the same annual footing before deciding.</p>
+      <a class="btn" href="/en/salary-calculator.html">Open the salary calculator</a>
+    </div>
+
+    <h2>Related calculators</h2>
+    <div class="grid grid-3">
+      <a class="card card-link" href="/en/salary-calculator.html"><h3>Salary &amp; hourly</h3><p>Convert an offer into an hourly equivalent.</p></a>
+      <a class="card card-link" href="/en/compound-interest-calculator.html"><h3>Compound interest</h3><p>What a SEP-IRA contribution becomes by retirement.</p></a>
+      <a class="card card-link" href="/en/loan-calculator.html"><h3>Loan &amp; mortgage</h3><p>Lenders look at net profit, not revenue.</p></a>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand--footer" href="/en/index.html">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+        <strong>PayCalc</strong>
+      </a>
+      <p class="footer-note">Salary, tax & finance calculators</p>
+      <p class="footer-lang"><a href="/en/index.html" hreflang="en">English</a> · <a href="/ko/index.html" hreflang="ko">한국어</a></p>
+    </div>
+    <div class="footer-col"><h2>Calculators</h2><ul>
+<li><a href="/en/salary-calculator.html">Salary & Hourly to Annual</a></li>
+<li><a href="/en/compound-interest-calculator.html">Compound Interest & Retirement</a></li>
+<li><a href="/en/freelance-tax-calculator.html">Freelance Tax & Rate</a></li>
+<li><a href="/en/loan-calculator.html">Loan & Mortgage Payment</a></li>
+</ul></div>
+    <div class="footer-col"><h2>Guides</h2><ul>
+<li><a href="/en/guides/hourly-vs-salary.html">Hourly vs. annual pay</a></li>
+<li><a href="/en/guides/compound-interest-explained.html">How compound interest works</a></li>
+<li><a href="/en/guides/freelance-taxes-guide.html">Freelance taxes & rates</a></li>
+<li><a href="/en/guides/mortgage-amortization.html">Mortgage amortization</a></li>
+</ul></div>
+    <div class="footer-col"><h2>Site</h2><ul>
+<li><a href="/en/about.html">About</a></li>
+<li><a href="/en/contact.html">Contact</a></li>
+<li><a href="/en/privacy.html">Privacy Policy</a></li>
+<li><a href="/en/terms.html">Terms & Disclaimer</a></li>
+</ul></div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p class="disclaimer"><strong>Disclaimer</strong> PayCalc provides free estimates for planning and education. Results are not tax, legal, investment, or financial advice. Figures depend on rules that change and on details we do not collect; confirm important decisions with a qualified professional or the official source.</p>
+    <p class="copyright">© 2026 PayCalc. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Loan & Mortgage Payment Calculator (2026) | PayCalc</title>
+<meta name="description" content="Calculate monthly principal and interest, total interest over the life of a loan, a full amortization schedule, and the savings from extra payments. Free, instant." />
+<link rel="canonical" href="https://aonf01.github.io/en/loan-calculator.html" />
+<link rel="alternate" hreflang="en" href="https://aonf01.github.io/en/loan-calculator.html" />
+<link rel="alternate" hreflang="ko" href="https://aonf01.github.io/ko/loan-calculator.html" />
+<link rel="alternate" hreflang="x-default" href="https://aonf01.github.io/en/loan-calculator.html" />
+<meta name="google-adsense-account" content="ca-pub-1311619608444698" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0f766e" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="PayCalc" />
+<meta property="og:title" content="Loan & Mortgage Payment Calculator (2026) | PayCalc" />
+<meta property="og:description" content="Calculate monthly principal and interest, total interest over the life of a loan, a full amortization schedule, and the savings from extra payments. Free, instant." />
+<meta property="og:url" content="https://aonf01.github.io/en/loan-calculator.html" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/style.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Loan & Mortgage Payment Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","url":"https://aonf01.github.io/en/loan-calculator.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Mortgage and loan payment calculator with amortization schedule and extra payment analysis."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PayCalc","item":"https://aonf01.github.io/en/"},{"@type":"ListItem","position":2,"name":"Loan & Mortgage Payment Calculator"}]}]}</script>
+<script src="/assets/js/calc.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1311619608444698" crossorigin="anonymous"></script>
+</head>
+<body class="page-tool">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/en/index.html" aria-label="PayCalc home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text"><strong>PayCalc</strong><small>Salary, tax & finance calculators</small></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Menu">
+      <a href="/en/salary-calculator.html">Salary</a>
+      <a href="/en/compound-interest-calculator.html">Compound Interest</a>
+      <a href="/en/freelance-tax-calculator.html">Freelance Tax</a>
+      <a href="/en/loan-calculator.html" class="is-active">Loan</a>
+      <a href="/en/guides.html">Guides</a>
+      <a href="/en/about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="/ko/loan-calculator.html" title="View this page in Korean" hreflang="ko">한국어</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <div class="tool-page-head">
+    <p class="crumb"><a href="/en/index.html">PayCalc</a> / Loan &amp; mortgage</p>
+    <h1>Loan &amp; Mortgage Payment Calculator</h1>
+    <p class="lead">The monthly payment is the number everyone asks about, but the number that matters is the total interest. This calculator shows both, plus a year-by-year amortization schedule and exactly what an extra $100 or $200 a month saves. Add property tax and insurance to see the full monthly cost of a mortgage, not just principal and interest.</p>
+  </div>
+
+  <section id="calc-loan" aria-label="Loan payment calculator">
+    <div class="calc">
+      <form class="panel" onsubmit="return false">
+        <div class="panel-head"><h2>Loan details</h2><span class="hint">USD</span></div>
+        <div class="field">
+          <label for="ln-principal">Loan amount</label>
+          <div class="input-wrap"><span class="prefix">$</span>
+            <input type="number" id="ln-principal" inputmode="decimal" min="0" step="5000" value="350000" />
+          </div>
+          <span class="sub">Price minus down payment</span>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="ln-rate">Interest rate</label>
+            <div class="input-wrap">
+              <input type="number" id="ln-rate" inputmode="decimal" min="0" max="30" step="0.05" value="6.5" />
+              <span class="suffix">%</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="ln-years">Term</label>
+            <div class="input-wrap">
+              <input type="number" id="ln-years" inputmode="decimal" min="0.5" max="50" step="0.5" value="30" />
+              <span class="suffix">yr</span>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="ln-extra">Extra monthly payment</label>
+          <div class="input-wrap"><span class="prefix">$</span>
+            <input type="number" id="ln-extra" inputmode="decimal" min="0" step="25" value="0" />
+          </div>
+          <span class="sub">Added to principal every month</span>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="ln-tax">Property tax per year</label>
+            <div class="input-wrap"><span class="prefix">$</span>
+              <input type="number" id="ln-tax" inputmode="decimal" min="0" step="100" value="0" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="ln-ins">Home insurance per year</label>
+            <div class="input-wrap"><span class="prefix">$</span>
+              <input type="number" id="ln-ins" inputmode="decimal" min="0" step="100" value="0" />
+            </div>
+          </div>
+        </div>
+        <p class="assume">Fixed rate, fully amortising, monthly payments, interest charged on the remaining balance. Property tax and insurance are shown as a monthly escrow figure and do not affect the amortization.</p>
+      </form>
+
+      <div class="panel panel--result">
+        <div class="result-hero">
+          <div class="k" id="ln-out-total-label">Monthly with taxes &amp; insurance</div>
+          <div class="v" id="ln-out-total">$2,212.24</div>
+          <div class="s">Principal and interest: <strong id="ln-out-payment">$2,212.24</strong></div>
+          <div class="result-split">
+            <div>Total interest<b id="ln-out-interest">$446,406</b></div>
+            <div>Total paid<b id="ln-out-paid">$796,406</b></div>
+            <div>Paid off<b id="ln-out-payoff">Jun 2056</b></div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="k">Number of payments</div><div class="v" id="ln-out-months">360 months</div></div>
+          <div class="stat"><div class="k">Interest per $1 borrowed</div><div class="v" id="ln-out-ratio">127.5%</div></div>
+          <div class="stat"><div class="k">Interest saved by extra payments</div><div class="v" id="ln-out-saved">$0</div></div>
+          <div class="stat"><div class="k">Payoff date change</div><div class="v" id="ln-out-shorter">Same term</div></div>
+        </div>
+        <div class="chart-box">
+          <canvas id="loan-chart" data-height="200" role="img" aria-label="Remaining balance over the life of the loan"></canvas>
+          <div class="chart-legend"><span><i style="background:#0f766e"></i>Remaining balance</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <div class="panel-head"><h3>Amortization by year</h3><span class="hint">Principal, interest and remaining balance</span></div>
+      <div class="table-scroll">
+        <table class="data" id="loan-table">
+          <thead><tr><th>Year</th><th>Principal paid</th><th>Interest paid</th><th>Balance</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose section">
+    <h2>The payment formula</h2>
+    <p>For a fixed-rate, fully amortising loan the payment is the same every month, even though the split between interest and principal changes. It comes from the present value of an annuity:</p>
+    <div class="formula">M = P × r × (1 + r)<span>^n</span> / [ (1 + r)<span>^n</span> − 1 ]
+M = monthly payment · P = principal · r = annual rate ÷ 12 · n = number of payments</div>
+    <p>At $350,000, 6.5% and 30 years, r is 0.0054167 and n is 360, which gives <strong>$2,212.24</strong> a month. Multiply by 360 and you pay $796,406 in total — $446,406 of which is interest. That ratio, 127.5 cents of interest for every dollar borrowed, is the number a 30-year term hides behind a modest-looking payment.</p>
+
+    <h2>Why the first payment is almost all interest</h2>
+    <p>Interest is charged on the balance that is still outstanding, so the split shifts every month:</p>
+    <table>
+      <thead><tr><th>Month</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Balance after</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>$2,212.24</td><td>$1,895.83</td><td>$316.40</td><td>$349,683.60</td></tr>
+        <tr><td>2</td><td>$2,212.24</td><td>$1,894.12</td><td>$318.12</td><td>$349,365.48</td></tr>
+        <tr><td>3</td><td>$2,212.24</td><td>$1,892.40</td><td>$319.84</td><td>$349,045.64</td></tr>
+      </tbody>
+    </table>
+    <p>In month one, 86% of the payment is interest and 14% reduces the debt. The crossover — where principal finally exceeds interest — arrives around month 233 on a 30-year loan at this rate. That is not a trick; it is what a 6.5% rate on a large balance does. It is also why extra payments early are worth far more than the same money later.</p>
+
+    <h2>What an extra payment actually buys</h2>
+    <table>
+      <thead><tr><th>Extra per month</th><th>Paid off in</th><th>Total interest</th><th>Saved</th><th>Time saved</th></tr></thead>
+      <tbody>
+        <tr><td>$0</td><td>30 years</td><td>$446,406</td><td>—</td><td>—</td></tr>
+        <tr><td>$100</td><td>26 yr 6 mo</td><td>$383,779</td><td>$62,627</td><td>3 yr 6 mo</td></tr>
+        <tr><td>$200</td><td>23 yr 10 mo</td><td>$338,309</td><td>$108,097</td><td>6 yr 2 mo</td></tr>
+      </tbody>
+    </table>
+    <p>Every extra dollar goes straight to principal, and the interest that dollar would have generated over the remaining term is never charged. This is also why a bi-weekly payment plan works: 26 half-payments a year equal 13 full payments, and the thirteenth is effectively an extra payment every year.</p>
+
+    <h2>15-year versus 30-year, on the same loan</h2>
+    <table>
+      <thead><tr><th>$250,000 at 6.5%</th><th>30 years</th><th>15 years</th></tr></thead>
+      <tbody>
+        <tr><td>Monthly principal &amp; interest</td><td>$1,580.17</td><td>$2,177.77</td></tr>
+        <tr><td>Total interest</td><td>$318,861</td><td>$141,998</td></tr>
+        <tr><td>Total paid</td><td>$568,861</td><td>$391,998</td></tr>
+      </tbody>
+    </table>
+    <p>The 15-year payment is 38% higher and saves $176,863 of interest. Whether that is the right trade depends on whether the higher payment leaves room for an emergency fund and retirement saving — a payment you can barely make is not a saving, it is a risk. A middle path: take the 30-year loan for flexibility and pay it as if it were a 15-year loan whenever income allows.</p>
+
+    <h2>What is not in the payment</h2>
+    <ul>
+      <li><strong>Property tax and insurance</strong> — enter them above to see the escrow-inclusive figure lenders quote.</li>
+      <li><strong>Mortgage insurance</strong> — usually required below 20% down, and it disappears at a set loan-to-value.</li>
+      <li><strong>Closing and origination costs</strong>, which are paid up front but raise the effective cost of borrowing.</li>
+      <li><strong>HOA dues, maintenance and utilities</strong> — ownership costs, not loan costs, but part of the monthly budget.</li>
+      <li><strong>Adjustable rates</strong>, where the rate and therefore the payment can change.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <details class="faq"><summary>Does paying extra monthly shorten the term or lower the payment?</summary>
+      <div class="faq-body"><p>It shortens the term. With a fixed-rate mortgage, extra principal does not reduce the scheduled payment unless you ask the lender to re-amortise; it simply means you finish earlier. Tell the servicer to apply the extra amount to principal so it is not held as a future payment.</p></div>
+    </details>
+    <details class="faq"><summary>Why is total interest so much larger than the loan?</summary>
+      <div class="faq-body"><p>Because interest is charged on the balance every month for 30 years. A 6.5% rate over 360 months costs roughly 127% of the original principal in interest. Shorter terms or lower rates reduce that ratio sharply — a 15-year loan at the same rate costs 57%.</p></div>
+    </details>
+    <details class="faq"><summary>How is this different from an APR?</summary>
+      <div class="faq-body"><p>The rate here is the note rate used to compute the payment. APR folds in fees and points, so it is usually higher and better for comparing offers. Use this calculator for the payment and the schedule, and the lender's APR disclosure to compare the cost of competing loans.</p></div>
+    </details>
+    <details class="faq"><summary>Can I use this for a car loan or personal loan?</summary>
+      <div class="faq-body"><p>Yes. Any fixed-rate, fully amortising loan works: enter the amount financed, the rate and the term in years (a 60-month car loan is 5 years). Leave property tax and insurance at zero.</p></div>
+    </details>
+    <details class="faq"><summary>What happens if I make one large extra payment instead of monthly extras?</summary>
+      <div class="faq-body"><p>It has a similar effect but arrives earlier, so it saves slightly more for the same total. Set the extra monthly field to zero and compare by reducing the principal field by the size of the lump sum — the difference in total interest approximates the saving.</p></div>
+    </details>
+    <details class="faq"><summary>Is a 30-year loan a mistake?</summary>
+      <div class="faq-body"><p>Not inherently. It has the lowest required payment and the most flexibility; the cost is interest. If the difference between the 15- and 30-year payment is invested consistently, the outcome can be close. What rarely works is taking the 30-year term and spending the difference.</p></div>
+    </details>
+
+    <div class="cta-box">
+      <h2>Can you afford the payment?</h2>
+      <p>Lenders look at gross income; your budget looks at take-home. Run the salary calculator first, then bring the monthly net figure here.</p>
+      <a class="btn" href="/en/salary-calculator.html">Open the salary calculator</a>
+    </div>
+
+    <h2>Related calculators</h2>
+    <div class="grid grid-3">
+      <a class="card card-link" href="/en/salary-calculator.html"><h3>Salary &amp; hourly</h3><p>Turn gross pay into a monthly budget figure.</p></a>
+      <a class="card card-link" href="/en/compound-interest-calculator.html"><h3>Compound interest</h3><p>Compare prepaying a loan with investing the difference.</p></a>
+      <a class="card card-link" href="/en/freelance-tax-calculator.html"><h3>Freelance rate &amp; tax</h3><p>Self-employed income is assessed differently by lenders.</p></a>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand--footer" href="/en/index.html">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+        <strong>PayCalc</strong>
+      </a>
+      <p class="footer-note">Salary, tax & finance calculators</p>
+      <p class="footer-lang"><a href="/en/index.html" hreflang="en">English</a> · <a href="/ko/index.html" hreflang="ko">한국어</a></p>
+    </div>
+    <div class="footer-col"><h2>Calculators</h2><ul>
+<li><a href="/en/salary-calculator.html">Salary & Hourly to Annual</a></li>
+<li><a href="/en/compound-interest-calculator.html">Compound Interest & Retirement</a></li>
+<li><a href="/en/freelance-tax-calculator.html">Freelance Tax & Rate</a></li>
+<li><a href="/en/loan-calculator.html">Loan & Mortgage Payment</a></li>
+</ul></div>
+    <div class="footer-col"><h2>Guides</h2><ul>
+<li><a href="/en/guides/hourly-vs-salary.html">Hourly vs. annual pay</a></li>
+<li><a href="/en/guides/compound-interest-explained.html">How compound interest works</a></li>
+<li><a href="/en/guides/freelance-taxes-guide.html">Freelance taxes & rates</a></li>
+<li><a href="/en/guides/mortgage-amortization.html">Mortgage amortization</a></li>
+</ul></div>
+    <div class="footer-col"><h2>Site</h2><ul>
+<li><a href="/en/about.html">About</a></li>
+<li><a href="/en/contact.html">Contact</a></li>
+<li><a href="/en/privacy.html">Privacy Policy</a></li>
+<li><a href="/en/terms.html">Terms & Disclaimer</a></li>
+</ul></div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p class="disclaimer"><strong>Disclaimer</strong> PayCalc provides free estimates for planning and education. Results are not tax, legal, investment, or financial advice. Figures depend on rules that change and on details we do not collect; confirm important decisions with a qualified professional or the official source.</p>
+    <p class="copyright">© 2026 PayCalc. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

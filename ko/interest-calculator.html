@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>예금·적금 이자 계산기 (단리·복리·세후) | PayCalc</title>
+<meta name="description" content="예금(거치식)과 적금(적립식)의 세전 이자, 이자소득세 15.4%, 세후 이자와 만기 수령액을 단리·복리로 계산합니다. 2026년 기준 무료 계산기." />
+<link rel="canonical" href="https://aonf01.github.io/ko/interest-calculator.html" />
+<link rel="alternate" hreflang="ko" href="https://aonf01.github.io/ko/interest-calculator.html" />
+<link rel="alternate" hreflang="en" href="https://aonf01.github.io/en/compound-interest-calculator.html" />
+<link rel="alternate" hreflang="x-default" href="https://aonf01.github.io/ko/interest-calculator.html" />
+<meta name="google-adsense-account" content="ca-pub-1311619608444698" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0f766e" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="PayCalc" />
+<meta property="og:title" content="예금·적금 이자 계산기 (단리·복리·세후) | PayCalc" />
+<meta property="og:description" content="예금(거치식)과 적금(적립식)의 세전 이자, 이자소득세 15.4%, 세후 이자와 만기 수령액을 단리·복리로 계산합니다. 2026년 기준 무료 계산기." />
+<meta property="og:url" content="https://aonf01.github.io/ko/interest-calculator.html" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/style.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"예금·적금 이자 계산기","applicationCategory":"FinanceApplication","operatingSystem":"Any","url":"https://aonf01.github.io/ko/interest-calculator.html","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"예금과 적금의 단리·복리 이자 및 세후 수령액 계산기"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"페이캘크","item":"https://aonf01.github.io/ko/"},{"@type":"ListItem","position":2,"name":"예금·적금 이자 계산기"}]}]}</script>
+<script src="/assets/js/calc.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1311619608444698" crossorigin="anonymous"></script>
+</head>
+<body class="page-tool">
+
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ko/index.html" aria-label="PayCalc home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text"><strong>PayCalc</strong><small>연봉·세금·금융 계산기</small></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="메뉴">
+      <a href="/ko/salary-calculator.html">연봉 실수령액</a>
+      <a href="/ko/interest-calculator.html" class="is-active">이자 계산</a>
+      <a href="/ko/freelance-tax-calculator.html">프리랜서 세금</a>
+      <a href="/ko/loan-calculator.html">대출 상환</a>
+      <a href="/ko/guides.html">가이드</a>
+      <a href="/ko/about.html">소개</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="/en/compound-interest-calculator.html" title="View this page in English" hreflang="en">English</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">메뉴</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <div class="tool-page-head">
+    <p class="crumb"><a href="/ko/index.html">페이캘크</a> / 이자 계산기</p>
+    <h1>예금·적금 이자 계산기</h1>
+    <p class="lead">목돈을 맡기는 <strong>예금(거치식)</strong>과 매달 넣는 <strong>적금(적립식)</strong>을 나눠서, 세전 이자와 이자소득세 15.4%를 뺀 실제 손에 쥐는 금액을 계산합니다. 단리와 복리를 선택할 수 있어 상품 설명서의 '복리식' 조건도 그대로 비교해 볼 수 있습니다.</p>
+  </div>
+
+  <section id="calc-kinterest" aria-label="예금 적금 이자 계산기">
+    <div class="calc">
+      <form class="panel" onsubmit="return false">
+        <div class="panel-head"><h2>상품 조건</h2><span class="hint">원 단위</span></div>
+        <div class="field">
+          <div class="segmented" role="group" aria-label="예금 유형">
+            <label><input type="radio" name="ki-mode" value="deposit" checked /><span>예금 (목돈 거치)</span></label>
+            <label><input type="radio" name="ki-mode" value="savings" /><span>적금 (매달 납입)</span></label>
+          </div>
+        </div>
+        <div class="field" id="ki-principal-field">
+          <label for="ki-principal">예치 원금</label>
+          <div class="input-wrap">
+            <input type="number" id="ki-principal" inputmode="numeric" min="0" step="1000000" value="10000000" />
+            <span class="suffix">원</span>
+          </div>
+        </div>
+        <div class="field" id="ki-monthly-field" hidden>
+          <label for="ki-monthly">월 납입액</label>
+          <div class="input-wrap">
+            <input type="number" id="ki-monthly" inputmode="numeric" min="0" step="100000" value="500000" />
+            <span class="suffix">원</span>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="ki-rate">연 이자율</label>
+            <div class="input-wrap">
+              <input type="number" id="ki-rate" inputmode="decimal" min="0" max="30" step="0.1" value="3.5" />
+              <span class="suffix">%</span>
+            </div>
+            <span class="sub">세전 표시 금리</span>
+          </div>
+          <div class="field">
+            <label for="ki-months">가입 기간</label>
+            <div class="input-wrap">
+              <input type="number" id="ki-months" inputmode="numeric" min="1" max="120" step="1" value="12" />
+              <span class="suffix">개월</span>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="check" for="ki-compound">
+            <input type="checkbox" id="ki-compound" />
+            <span>복리로 계산 (이자에 이자가 붙는 상품)</span>
+          </label>
+          <span class="sub" id="ki-compound-note">단리: 원금에만 이자가 붙는 방식으로 계산합니다.</span>
+        </div>
+        <div class="field">
+          <label class="check" for="ki-taxfree">
+            <input type="checkbox" id="ki-taxfree" />
+            <span>비과세·세금우대 상품 (이자소득세 없음)</span>
+          </label>
+        </div>
+        <p class="assume">이자소득세는 소득세 14% + 지방소득세 1.4% = 15.4%로 계산합니다. 이자 총액이 2,000만 원을 넘으면 금융소득 종합과세 대상이 되어 실제 부담이 달라지고, 1,000만 원 이하 비과세 종합저축은 별도 요건이 있습니다.</p>
+      </form>
+
+      <div class="panel panel--result">
+        <div class="result-hero">
+          <div class="k">세후 이자</div>
+          <div class="v" id="ki-out-after">296,100원</div>
+          <div class="s"><span id="ki-out-mode">예금(거치식)</span> · <span id="ki-out-months">12개월</span> 기준</div>
+          <div class="result-split">
+            <div>세전 이자<b id="ki-out-interest">350,000원</b></div>
+            <div>이자소득세<b id="ki-out-tax">53,900원</b></div>
+            <div>만기 수령액<b id="ki-out-maturity">10,296,100원</b></div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="k">원금·납입 총액</div><div class="v" id="ki-out-contributed">10,000,000원</div></div>
+          <div class="stat"><div class="k">세후 연 환산 수익률</div><div class="v" id="ki-out-net-rate">2.96%</div></div>
+        </div>
+        <div class="bar-list" id="ki-bars"></div>
+        <p class="assume">'세후 연 환산 수익률'은 세후 이자를 원금(적립식은 납입 총액)으로 나눠 12개월 기준으로 환산한 값입니다. 적금은 예금보다 평균 잔액이 적기 때문에 명목 금리보다 낮게 나오는 것이 정상입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose section">
+    <h2>예금과 적금은 계산이 다릅니다</h2>
+    <p>같은 3.5%라도 예금과 적금의 이자는 크게 다릅니다. 이유는 <strong>이자가 붙는 기간</strong>이 다르기 때문입니다.</p>
+    <table>
+      <thead><tr><th></th><th>예금(거치식)</th><th>적금(적립식)</th></tr></thead>
+      <tbody>
+        <tr><td>돈을 넣는 방식</td><td>가입 시 목돈 1회</td><td>매달 같은 금액</td></tr>
+        <tr><td>1,000만 원 · 3.5% · 12개월</td><td>이자 350,000원</td><td>월 83만 원씩 넣으면 189,583원</td></tr>
+        <tr><td>월 50만 원 · 3.5% · 12개월</td><td>—</td><td>이자 113,750원</td></tr>
+        <tr><td>평균 잔액</td><td>납입 전액</td><td>약 절반</td></tr>
+      </tbody>
+    </table>
+    <p>월 50만 원씩 12개월 동안 600만 원을 넣으면, 3.5% 단리 기준 이자는 <strong>113,750원</strong>입니다. 600만 원을 1년 내내 맡긴 것이 아니라, 첫 달에 넣은 돈은 12개월, 마지막 달에 넣은 돈은 1개월만 이자가 붙기 때문입니다. 적금의 평균 잔액은 납입 총액의 절반 수준이므로, 명목 금리 3.5%의 실효 수익률은 대략 1.9%가 됩니다.</p>
+    <div class="formula">예금 단리 이자 = 원금 × 연이율 × (개월 ÷ 12)
+적금 단리 이자 = 월납입액 × (연이율 ÷ 12) × n(n+1)/2
+                    (n = 납입 개월 수)</div>
+
+    <h2>단리와 복리, 숫자로 비교</h2>
+    <p>단리는 원금에만 이자가 붙고, 복리는 이자에 다시 이자가 붙습니다. 기간이 짧으면 차이가 작지만 길어질수록 벌어집니다. 1,000만 원을 연 3.5%로 맡겼을 때:</p>
+    <table>
+      <thead><tr><th>기간</th><th>단리 세전 이자</th><th>월복리 세전 이자</th><th>차이</th></tr></thead>
+      <tbody>
+        <tr><td>1년</td><td>350,000원</td><td>355,670원</td><td>5,670원</td></tr>
+        <tr><td>2년</td><td>700,000원</td><td>723,989원</td><td>23,989원</td></tr>
+        <tr><td>5년</td><td>1,750,000원</td><td>1,909,428원</td><td>159,428원</td></tr>
+      </tbody>
+    </table>
+    <p>1년 차이 5,670원은 커피 몇 잔이지만, 5년이면 16만 원 가까이 됩니다. 시중은행 정기예금은 대부분 단리이고, 일부 저축은행·인터넷은행의 월복리 상품이나 적립식 펀드는 복리 구조입니다. 상품을 고를 때 '금리 0.1%포인트'보다 '단리·복리 여부'가 더 큰 차이를 만들 수 있습니다.</p>
+
+    <h2>이자소득세 15.4%, 실제로 얼마인가</h2>
+    <p>이자에는 소득세 14%와 지방소득세 1.4%가 붙어 <strong>15.4%</strong>가 원천징수됩니다. 세전 이자 350,000원이면 53,900원을 떼고 296,100원이 남습니다. 세전 금리 3.5%가 세후 2.96%가 되는 이유입니다.</p>
+    <ul>
+      <li><strong>비과세 종합저축</strong>: 만 65세 이상, 장애인, 독립유공자 등이 가입하면 이자 전액 비과세(한도 5,000만 원).</li>
+      <li><strong>ISA(개인종합자산관리계좌)</strong>: 이자·배당 소득을 200만 원(서민형 400만 원)까지 비과세, 초과분은 9.9% 분리과세.</li>
+      <li><strong>주택청약저축</strong>: 무주택 세대주 요건 충족 시 이자소득 비과세.</li>
+      <li><strong>금융소득 종합과세</strong>: 이자·배당 합계가 연 2,000만 원을 넘으면 다른 소득과 합산되어 최대 45% 세율이 적용될 수 있습니다.</li>
+    </ul>
+
+    <h2>금리를 비교할 때 확인할 것</h2>
+    <ol>
+      <li><strong>기본금리와 우대금리를 분리해서</strong> 보세요. 3.5%가 기본 2.0% + 우대 1.5%라면, 우대 조건(자동이체, 카드 실적, 첫 거래)을 못 채우면 2.0%입니다.</li>
+      <li><strong>세전·세후를 구분</strong>하세요. 광고는 대부분 세전 금리입니다. 15.4%를 떼면 3.5%가 2.96%가 됩니다.</li>
+      <li><strong>중도해지 금리</strong>를 확인하세요. 대부분의 정기예금은 중도해지 시 약정 금리의 절반 이하(보통 0.1~1%)만 적용됩니다.</li>
+      <li><strong>예금자보호 한도</strong>는 금융기관별로 1인당 5,000만 원(2025년부터)입니다. 한 곳에 몰아넣지 않는 편이 안전합니다.</li>
+      <li><strong>만기 자동연장</strong> 여부와 그때 적용되는 금리를 확인하세요. 만기 후 재예치 금리는 낮아지는 경우가 많습니다.</li>
+    </ol>
+
+    <h2>자주 묻는 질문</h2>
+    <details class="faq"><summary>적금 이자가 예금보다 왜 이렇게 적나요?</summary>
+      <div class="faq-body"><p>적금은 돈이 한꺼번에 들어가지 않고 매달 나눠 들어가기 때문입니다. 12개월 적금의 평균 예치 기간은 6.5개월 정도여서, 같은 금리라도 이자는 예금의 절반 수준입니다. 적금 이자를 예금과 비교하려면 납입 총액이 아니라 평균 잔액을 기준으로 생각해야 합니다.</p></div>
+    </details>
+    <details class="faq"><summary>월복리 상품이 정말 유리한가요?</summary>
+      <div class="faq-body"><p>같은 명목 금리라면 유리하지만, 차이는 1년에 0.05%포인트 수준입니다. 금리 0.1%포인트 차이보다 작으니, 복리 여부보다 기본금리와 우대조건을 먼저 비교하세요. 장기(3년 이상) 상품에서는 복리 효과가 조금 더 커집니다.</p></div>
+    </details>
+    <details class="faq"><summary>이자 2,000만 원이 넘으면 어떻게 되나요?</summary>
+      <div class="faq-body"><p>금융소득 종합과세 대상이 되어 이자·배당을 다른 소득과 합산해 6~45% 누진세율로 신고합니다. 이미 원천징수된 15.4%는 기납부세액으로 차감됩니다. 이 계산기는 15.4%만 반영하므로, 이자 규모가 큰 경우 실제 세금은 더 높아질 수 있습니다.</p></div>
+    </details>
+    <details class="faq"><summary>세금우대나 비과세 상품은 어떻게 계산하나요?</summary>
+      <div class="faq-body"><p>위 계산기의 '비과세·세금우대 상품'을 체크하면 이자소득세 없이 계산됩니다. ISA처럼 일부만 비과세인 상품은 비과세 한도까지는 0%, 초과분은 9.9%가 적용되므로 정확한 금액은 금융사 안내를 확인하세요.</p></div>
+    </details>
+    <details class="faq"><summary>중도해지하면 이자가 얼마나 줄어드나요?</summary>
+      <div class="faq-body"><p>약정 금리가 아니라 중도해지 금리(보통 연 0.1~1%)가 적용되어 이자가 거의 없어질 수 있습니다. 일부 상품은 경과 기간에 따라 차등 금리를 주지만, 대부분은 큰 손해입니다. 급하게 쓸 돈은 예금이 아니라 파킹통장이나 MMF에 두는 편이 낫습니다.</p></div>
+    </details>
+
+    <div class="cta-box">
+      <h2>대출 이자와 비교해 보세요</h2>
+      <p>예금으로 3%를 받으면서 대출에 5%를 내고 있다면, 중도상환이 더 유리합니다. 대출 상환액을 계산해 보세요.</p>
+      <a class="btn" href="/ko/loan-calculator.html">대출 상환 계산기 열기</a>
+    </div>
+
+    <h2>함께 쓰면 좋은 계산기</h2>
+    <div class="grid grid-3">
+      <a class="card card-link" href="/ko/loan-calculator.html"><h3>대출 상환</h3><p>원리금균등과 원금균등의 총 이자 차이.</p></a>
+      <a class="card card-link" href="/ko/salary-calculator.html"><h3>연봉 실수령액</h3><p>매달 얼마를 넣을 수 있는지.</p></a>
+      <a class="card card-link" href="/ko/guides/compound-interest-guide.html"><h3>복리 가이드</h3><p>복리가 언제 효과를 내는지.</p></a>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand--footer" href="/ko/index.html">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+        <strong>PayCalc</strong>
+      </a>
+      <p class="footer-note">연봉·세금·금융 계산기</p>
+      <p class="footer-lang"><a href="/en/index.html" hreflang="en">English</a> · <a href="/ko/index.html" hreflang="ko">한국어</a></p>
+    </div>
+    <div class="footer-col"><h2>계산기</h2><ul>
+<li><a href="/ko/salary-calculator.html">2026 연봉·월급 실수령액</a></li>
+<li><a href="/ko/interest-calculator.html">복리·적금·예금 이자</a></li>
+<li><a href="/ko/freelance-tax-calculator.html">프리랜서 3.3%·종합소득세</a></li>
+<li><a href="/ko/loan-calculator.html">대출 원리금·원금균등</a></li>
+</ul></div>
+    <div class="footer-col"><h2>가이드</h2><ul>
+<li><a href="/ko/guides/net-salary-guide.html">실수령액은 어떻게 정해질까</a></li>
+<li><a href="/ko/guides/compound-interest-guide.html">복리와 적금 이자의 원리</a></li>
+<li><a href="/ko/guides/freelance-3-3-guide.html">3.3% 원천징수와 종합소득세</a></li>
+<li><a href="/ko/guides/loan-repayment-guide.html">원리금균등 vs 원금균등</a></li>
+</ul></div>
+    <div class="footer-col"><h2>사이트</h2><ul>
+<li><a href="/ko/about.html">소개</a></li>
+<li><a href="/ko/contact.html">문의</a></li>
+<li><a href="/ko/privacy.html">개인정보처리방침</a></li>
+<li><a href="/ko/terms.html">이용약관·면책</a></li>
+</ul></div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p class="disclaimer"><strong>면책 안내</strong> 페이캘크의 계산 결과는 계획과 학습을 돕기 위한 참고용 추정치입니다. 세무·법률·투자 자문이 아닙니다. 제도는 바뀌고, 계산기에 입력되지 않은 개인 사정이 결과를 바꿀 수 있으므로 중요한 결정은 전문가나 공식 자료로 확인하세요.</p>
+    <p class="copyright">© 2026 페이캘크(PayCalc). All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

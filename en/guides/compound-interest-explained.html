@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How Compound Interest Works | PayCalc</title>
+<meta name="description" content="The compound interest formula explained plainly, why compounding frequency matters less than fees, the rule of 72, and what time and contributions each contribute to a retirement balance." />
+<link rel="canonical" href="https://aonf01.github.io/en/guides/compound-interest-explained.html" />
+<link rel="alternate" hreflang="en" href="https://aonf01.github.io/en/guides/compound-interest-explained.html" />
+<link rel="alternate" hreflang="ko" href="https://aonf01.github.io/ko/guides/compound-interest-guide.html" />
+<link rel="alternate" hreflang="x-default" href="https://aonf01.github.io/en/guides/compound-interest-explained.html" />
+<meta name="google-adsense-account" content="ca-pub-1311619608444698" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0f766e" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="PayCalc" />
+<meta property="og:title" content="How Compound Interest Works | PayCalc" />
+<meta property="og:description" content="The compound interest formula explained plainly, why compounding frequency matters less than fees, the rule of 72, and what time and contributions each contribute to a retirement balance." />
+<meta property="og:url" content="https://aonf01.github.io/en/guides/compound-interest-explained.html" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/style.css" />
+<script src="/assets/js/app.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1311619608444698" crossorigin="anonymous"></script>
+</head>
+<body class="page-guide">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/en/index.html" aria-label="PayCalc home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text"><strong>PayCalc</strong><small>Salary, tax & finance calculators</small></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Menu">
+      <a href="/en/salary-calculator.html">Salary</a>
+      <a href="/en/compound-interest-calculator.html">Compound Interest</a>
+      <a href="/en/freelance-tax-calculator.html">Freelance Tax</a>
+      <a href="/en/loan-calculator.html">Loan</a>
+      <a href="/en/guides.html" class="is-active">Guides</a>
+      <a href="/en/about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="/ko/guides/compound-interest-guide.html" title="View this page in Korean" hreflang="ko">한국어</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <article class="prose" style="padding-top:34px">
+    <p class="crumb"><a href="/en/index.html">PayCalc</a> / <a href="/en/guides.html">Guides</a> / Saving</p>
+    <header class="article-header" style="padding-top:0">
+      <h1>How compound interest actually works</h1>
+      <p class="article-meta"><span>Saving &amp; investing</span><span>Updated 16 December 2026</span><span>8 min read</span></p>
+      <p class="lead" style="color:var(--muted);font-size:1.06rem">Compound interest is interest that earns interest. That one sentence explains why a 7% return doubles money in roughly a decade, why a 1% fee is far more expensive than it looks, and why starting ten years earlier beats saving twice as much later. What it does not explain, and what most explanations skip, is how quickly the effect actually shows up.</p>
+    </header>
+
+    <h2>The mechanics, in one line of arithmetic</h2>
+    <p>Simple interest pays a fixed amount each year on the original balance. Compound interest pays interest on the balance including previously earned interest:</p>
+    <div class="formula">Year 1: 10,000 × 1.07 = 10,700
+Year 2: 10,700 × 1.07 = 11,449   (not 11,400)
+Year 3: 11,449 × 1.07 = 12,250   (not 12,100)</div>
+    <p>Compressed into a formula, that repetition is an exponent:</p>
+    <div class="formula">A = P × (1 + r)<span>^t</span>
+A = final amount · P = principal · r = annual rate · t = years</div>
+    <p>At 7%, $10,000 becomes $76,123 in 30 years. At simple interest it would be $31,000. The entire difference comes from applying interest to interest — nothing else changes.</p>
+
+    <h2>Compounding frequency: real, but smaller than it sounds</h2>
+    <p>Interest can be credited annually, quarterly, monthly or daily. The effective annual rate rises as the frequency rises, and the gap narrows quickly:</p>
+    <table>
+      <thead><tr><th>Nominal rate 7%</th><th>Effective annual rate</th><th>Threshold reached</th></tr></thead>
+      <tbody>
+        <tr><td>Annually</td><td>7.000%</td><td>—</td></tr>
+        <tr><td>Quarterly</td><td>7.186%</td><td>0.186 points</td></tr>
+        <tr><td>Monthly</td><td>7.229%</td><td>0.229 points</td></tr>
+        <tr><td>Daily</td><td>7.250%</td><td>0.250 points</td></tr>
+        <tr><td>Continuous (limit)</td><td>7.251%</td><td>0.251 points</td></tr>
+      </tbody>
+    </table>
+    <p>Moving from annual to monthly compounding on a 25-year, $10,000 + $500-a-month plan adds about $16,500. Moving from monthly to daily adds about $1,550. Monthly is the step that matters; after that, the difference is noise compared with the return assumption itself.</p>
+
+    <h2>Time is the exponent, contributions are the base</h2>
+    <p>Because the years sit in the exponent, they dominate. Compare two savers, both earning 7%:</p>
+    <table>
+      <thead><tr><th></th><th>Saver A</th><th>Saver B</th></tr></thead>
+      <tbody>
+        <tr><td>Saves from age 25 to 35</td><td>$5,000/year</td><td>—</td></tr>
+        <tr><td>Saves from age 35 to 65</td><td>—</td><td>$5,000/year</td></tr>
+        <tr><td>Total contributed</td><td>$50,000</td><td>$150,000</td></tr>
+        <tr><td>Balance at 65</td><td><strong>$525,872</strong></td><td><strong>$472,304</strong></td></tr>
+      </tbody>
+    </table>
+    <p>Saver A contributes a third as much and ends up ahead, because the first dollars compound for 40 years instead of 30. This is the single most useful fact in personal finance, and it is also the reason a late start is not hopeless: the contributions simply have to be larger to compensate.</p>
+
+    <h2>The rule of 72</h2>
+    <p>Divide 72 by the annual return to estimate the doubling time:</p>
+    <ul>
+      <li>3% → 24 years</li>
+      <li>6% → 12 years</li>
+      <li>7% → 10.3 years</li>
+      <li>9% → 8 years</li>
+      <li>12% → 6 years</li>
+    </ul>
+    <p>It is accurate to within a few months for rates between 5% and 12%, and it is a good way to sanity-check any projection someone quotes you. A plan that claims money doubles every five years is implying a 14.4% return, sustained — which is a warning sign, not a selling point.</p>
+
+    <h2>Fees compound too</h2>
+    <p>A 1% annual fee is charged on the whole balance every year, so it compounds against you in exactly the same way returns compound for you. On a $10,000 lump sum invested for 30 years:</p>
+    <table>
+      <thead><tr><th>Return</th><th>Balance after 30 years</th><th>Difference</th></tr></thead>
+      <tbody>
+        <tr><td>7% gross, no fee</td><td>$76,123</td><td>—</td></tr>
+        <tr><td>7% gross, 1% fee (6% net)</td><td>$57,435</td><td>−$18,688 (−24.5%)</td></tr>
+      </tbody>
+    </table>
+    <p>The fee is 1% a year, and it costs a quarter of the final balance. On a larger balance or a longer horizon the proportion grows. This is why expense ratios deserve as much attention as fund performance, and why a 0.05% index fund and a 1.05% actively managed fund are not in the same race even when they hold similar assets.</p>
+
+    <h2>Inflation is compound interest in reverse</h2>
+    <p>Prices compound at the inflation rate, so a nominal return overstates what you can buy. At 2.5% inflation, $462,290 in 25 years buys what $249,355 buys today — a 46% haircut. Two consistent ways to handle it:</p>
+    <ul>
+      <li><strong>Nominal approach:</strong> project with the nominal return (7%) and divide by (1 + inflation)<sup>years</sup> at the end.</li>
+      <li><strong>Real approach:</strong> project with the real return (roughly 7% − 2.5% = 4.5%) and skip the final adjustment.</li>
+    </ul>
+    <p>Doing both is double-counting. The <a href="/en/compound-interest-calculator.html">compound interest calculator</a> shows both figures so you can see the difference explicitly.</p>
+
+    <h2>Where compounding feels slow — and then is not</h2>
+    <p>The curve is flat at the start, which is why people abandon plans in year three. In the $10,000 + $500/month at 7% example:</p>
+    <ul>
+      <li>Year 5: $49,973, of which only $9,973 is interest</li>
+      <li>Year 10: $106,639, with $36,639 interest</li>
+      <li>Year 17: interest finally exceeds everything you contributed</li>
+      <li>Year 25: $462,290, with $302,290 of it interest</li>
+    </ul>
+    <p>The first decade is mostly saving. The second is mostly compounding. Anyone who stops in year five never reaches the part where the money starts doing the work.</p>
+
+    <h2>Frequently asked questions</h2>
+    <details class="faq"><summary>Is compound interest the same as compound returns?</summary>
+      <div class="faq-body"><p>Mechanically yes. A bank account compounds interest; an investment compounds returns, which are not guaranteed and can be negative in a year. The mathematics of reinvesting gains is identical, but only the bank version has a fixed rate.</p></div>
+    </details>
+    <details class="faq"><summary>Should I use 7% in a projection?</summary>
+      <div class="faq-body"><p>It is a common long-run assumption for a diversified equity-heavy portfolio after inflation is stripped out in some studies, and before fees. It is not a forecast. Run the same plan at 4% and 7% and plan around the lower number.</p></div>
+    </details>
+    <details class="faq"><summary>Does compounding work against debt?</summary>
+      <div class="faq-body"><p>Yes, in both directions. A credit card at 24% APR compounds fast against you, and the same logic that makes early investing powerful makes early repayment of high-interest debt powerful too.</p></div>
+    </details>
+    <details class="faq"><summary>What if I contribute more over time?</summary>
+      <div class="faq-body"><p>Raising contributions raises the base, not the exponent, so the effect is linear in the contribution while the effect of time is exponential. Both matter; time is scarcer.</p></div>
+    </details>
+
+    <div class="cta-box">
+      <h2>Project your own numbers</h2>
+      <p>Change the rate, the contribution and the horizon, and watch which one moves the balance most. That is the lesson, faster than any article can deliver it.</p>
+      <a class="btn" href="/en/compound-interest-calculator.html">Open the compound interest calculator</a>
+    </div>
+
+    <h2>Keep reading</h2>
+    <div class="grid grid-3">
+      <a class="card card-link" href="/en/guides/mortgage-amortization.html"><h3>Mortgage amortization</h3><p>The same maths, applied to debt.</p></a>
+      <a class="card card-link" href="/en/guides/hourly-vs-salary.html"><h3>Hourly vs. annual pay</h3><p>Where the monthly contribution comes from.</p></a>
+      <a class="card card-link" href="/en/freelance-tax-calculator.html"><h3>Freelance tax</h3><p>Irregular income, steady saving.</p></a>
+    </div>
+  </article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand--footer" href="/en/index.html">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+        <strong>PayCalc</strong>
+      </a>
+      <p class="footer-note">Salary, tax & finance calculators</p>
+      <p class="footer-lang"><a href="/en/index.html" hreflang="en">English</a> · <a href="/ko/index.html" hreflang="ko">한국어</a></p>
+    </div>
+    <div class="footer-col"><h2>Calculators</h2><ul>
+<li><a href="/en/salary-calculator.html">Salary & Hourly to Annual</a></li>
+<li><a href="/en/compound-interest-calculator.html">Compound Interest & Retirement</a></li>
+<li><a href="/en/freelance-tax-calculator.html">Freelance Tax & Rate</a></li>
+<li><a href="/en/loan-calculator.html">Loan & Mortgage Payment</a></li>
+</ul></div>
+    <div class="footer-col"><h2>Guides</h2><ul>
+<li><a href="/en/guides/hourly-vs-salary.html">Hourly vs. annual pay</a></li>
+<li><a href="/en/guides/compound-interest-explained.html">How compound interest works</a></li>
+<li><a href="/en/guides/freelance-taxes-guide.html">Freelance taxes & rates</a></li>
+<li><a href="/en/guides/mortgage-amortization.html">Mortgage amortization</a></li>
+</ul></div>
+    <div class="footer-col"><h2>Site</h2><ul>
+<li><a href="/en/about.html">About</a></li>
+<li><a href="/en/contact.html">Contact</a></li>
+<li><a href="/en/privacy.html">Privacy Policy</a></li>
+<li><a href="/en/terms.html">Terms & Disclaimer</a></li>
+</ul></div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p class="disclaimer"><strong>Disclaimer</strong> PayCalc provides free estimates for planning and education. Results are not tax, legal, investment, or financial advice. Figures depend on rules that change and on details we do not collect; confirm important decisions with a qualified professional or the official source.</p>
+    <p class="copyright">© 2026 PayCalc. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mortgage Amortization, Read Line by Line | PayCalc</title>
+<meta name="description" content="How an amortization schedule works, why early payments are mostly interest, what extra payments really save, and how 15-year and 30-year loans compare at the same rate." />
+<link rel="canonical" href="https://aonf01.github.io/en/guides/mortgage-amortization.html" />
+<link rel="alternate" hreflang="en" href="https://aonf01.github.io/en/guides/mortgage-amortization.html" />
+<link rel="alternate" hreflang="ko" href="https://aonf01.github.io/ko/guides/loan-repayment-guide.html" />
+<link rel="alternate" hreflang="x-default" href="https://aonf01.github.io/en/guides/mortgage-amortization.html" />
+<meta name="google-adsense-account" content="ca-pub-1311619608444698" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0f766e" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="PayCalc" />
+<meta property="og:title" content="Mortgage Amortization, Read Line by Line | PayCalc" />
+<meta property="og:description" content="How an amortization schedule works, why early payments are mostly interest, what extra payments really save, and how 15-year and 30-year loans compare at the same rate." />
+<meta property="og:url" content="https://aonf01.github.io/en/guides/mortgage-amortization.html" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/style.css" />
+<script src="/assets/js/app.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1311619608444698" crossorigin="anonymous"></script>
+</head>
+<body class="page-guide">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/en/index.html" aria-label="PayCalc home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text"><strong>PayCalc</strong><small>Salary, tax & finance calculators</small></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Menu">
+      <a href="/en/salary-calculator.html">Salary</a>
+      <a href="/en/compound-interest-calculator.html">Compound Interest</a>
+      <a href="/en/freelance-tax-calculator.html">Freelance Tax</a>
+      <a href="/en/loan-calculator.html">Loan</a>
+      <a href="/en/guides.html" class="is-active">Guides</a>
+      <a href="/en/about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="/ko/guides/loan-repayment-guide.html" title="View this page in Korean" hreflang="ko">한국어</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <article class="prose" style="padding-top:34px">
+    <p class="crumb"><a href="/en/index.html">PayCalc</a> / <a href="/en/guides.html">Guides</a> / Borrowing</p>
+    <header class="article-header" style="padding-top:0">
+      <h1>Mortgage amortization, read line by line</h1>
+      <p class="article-meta"><span>Borrowing</span><span>Updated 16 December 2026</span><span>8 min read</span></p>
+      <p class="lead" style="color:var(--muted);font-size:1.06rem">A mortgage payment looks constant, but nothing inside it is. Each month the interest share shrinks and the principal share grows, slowly at first and then quickly. Understanding that curve is what makes it possible to judge whether a shorter term, a smaller loan or an extra $200 a month is the better use of the same money.</p>
+    </header>
+
+    <h2>The payment is fixed; the composition is not</h2>
+    <p>Interest is charged on the outstanding balance at the monthly rate. The payment is calculated so that after the final scheduled month the balance is exactly zero:</p>
+    <div class="formula">M = P × r × (1 + r)<span>^n</span> / [ (1 + r)<span>^n</span> − 1 ]
+M = payment · P = principal · r = rate ÷ 12 · n = payments</div>
+    <p>Because interest is charged on a large balance early, almost the entire first payment is interest. On $350,000 at 6.5% for 30 years, the payment is $2,212.24, and here is how the first three months split:</p>
+    <table>
+      <thead><tr><th>Month</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Balance</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>$2,212.24</td><td>$1,895.83</td><td>$316.40</td><td>$349,683.60</td></tr>
+        <tr><td>2</td><td>$2,212.24</td><td>$1,894.12</td><td>$318.12</td><td>$349,365.48</td></tr>
+        <tr><td>3</td><td>$2,212.24</td><td>$1,892.40</td><td>$319.84</td><td>$349,045.64</td></tr>
+      </tbody>
+    </table>
+    <p>After one year at $2,212 a month — $26,547 paid — the balance has fallen by about $3,900. The rest was rent on money. Principal does not overtake interest until roughly month 233 of 360.</p>
+
+    <h2>Why the total is so much larger than the loan</h2>
+    <p>Thirty years of interest on a 6.5% loan costs about 127% of the amount borrowed. That is not a hidden fee or a mistake; it is the price of spreading repayment over 360 months. Two levers change it:</p>
+    <table>
+      <thead><tr><th>$250,000 at 6.5%</th><th>30 years</th><th>15 years</th></tr></thead>
+      <tbody>
+        <tr><td>Monthly payment</td><td>$1,580.17</td><td>$2,177.77</td></tr>
+        <tr><td>Total interest</td><td>$318,861</td><td>$141,998</td></tr>
+        <tr><td>Interest as % of loan</td><td>127.5%</td><td>56.8%</td></tr>
+      </tbody>
+    </table>
+    <p>The shorter term costs 38% more per month and saves $176,863. Whether that is affordable is a cash-flow question, not a mathematical one: the right answer is the shorter term you can still pay during a bad year.</p>
+
+    <h2>What extra payments change</h2>
+    <p>Extra principal reduces the balance immediately, which reduces every future interest charge. The effect is disproportionate because the interest saved would itself have compounded over the remaining term:</p>
+    <table>
+      <thead><tr><th>$350,000 at 6.5%, 30 years</th><th>Paid off in</th><th>Total interest</th><th>Saved</th></tr></thead>
+      <tbody>
+        <tr><td>No extra</td><td>30 years</td><td>$446,406</td><td>—</td></tr>
+        <tr><td>+$100/month</td><td>26 yr 6 mo</td><td>$383,779</td><td>$62,627</td></tr>
+        <tr><td>+$200/month</td><td>23 yr 10 mo</td><td>$338,309</td><td>$108,097</td></tr>
+      </tbody>
+    </table>
+    <p>$200 a month for 24 years is $57,600 of extra payments that saves $108,097 of interest and removes six years of obligation. Two practical notes: instruct the servicer in writing to apply extra amounts to principal (otherwise it may be held as an early next payment), and check whether the loan has a prepayment penalty — most modern US mortgages do not, but some do.</p>
+
+    <h2>Bi-weekly payments, demystified</h2>
+    <p>Paying half the monthly amount every two weeks produces 26 half-payments a year, which equals 13 full monthly payments. The extra payment once a year is the entire source of the saving — not the bi-weekly schedule itself. You can get the same result by adding one twelfth of your payment each month, without paying a third-party service that charges a setup fee to do it.</p>
+
+    <h2>What the monthly payment does not include</h2>
+    <p>The number quoted by a lender is usually principal and interest only. A realistic budget also carries:</p>
+    <ul>
+      <li><strong>Property tax</strong> — often 0.5–2.5% of assessed value per year, collected monthly into escrow.</li>
+      <li><strong>Home insurance</strong> — varies by region and rises with rebuild costs.</li>
+      <li><strong>Mortgage insurance</strong> — usually required below 20% down and removable at a set loan-to-value.</li>
+      <li><strong>HOA dues</strong> — a separate monthly obligation that lenders count in your debt ratio.</li>
+      <li><strong>Maintenance</strong> — commonly budgeted at 1% of property value per year.</li>
+    </ul>
+    <p>On a $350,000 loan with $4,200 of annual tax and $1,800 of insurance, the escrow adds $500 a month, taking the real figure from $2,212 to $2,712. Enter both fields in the <a href="/en/loan-calculator.html">loan calculator</a> to see it.</p>
+
+    <h2>APR, note rate and points</h2>
+    <p>The note rate determines the payment. The APR folds in origination fees, points and mortgage insurance, which makes it a better number for comparing two offers — and a worse one for predicting next month's payment. A loan at 6.4% with two points can carry a lower APR than a 6.5% loan with no points, while requiring thousands more at closing. Compare both, and compare the cash needed at closing.</p>
+
+    <h2>Fixed or adjustable</h2>
+    <p>A fixed rate locks the payment for the whole term. An adjustable-rate mortgage starts lower and resets on a schedule, usually with a cap per adjustment and over the life of the loan. ARMs can be sensible for a buyer who is confident of selling or refinancing before the first reset; they are a poor fit for anyone whose budget only works at the teaser rate.</p>
+
+    <h2>How much house the payment implies</h2>
+    <p>Lenders often allow total housing costs up to about 28% of gross monthly income, and total debt up to 36–43%. Those ratios use gross pay; a household budget uses take-home. A payment that fits the lender's ratio can still be uncomfortable after tax, retirement contributions and childcare. Run the <a href="/en/salary-calculator.html">salary calculator</a> for the take-home figure, then test the payment against it — 30% of take-home is a stricter and often more honest ceiling.</p>
+
+    <h2>Frequently asked questions</h2>
+    <details class="faq"><summary>Does refinancing restart the amortization clock?</summary>
+      <div class="faq-body"><p>Yes. A new 30-year loan resets the schedule, so even at a lower rate the total interest can rise if you were 12 years into the old loan. Compare the new payment and the new total interest against the remaining term, not against the original loan.</p></div>
+    </details>
+    <details class="faq"><summary>Is it better to invest or prepay the mortgage?</summary>
+      <div class="faq-body"><p>Prepaying earns a guaranteed return equal to the mortgage rate, after tax. Investing has a higher expected return and more risk. Many households split the difference: capture any employer retirement match first, hold an emergency fund, then decide based on which number helps them sleep.</p></div>
+    </details>
+    <details class="faq"><summary>Why does my balance fall so slowly in the first years?</summary>
+      <div class="faq-body"><p>Because interest is charged on the remaining balance. At 6.5% on $350,000 the first month's interest is $1,896, leaving only $316 of principal from a $2,212 payment. The balance curve looks flat for years and then steepens.</p></div>
+    </details>
+    <details class="faq"><summary>Can I see the full month-by-month schedule?</summary>
+      <div class="faq-body"><p>The calculator shows a year-by-year table and the remaining balance chart. Any lender's truth-in-lending disclosure includes a complete monthly schedule you can compare against.</p></div>
+    </details>
+
+    <div class="cta-box">
+      <h2>Run your own loan</h2>
+      <p>Change the rate, the term or the extra payment and watch what happens to total interest and the payoff date.</p>
+      <a class="btn" href="/en/loan-calculator.html">Open the loan calculator</a>
+    </div>
+
+    <h2>Keep reading</h2>
+    <div class="grid grid-3">
+      <a class="card card-link" href="/en/guides/compound-interest-explained.html"><h3>Compound interest</h3><p>The same maths, working for you.</p></a>
+      <a class="card card-link" href="/en/guides/hourly-vs-salary.html"><h3>Hourly vs. salary</h3><p>What the payment costs in hours.</p></a>
+      <a class="card card-link" href="/en/guides/freelance-taxes-guide.html"><h3>Freelance tax</h3><p>Lenders average two years of profit.</p></a>
+    </div>
+  </article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand--footer" href="/en/index.html">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+        <strong>PayCalc</strong>
+      </a>
+      <p class="footer-note">Salary, tax & finance calculators</p>
+      <p class="footer-lang"><a href="/en/index.html" hreflang="en">English</a> · <a href="/ko/index.html" hreflang="ko">한국어</a></p>
+    </div>
+    <div class="footer-col"><h2>Calculators</h2><ul>
+<li><a href="/en/salary-calculator.html">Salary & Hourly to Annual</a></li>
+<li><a href="/en/compound-interest-calculator.html">Compound Interest & Retirement</a></li>
+<li><a href="/en/freelance-tax-calculator.html">Freelance Tax & Rate</a></li>
+<li><a href="/en/loan-calculator.html">Loan & Mortgage Payment</a></li>
+</ul></div>
+    <div class="footer-col"><h2>Guides</h2><ul>
+<li><a href="/en/guides/hourly-vs-salary.html">Hourly vs. annual pay</a></li>
+<li><a href="/en/guides/compound-interest-explained.html">How compound interest works</a></li>
+<li><a href="/en/guides/freelance-taxes-guide.html">Freelance taxes & rates</a></li>
+<li><a href="/en/guides/mortgage-amortization.html">Mortgage amortization</a></li>
+</ul></div>
+    <div class="footer-col"><h2>Site</h2><ul>
+<li><a href="/en/about.html">About</a></li>
+<li><a href="/en/contact.html">Contact</a></li>
+<li><a href="/en/privacy.html">Privacy Policy</a></li>
+<li><a href="/en/terms.html">Terms & Disclaimer</a></li>
+</ul></div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p class="disclaimer"><strong>Disclaimer</strong> PayCalc provides free estimates for planning and education. Results are not tax, legal, investment, or financial advice. Figures depend on rules that change and on details we do not collect; confirm important decisions with a qualified professional or the official source.</p>
+    <p class="copyright">© 2026 PayCalc. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

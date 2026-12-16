@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Salary & Hourly-to-Annual Calculator (2026) | PayCalc</title>
+<meta name="description" content="Convert an hourly wage to annual salary or a salary to an hourly rate, then estimate 2026 US take-home pay with federal tax, FICA and state tax. Free, no sign-up." />
+<link rel="canonical" href="https://aonf01.github.io/en/salary-calculator.html" />
+<link rel="alternate" hreflang="en" href="https://aonf01.github.io/en/salary-calculator.html" />
+<link rel="alternate" hreflang="ko" href="https://aonf01.github.io/ko/salary-calculator.html" />
+<link rel="alternate" hreflang="x-default" href="https://aonf01.github.io/en/salary-calculator.html" />
+<meta name="google-adsense-account" content="ca-pub-1311619608444698" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0f766e" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="PayCalc" />
+<meta property="og:title" content="Salary & Hourly-to-Annual Calculator (2026) | PayCalc" />
+<meta property="og:description" content="Convert an hourly wage to annual salary or a salary to an hourly rate, then estimate 2026 US take-home pay with federal tax, FICA and state tax. Free, no sign-up." />
+<meta property="og:url" content="https://aonf01.github.io/en/salary-calculator.html" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/style.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Salary & Hourly-to-Annual Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","url":"https://aonf01.github.io/en/salary-calculator.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert hourly pay to annual salary and estimate 2026 US take-home pay."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PayCalc","item":"https://aonf01.github.io/en/"},{"@type":"ListItem","position":2,"name":"Salary & Hourly-to-Annual Calculator"}]}]}</script>
+<script src="/assets/js/calc.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1311619608444698" crossorigin="anonymous"></script>
+</head>
+<body class="page-tool">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/en/index.html" aria-label="PayCalc home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text"><strong>PayCalc</strong><small>Salary, tax & finance calculators</small></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Menu">
+      <a href="/en/salary-calculator.html" class="is-active">Salary</a>
+      <a href="/en/compound-interest-calculator.html">Compound Interest</a>
+      <a href="/en/freelance-tax-calculator.html">Freelance Tax</a>
+      <a href="/en/loan-calculator.html">Loan</a>
+      <a href="/en/guides.html">Guides</a>
+      <a href="/en/about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="/ko/salary-calculator.html" title="View this page in Korean" hreflang="ko">한국어</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <div class="tool-page-head">
+    <p class="crumb"><a href="/en/index.html">PayCalc</a> / Salary calculator</p>
+    <h1>Salary &amp; Hourly-to-Annual Calculator</h1>
+    <p class="lead">Type the number you know — an hourly rate or an annual salary — and read it in every other unit: daily, weekly, bi-weekly, semi-monthly, monthly and yearly. The second half of the page turns that gross figure into an estimated US take-home amount using 2026 federal brackets, Social Security and Medicare. <span class="badge-2026">2026 rates</span></p>
+  </div>
+
+  <section id="calc-salary" aria-label="Salary and hourly pay calculator">
+    <div class="calc">
+      <form class="panel" onsubmit="return false">
+        <div class="panel-head">
+          <h2>1. What do you know?</h2>
+          <span class="hint">USD</span>
+        </div>
+        <div class="field">
+          <div class="segmented" role="group" aria-label="Pay basis">
+            <label><input type="radio" name="payBasis" value="hourly" checked /><span>Hourly rate</span></label>
+            <label><input type="radio" name="payBasis" value="annual" /><span>Annual salary</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="sal-amount" id="sal-amount-label">Hourly rate (USD)</label>
+          <div class="input-wrap">
+            <span class="prefix">$</span>
+            <input type="number" id="sal-amount" inputmode="decimal" min="0" step="0.01" value="28" />
+          </div>
+          <span class="sub" id="sal-amount-hint">Gross pay per hour before tax</span>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="sal-hours">Hours per week</label>
+            <input type="number" id="sal-hours" inputmode="decimal" min="1" max="168" step="0.5" value="40" />
+          </div>
+          <div class="field">
+            <label for="sal-weeks">Paid weeks per year</label>
+            <input type="number" id="sal-weeks" inputmode="decimal" min="1" max="53" step="0.5" value="52" />
+            <span class="sub">52 if paid every week, 50 if two unpaid weeks</span>
+          </div>
+        </div>
+        <div class="note">
+          <p>That works out to <strong><span id="sal-hours-year">2,080</span> paid hours a year</strong> at this setting.</p>
+        </div>
+      </form>
+
+      <div class="panel panel--result">
+        <div class="result-hero">
+          <div class="k">Annual pay</div>
+          <div class="v" id="out-annual">$58,240</div>
+          <div class="s">Gross, before tax and deductions</div>
+        </div>
+        <table class="data">
+          <tbody>
+            <tr><td>Per hour</td><td id="out-hourly">$28.00</td></tr>
+            <tr><td>Per day (8-hour day)</td><td id="out-daily">$224.00</td></tr>
+            <tr><td>Per week</td><td id="out-weekly">$1,120.00</td></tr>
+            <tr><td>Every two weeks</td><td id="out-biweekly">$2,240.00</td></tr>
+            <tr><td>Semi-monthly (24 paychecks)</td><td id="out-semi">$2,426.67</td></tr>
+            <tr><td>Per month</td><td id="out-monthly">$4,853.33</td></tr>
+                      </tbody>
+        </table>
+        <p class="assume">Daily pay assumes an 8-hour working day within the weekly hours you entered. Semi-monthly means two fixed paychecks a month (24 a year); bi-weekly means every 14 days (26 a year), which is why those two rows differ.</p>
+      </div>
+    </div>
+
+    <h2>2. Estimated take-home pay (2026, United States)</h2>
+    <p style="color:var(--muted);max-width:70ch;margin-top:-6px">Optional. Leave state tax at 0% if your state has no income tax or you only want the federal picture. Retirement deferrals and health premiums are treated as pre-tax, which is how most payroll systems handle them.</p>
+
+    <div class="calc" style="margin-top:14px">
+      <form class="panel" onsubmit="return false">
+        <div class="panel-head">
+          <h3>Payroll details</h3>
+          <span class="hint">Annual figures</span>
+        </div>
+        <div class="field">
+          <label for="th-filing">Filing status</label>
+          <select id="th-filing">
+            <option value="single">Single</option>
+            <option value="mfj">Married filing jointly</option>
+            <option value="hoh">Head of household</option>
+          </select>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="th-401k">401(k) deferral</label>
+            <div class="input-wrap">
+              <input type="number" id="th-401k" inputmode="decimal" min="0" max="100" step="0.5" value="5" />
+              <span class="suffix">%</span>
+            </div>
+            <span class="sub">Capped at the $24,500 elective limit</span>
+          </div>
+          <div class="field">
+            <label for="th-state-rate">State income tax</label>
+            <div class="input-wrap">
+              <input type="number" id="th-state-rate" inputmode="decimal" min="0" max="20" step="0.1" value="5" />
+              <span class="suffix">%</span>
+            </div>
+            <span class="sub">Flat rate; 0 if none</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="th-premium">Health insurance premiums</label>
+          <div class="input-wrap">
+            <span class="prefix">$</span>
+            <input type="number" id="th-premium" inputmode="decimal" min="0" step="100" value="1800" />
+          </div>
+          <span class="sub">Your share per year, taken pre-tax</span>
+        </div>
+        <p class="assume">Federal tax uses the 2026 standard deduction ($16,100 single, $32,200 married filing jointly, $24,150 head of household) and the seven 2026 brackets. FICA is 6.2% Social Security up to $184,500 of wages plus 1.45% Medicare. The additional 0.9% Medicare surtax above $200,000 and all credits except the standard deduction are ignored.</p>
+      </form>
+
+      <div class="panel panel--result">
+        <div class="result-hero">
+          <div class="k">Estimated take-home pay</div>
+          <div class="v" id="th-net">$42,513</div>
+          <div class="s">Per year, after tax, 401(k) and premiums</div>
+          <div class="result-split">
+            <div>Per month<b id="th-monthly">$3,543</b></div>
+            <div>Per paycheck (bi-weekly)<b id="th-biweekly">$1,635</b></div>
+            <div>Effective deduction rate<b id="th-eff">27.0%</b></div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="k">Gross pay</div><div class="v" id="th-gross">$58,240</div></div>
+          <div class="stat"><div class="k">Taxable income</div><div class="v" id="th-taxable">$37,428</div></div>
+          <div class="stat"><div class="k">Federal income tax</div><div class="v" id="th-fed">$4,243</div></div>
+          <div class="stat"><div class="k">Social Security + Medicare</div><div class="v" id="th-fica">$4,095</div></div>
+          <div class="stat"><div class="k">State income tax</div><div class="v" id="th-state">$2,676</div></div>
+          <div class="stat"><div class="k">Retirement contribution</div><div class="v" id="th-deferral">$2,912</div></div>
+        </div>
+        <div class="bar-list" id="th-bars"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose section">
+    <h2>How the hourly-to-annual conversion works</h2>
+    <p>Almost every salary question reduces to one multiplication. An hourly wage becomes an annual salary by multiplying three numbers: the rate, the hours in a week, and the weeks in a year.</p>
+    <div class="formula">annual = hourly × hours per week × weeks per year
+hourly  = annual ÷ (hours per week <span>×</span> weeks per year)</div>
+    <p>With the default settings — 40 hours and 52 weeks — the denominator is 2,080 hours. That single number, 2,080, is where the widely quoted "divide the salary by 2,000" shortcut comes from. It is close enough for a conversation and wrong by about 4% for a real budget, which is why this calculator uses the exact hours you enter instead of a rule of thumb.</p>
+    <p>Every other figure on the page is derived from those two anchor numbers:</p>
+    <table>
+      <thead><tr><th>Figure</th><th>How it is calculated</th><th>Why it can differ from a paycheck</th></tr></thead>
+      <tbody>
+        <tr><td>Weekly</td><td>hourly × hours per week</td><td>Overtime or unpaid breaks change actual hours</td></tr>
+        <tr><td>Bi-weekly</td><td>weekly × 2</td><td>26 paychecks, so two months a year have three</td></tr>
+        <tr><td>Semi-monthly</td><td>annual ÷ 24</td><td>Fixed 1st/15th schedule, 24 paychecks</td></tr>
+        <tr><td>Monthly</td><td>annual ÷ 12</td><td>A budgeting figure, not a pay schedule</td></tr>
+        <tr><td>Daily</td><td>hourly × (weekly hours ÷ 5)</td><td>An 8-hour day, not a 7.5-hour day</td></tr>
+      </tbody>
+    </table>
+
+    <h2>The 2,080-hour convention, and when it misleads</h2>
+    <p>2,080 hours assumes you are paid for 52 weeks of 40 hours. Salaried employees are usually paid for all 52 weeks, including vacation and holidays, so 2,080 is the right denominator for comparing a salary with an hourly offer — but only if the hourly job also pays for those weeks. A contractor who bills 46 weeks a year has 1,840 billable hours, and an hourly worker with no paid leave who takes two weeks off earns 50 weeks of pay, not 52.</p>
+    <p>Change the "paid weeks per year" field to reflect the real arrangement before comparing offers. Two jobs at the same nominal rate can differ by 4% in annual pay purely from paid leave, and a contractor's billed rate has to cover the weeks they do not bill at all.</p>
+    <blockquote><p><strong>Rule of thumb:</strong> a $1/hour raise on a 40-hour, 52-week schedule is worth about $2,080 a year before tax — roughly $1,600 after a 23% combined deduction rate.</p></blockquote>
+
+    <h2>From gross to take-home: the 2026 order of operations</h2>
+    <p>The take-home estimate follows the order a payroll system uses. Each step reduces the amount that the next step taxes:</p>
+    <ol>
+      <li><strong>Pre-tax deductions come out first.</strong> A traditional 401(k) deferral and your share of health premiums reduce taxable wages but not Social Security and Medicare wages.</li>
+      <li><strong>FICA is charged on those reduced wages.</strong> 6.2% for Social Security up to the 2026 wage base of $184,500, plus 1.45% for Medicare with no ceiling.</li>
+      <li><strong>The standard deduction is subtracted</strong> — $16,100 for a single filer in 2026 — and the remaining taxable income is run through the brackets.</li>
+      <li><strong>State income tax</strong> is estimated as a flat percentage of the same wages. Real state rules have their own brackets, deductions and local add-ons.</li>
+    </ol>
+    <table>
+      <thead><tr><th>2026 federal bracket (single)</th><th>Rate</th><th>Married filing jointly</th></tr></thead>
+      <tbody>
+        <tr><td>Up to $12,400</td><td>10%</td><td>Up to $24,800</td></tr>
+        <tr><td>$12,401 – $50,400</td><td>12%</td><td>$24,801 – $100,800</td></tr>
+        <tr><td>$50,401 – $105,700</td><td>22%</td><td>$100,801 – $211,400</td></tr>
+        <tr><td>$105,701 – $201,775</td><td>24%</td><td>$211,401 – $403,550</td></tr>
+        <tr><td>$201,776 – $256,225</td><td>32%</td><td>$403,551 – $512,450</td></tr>
+        <tr><td>$256,226 – $640,600</td><td>35%</td><td>$512,451 – $768,700</td></tr>
+        <tr><td>Above $640,600</td><td>37%</td><td>Above $768,700</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Worked example: $28 an hour, single, no state tax</h2>
+    <p>At $28 an hour for 40 hours and 52 weeks, gross pay is $58,240. Assume no 401(k) and no premiums, a single filer and a state with no income tax:</p>
+    <ul>
+      <li>FICA: 6.2% of $58,240 is $3,610.88, plus 1.45% ($844.48) = <strong>$4,455.36</strong></li>
+      <li>Taxable income: $58,240 − $16,100 = <strong>$42,140</strong></li>
+      <li>Federal tax: $1,240 on the first $12,400 plus 12% of the remaining $29,740 = <strong>$4,808.80</strong></li>
+      <li>Take-home: $58,240 − $4,455.36 − $4,808.80 = <strong>$48,975.84 a year</strong>, or about $4,081 a month</li>
+    </ul>
+    <p>The effective deduction rate is 15.9% — well below the 22% bracket someone might assume applies to a $58,000 salary, because brackets are marginal and the standard deduction removes the first $16,100 from tax entirely.</p>
+
+    <h2>What this estimate leaves out</h2>
+    <ul>
+      <li><strong>Credits and itemised deductions.</strong> The child tax credit, education credits, mortgage interest and charitable giving can all move the final number.</li>
+      <li><strong>Local taxes.</strong> City and county income taxes exist in several states and are not modelled here.</li>
+      <li><strong>Overtime, bonuses and commissions.</strong> Add them to the annual figure before estimating tax.</li>
+      <li><strong>Wage base effects.</strong> Above $184,500, Social Security stops, so the marginal deduction rate falls by 6.2 percentage points.</li>
+      <li><strong>Paycheck timing.</strong> Withholding tables spread tax across 26 or 24 paychecks; a mid-year raise or bonus changes the per-paycheck figure even when the annual total is right.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <details class="faq"><summary>Is a $30 an hour job the same as a $62,400 salary?</summary>
+      <div class="faq-body"><p>At 40 hours a week and 52 paid weeks, yes: $30 × 2,080 = $62,400. The comparison breaks if the hourly job has no paid leave. With two unpaid weeks it pays $60,000, and a salaried offer of $62,400 with full paid leave is worth more than the hourly rate suggests.</p></div>
+    </details>
+    <details class="faq"><summary>Why is my bi-weekly pay not half my monthly pay?</summary>
+      <div class="faq-body"><p>Bi-weekly pay divides the year into 26 checks, monthly pay into 12. Half of a monthly check is 1/24 of the year, which is larger than 1/26. Two months each year contain three bi-weekly paychecks, which is why annual budgeting with 26 checks needs a plan for the extra ones.</p></div>
+    </details>
+    <details class="faq"><summary>Does a 401(k) contribution lower my take-home pay by the full amount?</summary>
+      <div class="faq-body"><p>No. Deferrals reduce taxable wages, so each dollar deferred also saves federal and state income tax — though not FICA. Someone in the 22% federal and 5% state brackets keeps 27 cents of tax for every dollar contributed, so a $5,000 deferral reduces take-home pay by about $3,650.</p></div>
+    </details>
+    <details class="faq"><summary>How do I compare an hourly contract rate with a salary?</summary>
+      <div class="faq-body"><p>Start with the annual figure for the contract: rate × billable hours per year. Then subtract what an employer would otherwise pay — the employer half of FICA (7.65%), health insurance, paid leave and retirement matching. A common shortcut is to require 25–40% above the equivalent salary; the freelance calculator on this site builds the rate from the income you want to keep instead of a flat markup.</p></div>
+    </details>
+    <details class="faq"><summary>Which hours should I enter for a part-time job?</summary>
+      <div class="faq-body"><p>The hours you are actually paid for in a normal week. Thirty hours a week at $22 is $34,320 a year on a 52-week basis. If the schedule varies, use an average week and treat the result as an estimate.</p></div>
+    </details>
+    <details class="faq"><summary>Is this calculator accurate for 2026 taxes?</summary>
+      <div class="faq-body"><p>It uses the 2026 federal brackets, standard deduction and FICA wage base published by the IRS and SSA, and the 2026 rules for pre-tax retirement contributions. It is an estimate: it does not file anything, does not include credits, and models state tax as a flat rate. Use it for planning, then confirm against your actual pay stub or a tax professional.</p></div>
+    </details>
+
+    <div class="cta-box">
+      <h2>Next: how compounding changes the same salary over 30 years</h2>
+      <p>Take the monthly take-home figure above, invest part of it, and see what it becomes with the compound interest calculator.</p>
+      <a class="btn" href="/en/compound-interest-calculator.html">Open the compound interest calculator</a>
+    </div>
+
+    <h2>Related calculators</h2>
+    <div class="grid grid-3">
+      <a class="card card-link" href="/en/compound-interest-calculator.html"><h3>Compound interest</h3><p>Monthly contributions, any compounding frequency, inflation-adjusted value.</p></a>
+      <a class="card card-link" href="/en/freelance-tax-calculator.html"><h3>Freelance rate &amp; tax</h3><p>What to charge, and what a 1099 income really leaves you.</p></a>
+      <a class="card card-link" href="/en/loan-calculator.html"><h3>Loan &amp; mortgage</h3><p>Monthly payment, total interest, extra-payment savings.</p></a>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand--footer" href="/en/index.html">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+        <strong>PayCalc</strong>
+      </a>
+      <p class="footer-note">Salary, tax & finance calculators</p>
+      <p class="footer-lang"><a href="/en/index.html" hreflang="en">English</a> · <a href="/ko/index.html" hreflang="ko">한국어</a></p>
+    </div>
+    <div class="footer-col"><h2>Calculators</h2><ul>
+<li><a href="/en/salary-calculator.html">Salary & Hourly to Annual</a></li>
+<li><a href="/en/compound-interest-calculator.html">Compound Interest & Retirement</a></li>
+<li><a href="/en/freelance-tax-calculator.html">Freelance Tax & Rate</a></li>
+<li><a href="/en/loan-calculator.html">Loan & Mortgage Payment</a></li>
+</ul></div>
+    <div class="footer-col"><h2>Guides</h2><ul>
+<li><a href="/en/guides/hourly-vs-salary.html">Hourly vs. annual pay</a></li>
+<li><a href="/en/guides/compound-interest-explained.html">How compound interest works</a></li>
+<li><a href="/en/guides/freelance-taxes-guide.html">Freelance taxes & rates</a></li>
+<li><a href="/en/guides/mortgage-amortization.html">Mortgage amortization</a></li>
+</ul></div>
+    <div class="footer-col"><h2>Site</h2><ul>
+<li><a href="/en/about.html">About</a></li>
+<li><a href="/en/contact.html">Contact</a></li>
+<li><a href="/en/privacy.html">Privacy Policy</a></li>
+<li><a href="/en/terms.html">Terms & Disclaimer</a></li>
+</ul></div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p class="disclaimer"><strong>Disclaimer</strong> PayCalc provides free estimates for planning and education. Results are not tax, legal, investment, or financial advice. Figures depend on rules that change and on details we do not collect; confirm important decisions with a qualified professional or the official source.</p>
+    <p class="copyright">© 2026 PayCalc. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
