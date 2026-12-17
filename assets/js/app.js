@@ -792,7 +792,7 @@
         var rows = [];
         var step = Math.max(1, Math.round(res.years.length / 12));
         res.years.forEach(function (y, idx) {
-          if ((idx + 1) % step !== 0 && idx !== res.years.length - 1) return;
+          if (idx !== 0 && (idx + 1) % step !== 0 && idx !== res.years.length - 1) return;
           rows.push("<tr><td>" + y.year + "年目</td><td>" + yen(y.principal) + "</td><td>" + yen(y.interest) +
             "</td><td>" + yen(y.balance) + "</td></tr>");
         });
