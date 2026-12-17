@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>元利均等と元金均等の違い｜返済額と利息の総額を比較 | PayCalc</title>
+<meta name="description" content="住宅ローンの2つの返済方式、元利均等と元金均等の計算式と総返済額の差、繰上返済の効果、金利が0.5％変わると何が変わるのかを試算つきで解説します。" />
+<link rel="canonical" href="https://aonf01.github.io/ja/guides/loan-repayment-guide.html" />
+<link rel="alternate" hreflang="ja" href="https://aonf01.github.io/ja/guides/loan-repayment-guide.html" />
+<link rel="alternate" hreflang="en" href="https://aonf01.github.io/en/guides/mortgage-amortization.html" />
+<link rel="alternate" hreflang="ko" href="https://aonf01.github.io/ko/guides/loan-repayment-guide.html" />
+<link rel="alternate" hreflang="x-default" href="https://aonf01.github.io/en/guides/mortgage-amortization.html" />
+<meta name="google-adsense-account" content="ca-pub-1311619608444698" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0f766e" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="PayCalc" />
+<meta property="og:title" content="元利均等と元金均等の違い｜返済額と利息の総額を比較 | PayCalc" />
+<meta property="og:description" content="住宅ローンの2つの返済方式、元利均等と元金均等の計算式と総返済額の差、繰上返済の効果、金利が0.5％変わると何が変わるのかを試算つきで解説します。" />
+<meta property="og:url" content="https://aonf01.github.io/ja/guides/loan-repayment-guide.html" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/style.css" />
+<script src="/assets/js/app.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1311619608444698" crossorigin="anonymous"></script>
+</head>
+<body class="page-page">
+
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ja/index.html" aria-label="PayCalc ホーム">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text"><strong>PayCalc</strong><small>給与・税金・お金の計算機</small></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="メニュー">
+      <a href="/ja/salary-calculator.html">手取り計算</a>
+      <a href="/ja/compound-interest-calculator.html">複利・積立</a>
+      <a href="/ja/freelance-tax-calculator.html">フリーランス税</a>
+      <a href="/ja/loan-calculator.html">ローン</a>
+      <a href="/ja/guides.html" class="is-active">ガイド</a>
+      <a href="/ja/about.html">運営者情報</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="/en/guides/mortgage-amortization.html" title="View this page in English" hreflang="en">EN</a>
+      <a class="lang-switch" href="/ko/guides/loan-repayment-guide.html" title="한국어로 보기" hreflang="ko">KO</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">メニュー</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <article class="prose" style="padding-top:34px">
+    <p class="crumb"><a href="/ja/index.html">PayCalc</a> / <a href="/ja/guides.html">ガイド</a> / 元利均等と元金均等</p>
+    <h1>元利均等と元金均等の違い</h1>
+    <p class="lead" style="color:var(--muted);font-size:1.06rem">住宅ローンの返済方式は、元利均等と元金均等の2つです。同じ借入額・同じ金利・同じ期間でも、総返済額は数十万円変わります。どちらが良いかは家計の形で変わるので、まず計算の仕組みと数字の差を押さえましょう。</p>
+
+    <h2>1. 2つの方式の違い</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th></th><th>元利均等</th><th>元金均等</th></tr></thead>
+        <tbody>
+          <tr><td>毎月の返済額</td><td>最後まで一定</td><td>最初が高く、少しずつ減る</td></tr>
+          <tr><td>元金の返済</td><td>最初は少なく、後半に増える</td><td>毎月一定</td></tr>
+          <tr><td>利息の総額</td><td>多い</td><td>少ない</td></tr>
+          <tr><td>返済開始時の負担</td><td>軽い</td><td>重い</td></tr>
+          <tr><td>繰上返済の効果</td><td>大きい（期間短縮型）</td><td>大きい</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>元利均等は「毎月の支払いを一定にする」方式で、利息が先に多く、元金は後から減ります。元金均等は「元金を毎月同じだけ返す」方式で、残高が早く減るため利息が少なく済みます。</p>
+
+    <h2>2. 計算式</h2>
+    <div class="formula">元利均等: 毎月返済額 = P × i × (1 + i)<span>n</span> ÷ [ (1 + i)<span>n</span> − 1 ]
+元金均等: 毎月返済額 = P ÷ n ＋ 残高 × i
+P = 借入額 · i = 年利 ÷ 12 · n = 返済回数</div>
+    <p>3,000万円・年1.5％・35年（420回）で計算すると、元利均等は毎月91,855円、元金均等は初回108,929円から最終回71,518円へと下がります。利息の総額は、元利均等が8,579,239円、元金均等が7,893,750円。差は685,489円です。</p>
+
+    <h2>3. 金利と期間で差はどう変わるか</h2>
+    <p>金利が高いほど、また期間が長いほど、元金均等の利息の利点は大きくなります。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>3,000万円・35年</th><th>元利均等の利息</th><th>元金均等の利息</th><th>差</th></tr></thead>
+        <tbody>
+          <tr><td>年1.0％</td><td>5,567,998円</td><td>5,262,500円</td><td>305,498円</td></tr>
+          <tr><td>年1.5％</td><td>8,579,239円</td><td>7,893,750円</td><td>685,489円</td></tr>
+          <tr><td>年2.0％</td><td>11,739,109円</td><td>10,525,000円</td><td>1,214,109円</td></tr>
+          <tr><td>年2.5％</td><td>15,044,397円</td><td>13,156,250円</td><td>1,888,147円</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>金利1.5％・35年では差は68万円ですが、金利2.5％なら差は189万円まで広がります。金利が高いときに元金均等を選ぶ理由は、ここにあります。一方、金利が1％を切るような低金利では、差は40万円程度です。</p>
+
+    <h2>4. 元金均等の「最初の負担」をどう見るか</h2>
+    <p>元金均等の初回返済額は、元利均等より1万7千円ほど高くなります。返済開始直後は、家具・家電、引っ越し、登記費用などで現金が出ていきます。この時期に毎月の負担が大きいと、生活費の予備費が薄くなります。</p>
+    <p>逆に、10年後・20年後に教育費や介護で出費が増えるなら、返済額が下がっていく元金均等は家計の形に合っています。どちらの方式も、繰上返済をすれば利息は減らせるので、「毎月の余裕をどう配分するか」で選ぶのが現実的です。</p>
+
+    <h2>5. 繰上返済の効果</h2>
+    <p>3,000万円・年1.5％・35年の元利均等で、5年後に500万円を期間短縮型で繰り上げると、残りの期間は約6年10か月縮み、利息は約245万円減ります。同じ500万円を返済額軽減型で繰り上げると、期間は変わらず毎月の返済額が約17,000円下がり、利息の軽減は約121万円です。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>5年後に500万円を繰上返済</th><th>期間短縮型</th><th>返済額軽減型</th></tr></thead>
+        <tbody>
+          <tr><td>残りの期間</td><td>30年 → 約23年3か月</td><td>30年のまま</td></tr>
+          <tr><td>毎月の返済額</td><td>変更なし（91,855円）</td><td>約17,000円下がる</td></tr>
+          <tr><td>利息の軽減</td><td>約245万円</td><td>約121万円</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>利息を減らす目的なら期間短縮型、家計を楽にする目的なら返済額軽減型です。繰上返済の手数料がかかる金融機関もあるので、事前に確認してください。</p>
+
+    <h2>6. 金利が変わるとどうなるか</h2>
+    <p>変動金利の場合、金利が上がると返済額か期間が変わります。多くの金融機関は5年ルールと125％ルールを採用しているので、金利が上がってもすぐに返済額が倍になるわけではありません。ただし、返済額が据え置かれると元金が減りにくくなり、最終的に支払う利息は増えます。</p>
+    <p>変動金利を選ぶなら、金利が1％・2％上がった場合の返済額を計算して、家計が耐えられるかを確認しておきましょう。3,000万円・残り30年で金利が1％上がると、毎月の返済額は約1万5千円増えます。</p>
+
+    <h2>7. よくある判断ミス</h2>
+    <ul>
+      <li><strong>毎月の返済額だけで選ぶ</strong> — 総返済額と利息を見ないと、長期の負担が見えません。</li>
+      <li><strong>元金均等が常に得だと思う</strong> — 利息は減りますが、当初の負担が重く、予備費を削ってしまうと本末転倒です。</li>
+      <li><strong>繰上返済をしない</strong> — 低金利でも、期間短縮型の繰上返済は確実に利息を減らします。</li>
+      <li><strong>住宅ローン控除を返済額の軽減と混同する</strong> — 控除は税金が減る仕組みで、毎月の返済額は変わりません。</li>
+    </ul>
+
+    <div class="cta-box">
+      <h2>数字を入れて比べる</h2>
+      <p>借入額・金利・期間を入れて、元利均等と元金均等を切り替えると、毎月の返済額・利息・年ごとの残高が並びます。</p>
+      <a class="btn" href="/ja/loan-calculator.html">ローン返済額計算機を開く</a>
+    </div>
+
+    <h2>関連ページ</h2>
+    <div class="grid grid-3">
+      <a class="card card-link" href="/ja/loan-calculator.html"><h3>ローン返済額計算機</h3><p>2つの方式を切り替えて比較。</p></a>
+      <a class="card card-link" href="/ja/compound-interest-calculator.html"><h3>複利・積立計算機</h3><p>繰上返済と運用の比較に。</p></a>
+      <a class="card card-link" href="/ja/salary-calculator.html"><h3>手取り計算機</h3><p>返済に回せる金額を確認。</p></a>
+    </div>
+    <p style="color:var(--muted);font-size:.9rem">最終更新: 2026年12月17日</p>
+  </article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand--footer" href="/ja/index.html">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+        <strong>PayCalc</strong>
+      </a>
+      <p class="footer-note">給与・税金・お金の計算機</p>
+      <p class="footer-lang"><a href="/ja/index.html" hreflang="ja">日本語</a> · <a href="/en/index.html" hreflang="en">English</a> · <a href="/ko/index.html" hreflang="ko">한국어</a></p>
+    </div>
+    <div class="footer-col"><h2>計算機</h2><ul>
+<li><a href="/ja/salary-calculator.html">手取り計算（社会保険料・税）</a></li>
+<li><a href="/ja/compound-interest-calculator.html">複利・積立</a></li>
+<li><a href="/ja/freelance-tax-calculator.html">フリーランスの税金</a></li>
+<li><a href="/ja/loan-calculator.html">ローン返済額</a></li>
+</ul></div>
+    <div class="footer-col"><h2>ガイド</h2><ul>
+<li><a href="/ja/guides/take-home-pay-guide.html">手取り額の決まり方</a></li>
+<li><a href="/ja/guides/compound-interest-guide.html">複利の仕組み</a></li>
+<li><a href="/ja/guides/freelance-tax-guide.html">フリーランスの確定申告</a></li>
+<li><a href="/ja/guides/loan-repayment-guide.html">元利均等と元金均等</a></li>
+<li><a href="/ja/guides/year-end-tax-adjustment-2026.html">年末調整のポイント</a></li>
+</ul></div>
+    <div class="footer-col"><h2>サイト</h2><ul>
+<li><a href="/ja/about.html">運営者情報</a></li>
+<li><a href="/ja/contact.html">お問い合わせ</a></li>
+<li><a href="/ja/privacy.html">プライバシーポリシー</a></li>
+<li><a href="/ja/terms.html">利用規約・免責</a></li>
+</ul></div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p class="disclaimer"><strong>免責事項</strong> PayCalcの計算結果は、計画づくりと学習のための参考値です。税務・法務・投資・金融の助言ではありません。制度や料率は変わり、入力していない事情によって結果も変わります。重要な判断は専門家または公式の情報でご確認ください。</p>
+    <p class="copyright">© 2026 PayCalc. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

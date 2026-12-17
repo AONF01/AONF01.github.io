@@ -697,5 +697,267 @@
     };
   };
 
+  /* ============================== Japanese figures (2026 / 令和8年度) ====== */
+
+  // 所得税の速算表（令和8年分・国税庁 No.2260）: [課税所得の上限, 税率, 控除額]
+  C.JP_BRACKETS = [
+    [1949000, 0.05, 0],
+    [3299000, 0.10, 97500],
+    [6949000, 0.20, 427500],
+    [8999000, 0.23, 636000],
+    [17999000, 0.33, 1536000],
+    [39999000, 0.40, 2796000],
+    [Infinity, 0.45, 4796000]
+  ];
+
+  C.jpTax = function (taxable) {
+    if (!(taxable > 0)) return 0;
+    for (var i = 0; i < C.JP_BRACKETS.length; i++) {
+      var b = C.JP_BRACKETS[i];
+      if (taxable <= b[0]) return Math.max(0, taxable * b[1] - b[2]);
+    }
+    return 0;
+  };
+
+  // 復興特別所得税（基準所得税額の2.1%、令和19年分まで）
+  C.JP_RECONSTRUCTION = 0.021;
+
+  // 基礎控除（所得税・令和8年分／国税庁 No.1199、合計所得金額で判定）
+  C.jpBasicDeduction = function (totalIncome) {
+    if (totalIncome <= 4890000) return 1040000;
+    if (totalIncome <= 6550000) return 670000;
+    if (totalIncome <= 23500000) return 620000;
+    if (totalIncome <= 24000000) return 480000;
+    if (totalIncome <= 24500000) return 320000;
+    if (totalIncome <= 25000000) return 160000;
+    return 0;
+  };
+
+  // 基礎控除（個人住民税・最高43万円。令和8年度税制改正でも金額の変更なし）
+  C.jpResidentBasic = function (totalIncome) {
+    if (totalIncome <= 24000000) return 430000;
+    if (totalIncome <= 24500000) return 290000;
+    if (totalIncome <= 25000000) return 150000;
+    return 0;
+  };
+
+  // 給与所得控除（令和8年分・令和9年分／国税庁 No.1410）
+  C.jpSalaryDeduction = function (income) {
+    if (income <= 2200000) return 740000;
+    if (income <= 3600000) return income * 0.30 + 80000;
+    if (income <= 6600000) return income * 0.20 + 440000;
+    if (income <= 8500000) return income * 0.10 + 1100000;
+    return 1950000;
+  };
+
+  C.jpSalaryIncome = function (income) {
+    return Math.max(0, C.num(income) - C.jpSalaryDeduction(C.num(income)));
+  };
+
+  // 令和8年度 協会けんぽ 都道府県単位保険料率（健康保険料率・労使合計、%）
+  // 出典: 全国健康保険協会「令和8年度都道府県単位保険料率」
+  C.JP_HEALTH = {
+    "北海道": 10.28, "青森県": 9.85, "岩手県": 9.51, "宮城県": 10.10, "秋田県": 10.01,
+    "山形県": 9.75, "福島県": 9.50, "茨城県": 9.52, "栃木県": 9.82, "群馬県": 9.68,
+    "埼玉県": 9.67, "千葉県": 9.73, "東京都": 9.85, "神奈川県": 9.92, "新潟県": 9.21,
+    "富山県": 9.59, "石川県": 9.70, "福井県": 9.71, "山梨県": 9.55, "長野県": 9.63,
+    "岐阜県": 9.80, "静岡県": 9.61, "愛知県": 9.93, "三重県": 9.77, "滋賀県": 9.88,
+    "京都府": 9.89, "大阪府": 10.13, "兵庫県": 10.12, "奈良県": 9.91, "和歌山県": 10.06,
+    "鳥取県": 9.86, "島根県": 9.94, "岡山県": 10.05, "広島県": 9.78, "山口県": 10.15,
+    "徳島県": 10.24, "香川県": 10.02, "愛媛県": 9.98, "高知県": 10.05, "福岡県": 10.11,
+    "佐賀県": 10.55, "長崎県": 10.06, "熊本県": 10.08, "大分県": 10.08, "宮崎県": 9.77,
+    "鹿児島県": 10.13, "沖縄県": 9.44
+  };
+
+  // 令和8年度の社会保険料率（%）
+  C.JP_RATES = {
+    kaigo: 1.62,            // 介護保険料率（40〜64歳、全国一律）
+    support: 0.23,          // 子ども・子育て支援金率（令和8年4月分から）
+    pension: 18.3,          // 厚生年金保険料率（労使合計）
+    employment: 0.5,        // 雇用保険料率・労働者負担（一般の事業 5/1,000）
+    pensionMin: 88000,      // 厚生年金 標準報酬月額の下限
+    pensionMax: 650000,     // 厚生年金 標準報酬月額の上限（32等級）
+    bonusHealthCap: 5730000,// 健康保険 標準賞与額の年度累計上限
+    bonusPensionCap: 1500000,// 厚生年金 標準賞与額の1回あたり上限
+    nenkinMonthly: 17920,   // 国民年金保険料（令和8年度・月額）
+    spouseDeduction: 380000,
+    dependentDeduction: 380000,
+    residentSpouse: 330000,
+    residentDependent: 330000,
+    residentRate: 0.10,
+    perCapita: 6000         // 均等割5,000円＋森林環境税1,000円
+  };
+
+  // 標準報酬月額（健康保険50等級・令和8年3月分〜）: [標準報酬月額, 報酬月額の下限]
+  C.JP_HYOJUN = [
+    [58000, 0], [68000, 63000], [78000, 73000], [88000, 83000], [98000, 93000],
+    [104000, 101000], [110000, 107000], [118000, 114000], [126000, 122000], [134000, 130000],
+    [142000, 138000], [150000, 146000], [160000, 155000], [170000, 165000], [180000, 175000],
+    [190000, 185000], [200000, 195000], [220000, 210000], [240000, 230000], [260000, 250000],
+    [280000, 270000], [300000, 290000], [320000, 310000], [340000, 330000], [360000, 350000],
+    [380000, 370000], [410000, 395000], [440000, 425000], [470000, 455000], [500000, 485000],
+    [530000, 515000], [560000, 545000], [590000, 575000], [620000, 605000], [650000, 635000],
+    [680000, 665000], [710000, 695000], [750000, 730000], [790000, 770000], [830000, 810000],
+    [880000, 855000], [930000, 905000], [980000, 955000], [1030000, 1005000], [1090000, 1055000],
+    [1150000, 1115000], [1210000, 1175000], [1270000, 1235000], [1330000, 1295000], [1390000, 1355000]
+  ];
+
+  C.jpStandardMonthly = function (monthly) {
+    var m = Math.max(0, C.num(monthly));
+    var std = C.JP_HYOJUN[0][0];
+    for (var i = 0; i < C.JP_HYOJUN.length; i++) {
+      if (m >= C.JP_HYOJUN[i][1]) std = C.JP_HYOJUN[i][0];
+    }
+    return std;
+  };
+
+  /**
+   * 日本の給与手取り（令和8年度の社会保険料、令和8年分の所得税、令和8年度の住民税で概算）。
+   * opts: { monthly, bonus, pref, over40, spouse, dependents }
+   */
+  C.jpSalary = function (opts) {
+    var o = opts || {};
+    var monthly = Math.max(0, C.num(o.monthly));
+    var bonus = Math.max(0, C.num(o.bonus));
+    var R = C.JP_RATES;
+    var pref = C.JP_HEALTH[o.pref] ? o.pref : "東京都";
+    var spouse = C.clamp(Math.round(C.num(o.spouse, 0)), 0, 1);
+    var deps = C.clamp(Math.round(C.num(o.dependents, 0)), 0, 5);
+
+    var healthRate = C.JP_HEALTH[pref] + R.support + (o.over40 ? R.kaigo : 0);
+    var std = C.jpStandardMonthly(monthly);
+    var penStd = C.clamp(std, R.pensionMin, R.pensionMax);
+
+    var healthMonthly = Math.round(std * healthRate / 100 / 2);
+    var pensionMonthly = Math.round(penStd * R.pension / 100 / 2);
+    var employMonthly = Math.floor(monthly * R.employment / 100);
+
+    // 賞与: 標準賞与額は千円未満切捨て
+    var bonusStd = Math.floor(bonus / 1000) * 1000;
+    var healthBonus = Math.round(Math.min(bonusStd, R.bonusHealthCap) * healthRate / 100 / 2);
+    var pensionBonus = Math.round(Math.min(bonusStd, R.bonusPensionCap) * R.pension / 100 / 2);
+    var employBonus = Math.floor(bonus * R.employment / 100);
+
+    var insuranceMonthly = healthMonthly + pensionMonthly + employMonthly;
+    var insuranceAnnual = insuranceMonthly * 12 + healthBonus + pensionBonus + employBonus;
+
+    var gross = monthly * 12 + bonus;
+    var salaryIncome = C.jpSalaryIncome(gross);
+    var basic = C.jpBasicDeduction(salaryIncome);
+    var deductions = insuranceAnnual + basic + spouse * R.spouseDeduction + deps * R.dependentDeduction;
+    var taxable = Math.floor(Math.max(0, salaryIncome - deductions) / 1000) * 1000;
+    var baseTax = C.jpTax(taxable);
+    var incomeTax = Math.floor(baseTax * (1 + C.JP_RECONSTRUCTION));
+
+    var resBasic = C.jpResidentBasic(salaryIncome);
+    var resDeductions = insuranceAnnual + resBasic + spouse * R.residentSpouse + deps * R.residentDependent;
+    var resTaxable = Math.floor(Math.max(0, salaryIncome - resDeductions) / 1000) * 1000;
+    var resIncomePart = Math.floor(resTaxable * R.residentRate);
+    var adjustment = Math.min(2500, resIncomePart);          // 調整控除の概算
+    var residentTax = Math.max(0, resIncomePart - adjustment) + (resTaxable > 0 ? R.perCapita : 0);
+
+    var totalTax = incomeTax + residentTax;
+    var net = gross - insuranceAnnual - totalTax;
+
+    return {
+      pref: pref,
+      gross: gross,
+      bonus: bonus,
+      monthlyGross: monthly,
+      standardMonthly: std,
+      healthRate: healthRate,
+      healthMonthly: healthMonthly,
+      pensionMonthly: pensionMonthly,
+      employMonthly: employMonthly,
+      healthBonus: healthBonus,
+      pensionBonus: pensionBonus,
+      employBonus: employBonus,
+      insuranceMonthly: insuranceMonthly,
+      insuranceAnnual: insuranceAnnual,
+      salaryIncome: salaryIncome,
+      salaryDeduction: C.jpSalaryDeduction(gross),
+      basicDeduction: basic,
+      otherDeductions: spouse * R.spouseDeduction + deps * R.dependentDeduction,
+      taxable: taxable,
+      incomeTax: incomeTax,
+      reconstructionTax: incomeTax - Math.floor(baseTax),
+      residentTax: residentTax,
+      residentTaxable: resTaxable,
+      totalTax: totalTax,
+      net: net,
+      monthlyNet: net / 12,
+      effectiveRate: gross > 0 ? (gross - net) / gross : 0
+    };
+  };
+
+  /**
+   * フリーランス（個人事業主）の手取り。事業所得から所得税・住民税・国民年金・国民健康保険を差し引く。
+   * opts: { revenue, expenses, blue, kokuho, dependents }
+   */
+  C.jpFreelance = function (opts) {
+    var o = opts || {};
+    var R = C.JP_RATES;
+    var revenue = Math.max(0, C.num(o.revenue));
+    var expenses = C.clamp(C.num(o.expenses), 0, Math.max(revenue, 0));
+    var blue = o.blue !== false;
+    var kokuho = Math.max(0, C.num(o.kokuho));
+    var deps = C.clamp(Math.round(C.num(o.dependents, 0)), 0, 5);
+
+    var blueDeduction = blue ? 650000 : 0;
+    var businessIncome = Math.max(0, revenue - expenses - blueDeduction);
+    var pension = R.nenkinMonthly * 12;
+    var socialInsurance = pension + kokuho;
+
+    var basic = C.jpBasicDeduction(businessIncome);
+    var deductions = socialInsurance + basic + deps * R.dependentDeduction;
+    var taxable = Math.floor(Math.max(0, businessIncome - deductions) / 1000) * 1000;
+    var baseTax = C.jpTax(taxable);
+    var incomeTax = Math.floor(baseTax * (1 + C.JP_RECONSTRUCTION));
+
+    var resBasic = C.jpResidentBasic(businessIncome);
+    var resDeductions = socialInsurance + resBasic + deps * R.residentDependent;
+    var resTaxable = Math.floor(Math.max(0, businessIncome - resDeductions) / 1000) * 1000;
+    var resIncomePart = Math.floor(resTaxable * R.residentRate);
+    var adjustment = Math.min(2500, resIncomePart);
+    var residentTax = Math.max(0, resIncomePart - adjustment) + (resTaxable > 0 ? R.perCapita : 0);
+
+    var totalTax = incomeTax + residentTax;
+    var net = revenue - expenses - socialInsurance - totalTax;
+
+    return {
+      revenue: revenue,
+      expenses: expenses,
+      blueDeduction: blueDeduction,
+      businessIncome: businessIncome,
+      pension: pension,
+      kokuho: kokuho,
+      socialInsurance: socialInsurance,
+      basicDeduction: basic,
+      deductions: deductions,
+      taxable: taxable,
+      incomeTax: incomeTax,
+      residentTax: residentTax,
+      totalTax: totalTax,
+      net: net,
+      monthlyNet: net / 12,
+      takeHomeRate: revenue > 0 ? net / revenue : 0,
+      effectiveTaxRate: revenue > 0 ? totalTax / revenue : 0,
+      setAside: totalTax + socialInsurance
+    };
+  };
+
+  /**
+   * 日本のローン返済（元利均等／元金均等）。opts: { principal, annualRatePct, years, mode }
+   */
+  C.jpLoan = function (opts) {
+    var o = opts || {};
+    return C.krLoan({
+      principal: o.principal,
+      annualRatePct: o.annualRatePct,
+      months: Math.max(1, Math.round(C.num(o.years, 30) * 12)),
+      mode: o.mode === "equalPrincipal" ? "equalPrincipal" : "equalPayment"
+    });
+  };
+
   return C;
 });

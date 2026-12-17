@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ローン返済額計算機（元利均等・元金均等） | PayCalc</title>
+<meta name="description" content="借入額・金利・期間から、毎月の返済額、総返済額、利息の総額を計算します。元利均等と元金均等の比較、年ごとの残高表つき。住宅ローンにも自動車ローンにも使えます。" />
+<link rel="canonical" href="https://aonf01.github.io/ja/loan-calculator.html" />
+<link rel="alternate" hreflang="ja" href="https://aonf01.github.io/ja/loan-calculator.html" />
+<link rel="alternate" hreflang="en" href="https://aonf01.github.io/en/loan-calculator.html" />
+<link rel="alternate" hreflang="ko" href="https://aonf01.github.io/ko/loan-calculator.html" />
+<link rel="alternate" hreflang="x-default" href="https://aonf01.github.io/en/loan-calculator.html" />
+<meta name="google-adsense-account" content="ca-pub-1311619608444698" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0f766e" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="PayCalc" />
+<meta property="og:title" content="ローン返済額計算機（元利均等・元金均等） | PayCalc" />
+<meta property="og:description" content="借入額・金利・期間から、毎月の返済額、総返済額、利息の総額を計算します。元利均等と元金均等の比較、年ごとの残高表つき。住宅ローンにも自動車ローンにも使えます。" />
+<meta property="og:url" content="https://aonf01.github.io/ja/loan-calculator.html" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/style.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ローン返済額計算機","applicationCategory":"FinanceApplication","operatingSystem":"Any","url":"https://aonf01.github.io/ja/loan-calculator.html","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"元利均等・元金均等の返済額と利息を計算します。"}</script>
+<script src="/assets/js/calc.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1311619608444698" crossorigin="anonymous"></script>
+</head>
+<body class="page-tool">
+
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ja/index.html" aria-label="PayCalc ホーム">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text"><strong>PayCalc</strong><small>給与・税金・お金の計算機</small></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="メニュー">
+      <a href="/ja/salary-calculator.html">手取り計算</a>
+      <a href="/ja/compound-interest-calculator.html">複利・積立</a>
+      <a href="/ja/freelance-tax-calculator.html">フリーランス税</a>
+      <a href="/ja/loan-calculator.html" class="is-active">ローン</a>
+      <a href="/ja/guides.html">ガイド</a>
+      <a href="/ja/about.html">運営者情報</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="/en/loan-calculator.html" title="View this page in English" hreflang="en">EN</a>
+      <a class="lang-switch" href="/ko/loan-calculator.html" title="한국어로 보기" hreflang="ko">KO</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">メニュー</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <div class="tool-page-head">
+    <p class="crumb"><a href="/ja/index.html">PayCalc</a> / ローン返済</p>
+    <h1>ローン返済額計算機</h1>
+    <p class="lead">住宅ローンで最初に見るのは毎月の返済額ですが、家計を長く縛るのは利息の総額です。3,000万円を1.5％・35年で借りると、毎月は約9万2千円でも、利息だけで約858万円を払います。この計算機は、元利均等と元金均等の二つの返済方式を切り替えて、毎月の返済額・総返済額・利息・年ごとの残高を出します。金利が0.5％変わったときに何が変わるのかも、数字を入れ替えて確かめられます。</p>
+  </div>
+
+  <section id="calc-loan-ja" aria-label="ローン返済額計算機">
+    <div class="calc">
+      <form class="panel" onsubmit="return false">
+        <div class="panel-head"><h2>借り入れの条件</h2><span class="hint">円</span></div>
+        <div class="field">
+          <label for="jl-principal">借入額</label>
+          <div class="input-wrap"><span class="prefix">¥</span>
+            <input type="number" id="jl-principal" inputmode="decimal" min="0" step="1000000" value="30000000" />
+          </div>
+          <span class="sub">物件価格から頭金を引いた金額</span>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="jl-rate">金利（年利）</label>
+            <div class="input-wrap">
+              <input type="number" id="jl-rate" inputmode="decimal" min="0" max="20" step="0.05" value="1.5" />
+              <span class="suffix">%</span>
+            </div>
+            <span class="sub">全期間固定、元利均等なら金利は変わりません</span>
+          </div>
+          <div class="field">
+            <label for="jl-years">返済期間</label>
+            <div class="input-wrap">
+              <input type="number" id="jl-years" inputmode="decimal" min="1" max="50" step="1" value="35" />
+              <span class="suffix">年</span>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <div class="segmented" role="group" aria-label="返済方式">
+            <label><input type="radio" name="jl-mode" value="equalPayment" checked /><span>元利均等</span></label>
+            <label><input type="radio" name="jl-mode" value="equalPrincipal" /><span>元金均等</span></label>
+          </div>
+        </div>
+        <p class="assume">毎月返済、ボーナス返済なし、繰上返済なしの前提です。金利は年利を12で割った月利を使い、残高に対して利息を計算します。元金均等は毎月の元金が一定で、利息が減る分だけ返済額が少しずつ下がります。手数料、保証料、団体信用生命保険、住宅ローン控除は含みません。</p>
+      </form>
+
+      <div class="panel panel--result">
+        <div class="result-hero">
+          <div class="k" id="jl-out-payment-label">毎月の返済額（元利均等）</div>
+          <div class="v" id="jl-out-payment">91,855円</div>
+          <div class="s">総返済額 <strong id="jl-out-total">38,579,239円</strong> · うち利息 <strong id="jl-out-interest">8,579,239円</strong></div>
+          <div class="result-split">
+            <div>返済回数<b id="jl-out-months">420回</b></div>
+            <div>最終回の返済額<b id="jl-out-last">91,855円</b></div>
+            <div>利息の借入額比<b id="jl-out-ratio">28.6%</b></div>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="jl-chart" data-height="200" role="img" aria-label="ローン残高の推移"></canvas>
+          <div class="chart-legend"><span><i style="background:#0f766e"></i>残高</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <div class="panel-head"><h3>年ごとの内訳</h3><span class="hint">元金・利息・残高</span></div>
+      <div class="table-scroll">
+        <table class="data" id="jl-table">
+          <thead><tr><th>年</th><th>元金の返済</th><th>利息</th><th>年末の残高</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose section">
+    <h2>元利均等の計算式</h2>
+    <p>元利均等返済では、毎月の返済額が最後まで同じです。利息と元金の内訳は毎月変わり、最初は利息が大半を占めます。返済額は次の式で求まります。</p>
+    <div class="formula">毎月返済額 = P × i × (1 + i)<span>n</span> ÷ [ (1 + i)<span>n</span> − 1 ]
+P = 借入額 · i = 年利 ÷ 12 · n = 返済回数</div>
+    <p>3,000万円、年1.5％、35年（420回）なら、i は0.00125、n は420で、毎月91,855円です。420回払うと総額は38,579,239円、うち利息が8,579,239円。借入額の28.6％を利息として払うことになります。</p>
+
+    <h2>元金均等との違い</h2>
+    <p>元金均等返済は、毎月の元金が3,000万円÷420回＝71,429円で一定です。利息は残高に応じて減っていくので、返済額は最初が最も高く、後半は軽くなります。同じ条件で比べるとこうなります。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>3,000万円・年1.5％・35年</th><th>元利均等</th><th>元金均等</th></tr></thead>
+        <tbody>
+          <tr><td>毎月の返済額</td><td>91,855円（一定）</td><td>108,929円 → 71,518円</td></tr>
+          <tr><td>総返済額</td><td>38,579,239円</td><td>37,893,750円</td></tr>
+          <tr><td>利息の総額</td><td>8,579,239円</td><td>7,893,750円</td></tr>
+          <tr><td>利息の差</td><td>—</td><td>685,489円少ない</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>元金均等のほうが利息は68万円少なく済みますが、最初の返済額は1万7千円ほど高くなります。返済が始まった直後に教育費や転職などの出費が重なるなら、元利均等の平準化された返済額のほうが家計は安定します。差額を繰上返済に回せるなら、元利均等でも同じ効果を狙えます。</p>
+
+    <h2>金利が0.5％変わると何が変わるか</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>3,000万円・35年・元利均等</th><th>年1.5％</th><th>年2.0％</th><th>年2.5％</th></tr></thead>
+        <tbody>
+          <tr><td>毎月の返済額</td><td>91,855円</td><td>99,379円</td><td>107,249円</td></tr>
+          <tr><td>利息の総額</td><td>8,579,239円</td><td>11,739,109円</td><td>15,044,397円</td></tr>
+          <tr><td>総返済額</td><td>38,579,239円</td><td>41,739,109円</td><td>45,044,397円</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>年1.5％と年2.0％の差は、毎月7,523円、35年で見ると利息だけで316万円です。金利が1％上がると、毎月の返済額は1万円以上増えます。変動金利を選ぶなら、金利が上がったときに毎月いくら増えるかを、あらかじめ計算しておく必要があります。</p>
+
+    <h2>繰上返済は「期間短縮」と「返済額軽減」のどちらか</h2>
+    <p>繰上返済には2種類あります。期間短縮型は毎月の返済額を変えずに残りの期間を縮める方法で、利息の軽減効果が大きいです。返済額軽減型は残りの期間を変えずに毎月の負担を下げる方法で、家計が苦しいときに向いています。</p>
+    <p>たとえば3,000万円・年1.5％・35年のローンで、5年後に500万円を期間短縮型で繰り上げると、残りの期間は約6年10か月短くなり、利息は約245万円減ります。同じ500万円を運用して年3％で回せたとしても、35年で得られるのはもっと多いですが、元本割れのリスクを引き受けることになります。「確実に減る利息」と「不確実な運用益」を比べて決めるのが基本です。</p>
+
+    <h2>住宅ローン控除は返済額を直接減らさない</h2>
+    <p>住宅ローン控除は、年末の残高に応じた金額を所得税から差し引く制度です。毎月の返済額が下がるのではなく、翌年の所得税・住民税が軽くなります。したがって、この計算機の返済額には反映されません。控除額は「年末残高×0.7％」が基本で、所得や入居時期によって上限があります。手元の資金計画では、毎月の返済額はそのまま置き、控除は年1回の還付として別に考えると混乱しません。</p>
+
+    <h2>よくある質問</h2>
+    <details class="faq"><summary>ボーナス返済を組み込めますか？</summary>
+      <div class="faq-body"><p>この計算機は毎月返済のみです。ボーナス返済を使う場合は、年間のボーナス返済額を12で割って「借入額」を調整するのではなく、金融機関の返済シミュレーションで確認するのが確実です。ボーナス返済は毎月の負担を下げますが、賞与が減った年の家計を圧迫します。</p></div>
+    </details>
+    <details class="faq"><summary>金利は固定と変動のどちらを入れるべきですか？</summary>
+      <div class="faq-body"><p>全期間固定で借りるならその金利を、変動で借りるなら「上がった後の金利」を入れてみてください。変動金利の当初金利で計算した返済額は、金利が上がったときに通用しません。1％上がった場合、2％上がった場合の2通りを計算しておくと、家計が耐えられるかを判断できます。</p></div>
+    </details>
+    <details class="faq"><summary>頭金は多いほうがいいですか？</summary>
+      <div class="faq-body"><p>頭金を増やすと借入額と利息は減りますが、手元の現金が減ります。生活費の6か月分程度の予備費を残したうえで、繰上返済と同じ効果を頭金で得るのか、現金を残して運用するのかを比べるのが実務的です。金利が低い時期は、全額を頭金にせず予備費を確保する選択も合理的です。</p></div>
+    </details>
+    <details class="faq"><summary>自動車ローンや教育ローンにも使えますか？</summary>
+      <div class="faq-body"><p>使えます。借入額・金利・期間を入れるだけで、同じ式で計算できます。5年・500万円・年2.5％なら毎月88,737円、利息は324,208円です。住宅ローンのように35年ではないので、利息の総額は小さく見えますが、金利が高いぶん短期間で効いてきます。</p></div>
+    </details>
+    <details class="faq"><summary>計算結果と金融機関の返済額が違うのはなぜですか？</summary>
+      <div class="faq-body"><p>金融機関は端数処理（1円未満の扱い）や、保証料を金利に上乗せする方法、繰上返済の有無で金額が変わります。また、元利均等でも最終回だけ端数調整されることがあります。桁と数十円の差であれば、家計の計画には影響しません。</p></div>
+    </details>
+
+    <div class="cta-box">
+      <h2>返済できる額は手取りで決まる</h2>
+      <p>審査では年収に対する返済比率が見られますが、家計では手取りに対する比率が大事です。手取り計算機で毎月の余裕を確かめてから、借入額を決めてください。</p>
+      <a class="btn" href="/ja/salary-calculator.html">手取りを計算する</a>
+    </div>
+
+    <h2>関連ページ</h2>
+    <div class="grid grid-3">
+      <a class="card card-link" href="/ja/guides/loan-repayment-guide.html"><h3>元利均等と元金均等</h3><p>返済方式の違いを式と試算で比較。</p></a>
+      <a class="card card-link" href="/ja/compound-interest-calculator.html"><h3>複利・積立</h3><p>繰上返済と運用を比べるための計算。</p></a>
+      <a class="card card-link" href="/ja/salary-calculator.html"><h3>手取り計算</h3><p>毎月返済に回せる金額の上限。</p></a>
+    </div>
+    <p style="color:var(--muted);font-size:.9rem">最終更新: 2026年12月17日</p>
+  </section>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand--footer" href="/ja/index.html">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+        <strong>PayCalc</strong>
+      </a>
+      <p class="footer-note">給与・税金・お金の計算機</p>
+      <p class="footer-lang"><a href="/ja/index.html" hreflang="ja">日本語</a> · <a href="/en/index.html" hreflang="en">English</a> · <a href="/ko/index.html" hreflang="ko">한국어</a></p>
+    </div>
+    <div class="footer-col"><h2>計算機</h2><ul>
+<li><a href="/ja/salary-calculator.html">手取り計算（社会保険料・税）</a></li>
+<li><a href="/ja/compound-interest-calculator.html">複利・積立</a></li>
+<li><a href="/ja/freelance-tax-calculator.html">フリーランスの税金</a></li>
+<li><a href="/ja/loan-calculator.html">ローン返済額</a></li>
+</ul></div>
+    <div class="footer-col"><h2>ガイド</h2><ul>
+<li><a href="/ja/guides/take-home-pay-guide.html">手取り額の決まり方</a></li>
+<li><a href="/ja/guides/compound-interest-guide.html">複利の仕組み</a></li>
+<li><a href="/ja/guides/freelance-tax-guide.html">フリーランスの確定申告</a></li>
+<li><a href="/ja/guides/loan-repayment-guide.html">元利均等と元金均等</a></li>
+<li><a href="/ja/guides/year-end-tax-adjustment-2026.html">年末調整のポイント</a></li>
+</ul></div>
+    <div class="footer-col"><h2>サイト</h2><ul>
+<li><a href="/ja/about.html">運営者情報</a></li>
+<li><a href="/ja/contact.html">お問い合わせ</a></li>
+<li><a href="/ja/privacy.html">プライバシーポリシー</a></li>
+<li><a href="/ja/terms.html">利用規約・免責</a></li>
+</ul></div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p class="disclaimer"><strong>免責事項</strong> PayCalcの計算結果は、計画づくりと学習のための参考値です。税務・法務・投資・金融の助言ではありません。制度や料率は変わり、入力していない事情によって結果も変わります。重要な判断は専門家または公式の情報でご確認ください。</p>
+    <p class="copyright">© 2026 PayCalc. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

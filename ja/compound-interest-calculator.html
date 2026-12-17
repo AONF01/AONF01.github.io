@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>複利・積立計算機（将来の資産額を試算） | PayCalc</title>
+<meta name="description" content="元本と毎月の積立額から、複利で増えた将来の資産額・運用益・インフレ調整後の実質価値を計算します。複利の頻度や積立タイミング、年ごとの推移表つき。" />
+<link rel="canonical" href="https://aonf01.github.io/ja/compound-interest-calculator.html" />
+<link rel="alternate" hreflang="ja" href="https://aonf01.github.io/ja/compound-interest-calculator.html" />
+<link rel="alternate" hreflang="en" href="https://aonf01.github.io/en/compound-interest-calculator.html" />
+<link rel="alternate" hreflang="ko" href="https://aonf01.github.io/ko/interest-calculator.html" />
+<link rel="alternate" hreflang="x-default" href="https://aonf01.github.io/en/compound-interest-calculator.html" />
+<meta name="google-adsense-account" content="ca-pub-1311619608444698" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0f766e" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="PayCalc" />
+<meta property="og:title" content="複利・積立計算機（将来の資産額を試算） | PayCalc" />
+<meta property="og:description" content="元本と毎月の積立額から、複利で増えた将来の資産額・運用益・インフレ調整後の実質価値を計算します。複利の頻度や積立タイミング、年ごとの推移表つき。" />
+<meta property="og:url" content="https://aonf01.github.io/ja/compound-interest-calculator.html" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/style.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"複利・積立計算機","applicationCategory":"FinanceApplication","operatingSystem":"Any","url":"https://aonf01.github.io/ja/compound-interest-calculator.html","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"複利と積立による将来の資産額を計算します。"}</script>
+<script src="/assets/js/calc.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1311619608444698" crossorigin="anonymous"></script>
+</head>
+<body class="page-tool">
+
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ja/index.html" aria-label="PayCalc ホーム">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text"><strong>PayCalc</strong><small>給与・税金・お金の計算機</small></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="メニュー">
+      <a href="/ja/salary-calculator.html">手取り計算</a>
+      <a href="/ja/compound-interest-calculator.html" class="is-active">複利・積立</a>
+      <a href="/ja/freelance-tax-calculator.html">フリーランス税</a>
+      <a href="/ja/loan-calculator.html">ローン</a>
+      <a href="/ja/guides.html">ガイド</a>
+      <a href="/ja/about.html">運営者情報</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="/en/compound-interest-calculator.html" title="View this page in English" hreflang="en">EN</a>
+      <a class="lang-switch" href="/ko/interest-calculator.html" title="한국어로 보기" hreflang="ko">KO</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">メニュー</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <div class="tool-page-head">
+    <p class="crumb"><a href="/ja/index.html">PayCalc</a> / 複利・積立</p>
+    <h1>複利・積立計算機</h1>
+    <p class="lead">毎月3万円を20年積み立てると、元本は720万円でも、年3％で運用できれば900万円を超えます。増えた分のほとんどは、後半の数年で生まれています。この計算機は、元本と積立額、年利、複利の頻度、積立のタイミングを入れて、年ごとの推移とインフレ調整後の実質価値まで出します。税金と手数料は入っていないので、実際に受け取る額はこれより少なくなります。</p>
+  </div>
+
+  <section id="calc-compound-ja" aria-label="複利・積立計算機">
+    <div class="calc">
+      <form class="panel" onsubmit="return false">
+        <div class="panel-head"><h2>積立の条件</h2><span class="hint">円</span></div>
+        <div class="field">
+          <label for="jc-principal">最初にある元本</label>
+          <div class="input-wrap"><span class="prefix">¥</span>
+            <input type="number" id="jc-principal" inputmode="decimal" min="0" step="100000" value="1000000" />
+          </div>
+          <span class="sub">すでに預金や投資に回してある金額</span>
+        </div>
+        <div class="field">
+          <label for="jc-monthly">毎月の積立額</label>
+          <div class="input-wrap"><span class="prefix">¥</span>
+            <input type="number" id="jc-monthly" inputmode="decimal" min="0" step="10000" value="30000" />
+          </div>
+          <span class="sub">ボーナス月の増額は「毎月の平均」に直して入力してください</span>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="jc-rate">想定年利</label>
+            <div class="input-wrap">
+              <input type="number" id="jc-rate" inputmode="decimal" min="0" max="30" step="0.1" value="3" />
+              <span class="suffix">%</span>
+            </div>
+            <span class="sub">手数料・税金を引く前の表面利回り</span>
+          </div>
+          <div class="field">
+            <label for="jc-years">積立期間</label>
+            <div class="input-wrap">
+              <input type="number" id="jc-years" inputmode="decimal" min="1" max="60" step="1" value="20" />
+              <span class="suffix">年</span>
+            </div>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="jc-comp">複利の頻度</label>
+            <select id="jc-comp">
+              <option value="1">年1回</option>
+              <option value="2">半年ごと</option>
+              <option value="4">四半期ごと</option>
+              <option value="12" selected>毎月</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="jc-timing">積立のタイミング</label>
+            <select id="jc-timing">
+              <option value="end" selected>月末</option>
+              <option value="begin">月初</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="jc-inflation">想定インフレ率</label>
+          <div class="input-wrap">
+            <input type="number" id="jc-inflation" inputmode="decimal" min="0" max="10" step="0.1" value="1" />
+            <span class="suffix">%</span>
+          </div>
+          <span class="sub">実質価値（今の購買力に直した金額）の計算に使います</span>
+        </div>
+        <p class="assume">積立は毎月一定額、途中の引き出しはしない前提です。年利は複利期間ごとに「(1＋年利÷頻度)^(頻度÷12)−1」の月利に直して毎月適用します。税金（日本の課税口座なら運用益に20.315％）と手数料は含んでいません。</p>
+      </form>
+
+      <div class="panel panel--result">
+        <div class="result-hero">
+          <div class="k">期間終了時の金額</div>
+          <div class="v" id="jc-out-fv">11,669,815円</div>
+          <div class="s">元本 <strong id="jc-out-contributed">8,200,000円</strong> を除いた運用益 <strong id="jc-out-interest">3,469,815円</strong></div>
+          <div class="result-split">
+            <div>元本の倍率<b id="jc-out-multiple">1.42倍</b></div>
+            <div>実質価値（インフレ調整後）<b id="jc-out-real">9,563,932円</b></div>
+            <div>実効年利（複利後）<b id="jc-out-eff">3.04%</b></div>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="jc-chart" data-height="200" role="img" aria-label="積立額と残高の推移"></canvas>
+          <div class="chart-legend">
+            <span><i style="background:#0f766e"></i>残高</span>
+            <span><i style="background:#94a3b8"></i>元本（積立累計）</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <div class="panel-head"><h3>年ごとの推移</h3><span class="hint">元本・運用益・残高</span></div>
+      <div class="table-scroll">
+        <table class="data" id="jc-table">
+          <thead><tr><th>経過年数</th><th>元本の累計</th><th>運用益</th><th>残高</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose section">
+    <h2>複利の式</h2>
+    <p>元本だけを運用する場合の将来価値は、次の式で決まります。</p>
+    <div class="formula">FV = P × (1 + r/n)<span>n×t</span>
+FV = 将来価値 · P = 元本 · r = 年利 · n = 1年の複利回数 · t = 年数</div>
+    <p>毎月積み立てる場合は、積立額を年金の将来価値として足し合わせます。積立が月末なら、各回は残りの期間だけ運用されるので、月初に積み立てるよりわずかに少なくなります。</p>
+    <div class="formula">毎月積立の将来価値 = M × [ (1 + i)<span>n</span> − 1 ] ÷ i
+M = 毎月の積立額 · i = 月利 · n = 積立回数</div>
+    <p>元本100万円、毎月3万円、年3％、20年、毎月複利・月末積立で計算すると、元本の累計は820万円、20年後の残高は約1,167万円、運用益は約347万円です。元本の1.4倍にしかなっていないと感じるかもしれませんが、積立の後半に入れたお金は運用期間が短いので、この倍率は「入金のタイミングの平均」を映しています。</p>
+
+    <h2>複利頻度の違いは思ったより小さい</h2>
+    <p>年1回複利と毎月複利では、結果にどれくらい差が出るでしょうか。年利3％で20年運用した場合、年1回複利の実効年利は3.00％、毎月複利は3.04％です。100万円が20年で約1,806,000円になるか約1,821,000円になるかの差で、約15,000円。頻度そのものより、年利と期間、そして手数料のほうがはるかに効きます。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>複利頻度</th><th>実効年利（年3％）</th><th>100万円の20年後</th><th>年5％の20年後</th></tr></thead>
+        <tbody>
+          <tr><td>年1回</td><td>3.000％</td><td>1,806,111円</td><td>2,653,298円</td></tr>
+          <tr><td>半年ごと</td><td>3.023％</td><td>1,814,018円</td><td>2,685,064円</td></tr>
+          <tr><td>四半期ごと</td><td>3.034％</td><td>1,818,044円</td><td>2,701,485円</td></tr>
+          <tr><td>毎月</td><td>3.042％</td><td>1,820,755円</td><td>2,712,640円</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>72の法則</h2>
+    <p>元本が2倍になる年数を暗算するときは、72を年利（％）で割ります。年3％なら24年、年6％なら12年、年1％なら72年です。実際の倍化年数は log(2)÷log(1+r) で求まり、年3％なら23.4年、年6％なら11.9年、年1％なら69.7年。72の法則は金利が低いほど少し外れますが、桁を間違えないための目安としては十分に使えます。</p>
+
+    <h2>手数料と税金が削るもの</h2>
+    <p>年1％の手数料は、年1％のリターンが消えるという意味ではありません。年5％で運用して年1.5％の手数料を払うと、手元に残るのは年3.5％です。20年で比べると、100万円は年5％なら265万円、年3.5％なら199万円。差は66万円で、これは元本の3分の2に当たります。</p>
+    <p>税金も同じように効きます。日本の課税口座で運用益に20.315％がかかると、年3％で20年運用した場合の手取りは、税引前の1,167万円から約1,096万円まで下がります。NISAのような非課税制度を使えるなら、この差がそのまま残ります。</p>
+
+    <h2>インフレを引いた「実質価値」</h2>
+    <p>1,156万円という数字は20年後の金額です。物価が年1％上がると、20年後の1,167万円は今の約956万円の購買力しかありません。実質価値を出すには、名目の金額を (1＋インフレ率)^年数 で割ります。物価が年2％なら、20年後の購買力は今の約785万円分です。</p>
+    <p>だから「運用して増えた」と感じるときは、名目と実質のどちらを見ているのかを意識する必要があります。預金金利が0.2％で物価が1％上がるなら、名目は増えても実質は目減りしています。</p>
+
+    <h2>よくある質問</h2>
+    <details class="faq"><summary>毎月の積立額を途中で増やすことはできますか？</summary>
+      <div class="faq-body"><p>この計算機は毎月一定額で計算します。増額を予定している場合は、増額後の金額を「毎月の平均」として入れると、結果が近くなります。たとえば最初の10年は2万円、次の10年は4万円なら、平均3万円で入れてください（実際は後半の積立が多いので、この近似は少し楽観的になります）。</p></div>
+    </details>
+    <details class="faq"><summary>年利は何％で入れるのが現実的ですか？</summary>
+      <div class="faq-body"><p>将来の利回りは誰にも分かりません。長期の国内外の株式の平均リターンは年5〜7％程度で語られることが多いものの、年ごとの振れ幅は大きく、20年でもマイナスになる可能性はあります。安全側で見たいなら3％、悲観的に見たいなら1〜2％で試し、複数のシナリオを並べて判断するのが実務的です。</p></div>
+    </details>
+    <details class="faq"><summary>税金はどう反映すればいいですか？</summary>
+      <div class="faq-body"><p>この計算機は税引前です。課税口座で運用するなら、運用益に20.315％がかかると考えて、結果の「運用益」に0.79685を掛ければ手取りの運用益になります。NISAなど非課税の制度なら、この調整はいりません。</p></div>
+    </details>
+    <details class="faq"><summary>途中で引き出した場合は？</summary>
+      <div class="faq-body"><p>引き出しは計算に入っていません。引き出した金額はその時点で運用から外れるので、残りの期間の複利は小さくなります。生活費の予備費は別に確保しておき、積立は「触らないお金」として分けておくのが基本です。</p></div>
+    </details>
+    <details class="faq"><summary>一括投資と積立はどちらが有利ですか？</summary>
+      <div class="faq-body"><p>過去のデータでは、相場が右肩上がりの期間が長いため、早く多く投資したほうが結果が良かったケースが多いです。ただし一括はタイミングのリスクを一度に引き受けることになります。積立は平均取得単価が平準化されるので、値動きに不安がある人に向いています。どちらも「続けられること」が前提です。</p></div>
+    </details>
+
+    <div class="cta-box">
+      <h2>返済と運用、どちらを優先するか</h2>
+      <p>ローンの金利が運用の想定利回りより高いなら、繰上返済のほうが確実に効きます。返済額と利息の総額を計算して比べてください。</p>
+      <a class="btn" href="/ja/loan-calculator.html">ローン返済額を計算する</a>
+    </div>
+
+    <h2>関連ページ</h2>
+    <div class="grid grid-3">
+      <a class="card card-link" href="/ja/guides/compound-interest-guide.html"><h3>複利の仕組み</h3><p>式と数字で、積立の効き方を確認。</p></a>
+      <a class="card card-link" href="/ja/loan-calculator.html"><h3>ローン返済額</h3><p>元利均等・元金均等の返済額と利息。</p></a>
+      <a class="card card-link" href="/ja/salary-calculator.html"><h3>手取り計算</h3><p>積立に回せる金額の元になる手取り。</p></a>
+    </div>
+    <p style="color:var(--muted);font-size:.9rem">最終更新: 2026年12月17日</p>
+  </section>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand--footer" href="/ja/index.html">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+        <strong>PayCalc</strong>
+      </a>
+      <p class="footer-note">給与・税金・お金の計算機</p>
+      <p class="footer-lang"><a href="/ja/index.html" hreflang="ja">日本語</a> · <a href="/en/index.html" hreflang="en">English</a> · <a href="/ko/index.html" hreflang="ko">한국어</a></p>
+    </div>
+    <div class="footer-col"><h2>計算機</h2><ul>
+<li><a href="/ja/salary-calculator.html">手取り計算（社会保険料・税）</a></li>
+<li><a href="/ja/compound-interest-calculator.html">複利・積立</a></li>
+<li><a href="/ja/freelance-tax-calculator.html">フリーランスの税金</a></li>
+<li><a href="/ja/loan-calculator.html">ローン返済額</a></li>
+</ul></div>
+    <div class="footer-col"><h2>ガイド</h2><ul>
+<li><a href="/ja/guides/take-home-pay-guide.html">手取り額の決まり方</a></li>
+<li><a href="/ja/guides/compound-interest-guide.html">複利の仕組み</a></li>
+<li><a href="/ja/guides/freelance-tax-guide.html">フリーランスの確定申告</a></li>
+<li><a href="/ja/guides/loan-repayment-guide.html">元利均等と元金均等</a></li>
+<li><a href="/ja/guides/year-end-tax-adjustment-2026.html">年末調整のポイント</a></li>
+</ul></div>
+    <div class="footer-col"><h2>サイト</h2><ul>
+<li><a href="/ja/about.html">運営者情報</a></li>
+<li><a href="/ja/contact.html">お問い合わせ</a></li>
+<li><a href="/ja/privacy.html">プライバシーポリシー</a></li>
+<li><a href="/ja/terms.html">利用規約・免責</a></li>
+</ul></div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p class="disclaimer"><strong>免責事項</strong> PayCalcの計算結果は、計画づくりと学習のための参考値です。税務・法務・投資・金融の助言ではありません。制度や料率は変わり、入力していない事情によって結果も変わります。重要な判断は専門家または公式の情報でご確認ください。</p>
+    <p class="copyright">© 2026 PayCalc. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

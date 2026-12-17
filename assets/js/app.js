@@ -595,6 +595,216 @@
     window.addEventListener("resize", render);
   }
 
+  /* -------------------------------------------- JA: salary take-home */
+
+  var yenFmt = new Intl.NumberFormat("ja-JP", { maximumFractionDigits: 0 });
+  function yen(v) { return yenFmt.format(Math.round(isFinite(v) ? v : 0)) + "円"; }
+
+  function jaPrefOptions(select) {
+    if (!select) return;
+    var names = Object.keys(C.JP_HEALTH);
+    select.innerHTML = names.map(function (n) {
+      return '<option value="' + n + '"' + (n === "東京都" ? " selected" : "") + '>' + n + "</option>";
+    }).join("");
+  }
+
+  function initJaSalary() {
+    var root = $("#calc-salary-ja");
+    if (!root) return;
+    jaPrefOptions($("#js-pref", root));
+
+    function render() {
+      var ageEl = $("input[name=js-age]:checked", root);
+      var res = C.jpSalary({
+        monthly: val($("#js-monthly", root), 350000),
+        bonus: val($("#js-bonus", root), 0),
+        pref: $("#js-pref", root) ? $("#js-pref", root).value : "東京都",
+        over40: ageEl ? ageEl.value === "over40" : false,
+        spouse: val($("#js-spouse", root), 0),
+        dependents: val($("#js-deps", root), 0)
+      });
+
+      setText($("#js-out-net"), yen(res.monthlyNet));
+      setText($("#js-out-net-annual"), "年間の手取り " + yen(res.net));
+      setText($("#js-out-gross"), yen(res.gross));
+      setText($("#js-out-ins"), yen(res.insuranceAnnual));
+      setText($("#js-out-tax"), yen(res.totalTax));
+      setText($("#js-out-eff"), pct(res.effectiveRate));
+      setText($("#js-std"), yen(res.standardMonthly));
+      setText($("#js-health"), yen(res.healthMonthly) + " / 月");
+      setText($("#js-pension"), yen(res.pensionMonthly) + " / 月");
+      setText($("#js-employ"), yen(res.employMonthly) + " / 月");
+      setText($("#js-ins-monthly"), yen(res.insuranceMonthly) + " / 月");
+      setText($("#js-ins-total"), yen(res.insuranceAnnual));
+      setText($("#js-salary-deduction"), yen(res.salaryDeduction));
+      setText($("#js-salary-income"), yen(res.salaryIncome));
+      setText($("#js-basic"), yen(res.basicDeduction));
+      setText($("#js-other-deductions"), yen(res.otherDeductions));
+      setText($("#js-deduct-total"), yen(res.insuranceAnnual + res.basicDeduction + res.otherDeductions));
+      setText($("#js-taxable"), yen(res.taxable));
+      setText($("#js-income-tax"), yen(res.incomeTax));
+      setText($("#js-resident-tax"), yen(res.residentTax));
+      setText($("#js-rate-note"), res.pref + "の健康保険料率 " + res.healthRate.toFixed(2) + "％で計算");
+
+      barList($("#js-bars"), res.gross, [
+        ["手取り", res.net, "bar-fill--net", yen(res.net)],
+        ["社会保険料", res.insuranceAnnual, "bar-fill--ins", yen(res.insuranceAnnual)],
+        ["所得税・住民税", res.totalTax, "bar-fill--tax", yen(res.totalTax)]
+      ]);
+    }
+    bind(root, ["#js-monthly", "#js-bonus", "#js-pref", "#js-spouse", "#js-deps"], render);
+    $all("input[name=js-age]", root).forEach(function (el) { el.addEventListener("change", render); });
+    render();
+  }
+
+  /* ------------------------------------------ JA: freelance take-home */
+
+  function initJaFreelance() {
+    var root = $("#calc-freelance-ja");
+    if (!root) return;
+
+    function render() {
+      var blueEl = $("#jf-blue", root);
+      var res = C.jpFreelance({
+        revenue: val($("#jf-revenue", root), 6000000),
+        expenses: val($("#jf-expenses", root), 1500000),
+        blue: blueEl ? blueEl.checked : true,
+        kokuho: val($("#jf-kokuho", root), 240000),
+        dependents: val($("#jf-deps", root), 0)
+      });
+
+      setText($("#jf-out-net"), yen(res.net));
+      setText($("#jf-out-monthly"), yen(res.monthlyNet));
+      setText($("#jf-out-rate"), pct(res.takeHomeRate));
+      setText($("#jf-revenue-out"), yen(res.revenue));
+      setText($("#jf-expenses-out"), yen(res.expenses));
+      setText($("#jf-pension"), yen(res.pension));
+      setText($("#jf-kokuho-out"), yen(res.kokuho));
+      setText($("#jf-social-out"), yen(res.socialInsurance));
+      setText($("#jf-business"), yen(res.businessIncome));
+      setText($("#jf-blue-deduction"), yen(res.blueDeduction));
+      setText($("#jf-social"), yen(res.socialInsurance));
+      setText($("#jf-basic"), yen(res.basicDeduction));
+      setText($("#jf-taxable"), yen(res.taxable));
+      setText($("#jf-income-tax"), yen(res.incomeTax));
+      setText($("#jf-resident"), yen(res.residentTax));
+      setText($("#jf-tax-total"), yen(res.totalTax));
+      setText($("#jf-setaside"), yen(res.setAside));
+      setText($("#jf-tax-rate"), pct(res.effectiveTaxRate));
+
+      barList($("#jf-bars"), res.revenue, [
+        ["手取り", res.net, "bar-fill--net", yen(res.net)],
+        ["経費", res.expenses, "bar-fill--ins", yen(res.expenses)],
+        ["所得税・住民税", res.totalTax, "bar-fill--tax", yen(res.totalTax)],
+        ["年金・国保", res.socialInsurance, "bar-fill--ins", yen(res.socialInsurance)]
+      ]);
+    }
+    bind(root, ["#jf-revenue", "#jf-expenses", "#jf-blue", "#jf-kokuho", "#jf-deps"], render);
+    render();
+  }
+
+  /* --------------------------------------------- JA: compound interest */
+
+  function initJaCompound() {
+    var root = $("#calc-compound-ja");
+    if (!root) return;
+
+    function render() {
+      var compEl = $("#jc-comp", root);
+      var timingEl = $("#jc-timing", root);
+      var res = C.compound({
+        principal: val($("#jc-principal", root), 1000000),
+        monthly: val($("#jc-monthly", root), 30000),
+        annualRatePct: val($("#jc-rate", root), 3),
+        years: val($("#jc-years", root), 20),
+        compPerYear: compEl ? C.num(compEl.value, 12) : 12,
+        timing: timingEl ? timingEl.value : "end",
+        inflationPct: val($("#jc-inflation", root), 0)
+      });
+
+      setText($("#jc-out-fv"), yen(res.futureValue));
+      setText($("#jc-out-contributed"), yen(res.contributed));
+      setText($("#jc-out-interest"), yen(res.interest));
+      setText($("#jc-out-real"), yen(res.realValue));
+      setText($("#jc-out-multiple"), res.multiple.toFixed(2) + "倍");
+      setText($("#jc-out-eff"), pct(res.effectiveAnnualRate, 2));
+
+      var series = res.schedule.map(function (s) { return s.balance; });
+      var contributed = res.schedule.map(function (s) { return s.contributed; });
+      lineChart($("#jc-chart", root), {
+        series: [
+          { values: series, color: "#0f766e", fill: "rgba(15,118,110,.10)" },
+          { values: contributed, color: "#94a3b8" }
+        ],
+        labels: ["0年", Math.round(res.years / 2) + "年", res.years + "年"]
+      });
+
+      var tbody = $("#jc-table tbody", root);
+      if (tbody) {
+        var rows = [];
+        var step = Math.max(1, Math.round(res.years / 10));
+        res.schedule.forEach(function (s) {
+          if (s.year % step !== 0 && s.year !== res.years) return;
+          rows.push("<tr><td>" + s.year + "年</td><td>" + yen(s.contributed) + "</td><td>" + yen(s.interest) +
+            "</td><td>" + yen(s.balance) + "</td></tr>");
+        });
+        tbody.innerHTML = rows.join("");
+      }
+    }
+    bind(root, ["#jc-principal", "#jc-monthly", "#jc-rate", "#jc-years", "#jc-comp", "#jc-timing", "#jc-inflation"], render);
+    window.addEventListener("resize", render);
+    render();
+  }
+
+  /* --------------------------------------------------- JA: loan repayment */
+
+  function initJaLoan() {
+    var root = $("#calc-loan-ja");
+    if (!root) return;
+
+    function render() {
+      var modeEl = $("input[name=jl-mode]:checked", root);
+      var mode = modeEl ? modeEl.value : "equalPayment";
+      var principal = val($("#jl-principal", root), 30000000);
+      var res = C.jpLoan({
+        principal: principal,
+        annualRatePct: val($("#jl-rate", root), 1.5),
+        years: val($("#jl-years", root), 35),
+        mode: mode
+      });
+
+      setText($("#jl-out-payment-label"), mode === "equalPayment" ? "毎月の返済額（元利均等）" : "初回の返済額（元金均等）");
+      setText($("#jl-out-payment"), yen(res.monthlyPayment));
+      setText($("#jl-out-interest"), yen(res.totalInterest));
+      setText($("#jl-out-total"), yen(res.totalPaid));
+      setText($("#jl-out-last"), yen(res.lastPayment));
+      setText($("#jl-out-ratio"), principal > 0 ? pct(res.totalInterest / principal) : "—");
+      setText($("#jl-out-months"), res.months + "回");
+
+      var balances = res.years.map(function (y) { return y.balance; });
+      lineChart($("#jl-chart", root), {
+        series: [{ values: balances, color: "#0f766e", fill: "rgba(15,118,110,.10)" }],
+        labels: ["1年目", Math.ceil(res.years.length / 2) + "年目", res.years.length + "年目"]
+      });
+
+      var tbody = $("#jl-table tbody", root);
+      if (tbody) {
+        var rows = [];
+        var step = Math.max(1, Math.round(res.years.length / 12));
+        res.years.forEach(function (y, idx) {
+          if ((idx + 1) % step !== 0 && idx !== res.years.length - 1) return;
+          rows.push("<tr><td>" + y.year + "年目</td><td>" + yen(y.principal) + "</td><td>" + yen(y.interest) +
+            "</td><td>" + yen(y.balance) + "</td></tr>");
+        });
+        tbody.innerHTML = rows.join("");
+      }
+    }
+    bind(root, ["#jl-principal", "#jl-rate", "#jl-years"], render);
+    $all("input[name=jl-mode]", root).forEach(function (el) { el.addEventListener("change", render); });
+    window.addEventListener("resize", render);
+    render();
+  }
+
   /* --------------------------------------------------------------- boot */
 
   function boot() {
@@ -606,6 +816,10 @@
     initKoFreelance();
     initKoInterest();
     initKoLoan();
+    initJaSalary();
+    initJaFreelance();
+    initJaCompound();
+    initJaLoan();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

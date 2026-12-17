@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>複利の仕組みと積立の効果｜72の法則と複利頻度 | PayCalc</title>
+<meta name="description" content="複利の計算式、積立が資産形成に効く理由、72の法則、複利頻度の違いが結果に与える影響、手数料と税金が長期リターンを削る割合を数値例で解説します。" />
+<link rel="canonical" href="https://aonf01.github.io/ja/guides/compound-interest-guide.html" />
+<link rel="alternate" hreflang="ja" href="https://aonf01.github.io/ja/guides/compound-interest-guide.html" />
+<link rel="alternate" hreflang="en" href="https://aonf01.github.io/en/guides/compound-interest-explained.html" />
+<link rel="alternate" hreflang="ko" href="https://aonf01.github.io/ko/guides/compound-interest-guide.html" />
+<link rel="alternate" hreflang="x-default" href="https://aonf01.github.io/en/guides/compound-interest-explained.html" />
+<meta name="google-adsense-account" content="ca-pub-1311619608444698" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0f766e" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="PayCalc" />
+<meta property="og:title" content="複利の仕組みと積立の効果｜72の法則と複利頻度 | PayCalc" />
+<meta property="og:description" content="複利の計算式、積立が資産形成に効く理由、72の法則、複利頻度の違いが結果に与える影響、手数料と税金が長期リターンを削る割合を数値例で解説します。" />
+<meta property="og:url" content="https://aonf01.github.io/ja/guides/compound-interest-guide.html" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/style.css" />
+<script src="/assets/js/app.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1311619608444698" crossorigin="anonymous"></script>
+</head>
+<body class="page-page">
+
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ja/index.html" aria-label="PayCalc ホーム">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text"><strong>PayCalc</strong><small>給与・税金・お金の計算機</small></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="メニュー">
+      <a href="/ja/salary-calculator.html">手取り計算</a>
+      <a href="/ja/compound-interest-calculator.html">複利・積立</a>
+      <a href="/ja/freelance-tax-calculator.html">フリーランス税</a>
+      <a href="/ja/loan-calculator.html">ローン</a>
+      <a href="/ja/guides.html" class="is-active">ガイド</a>
+      <a href="/ja/about.html">運営者情報</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="/en/guides/compound-interest-explained.html" title="View this page in English" hreflang="en">EN</a>
+      <a class="lang-switch" href="/ko/guides/compound-interest-guide.html" title="한국어로 보기" hreflang="ko">KO</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">メニュー</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <article class="prose" style="padding-top:34px">
+    <p class="crumb"><a href="/ja/index.html">PayCalc</a> / <a href="/ja/guides.html">ガイド</a> / 複利の仕組み</p>
+    <h1>複利の仕組みと積立の効果</h1>
+    <p class="lead" style="color:var(--muted);font-size:1.06rem">複利は「利息にも利息がつく」仕組みです。言葉にすると当たり前に聞こえますが、20年・30年の単位でどれだけ効くかは、計算してみないと実感できません。このガイドでは、式・72の法則・複利頻度・手数料と税金の4点に絞って、数字で確認します。</p>
+
+    <h2>1. 単利と複利の違い</h2>
+    <p>100万円を年3％で10年運用する場合を比べます。単利は元本にだけ利息がつくので、毎年3万円、10年で30万円。複利は利息を元本に組み入れるので、翌年は103万円に3％がつきます。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>年</th><th>単利の残高</th><th>複利の残高（年1回）</th><th>差</th></tr></thead>
+        <tbody>
+          <tr><td>5年</td><td>1,150,000円</td><td>1,159,274円</td><td>9,274円</td></tr>
+          <tr><td>10年</td><td>1,300,000円</td><td>1,343,916円</td><td>43,916円</td></tr>
+          <tr><td>20年</td><td>1,600,000円</td><td>1,806,111円</td><td>206,111円</td></tr>
+          <tr><td>30年</td><td>1,900,000円</td><td>2,427,262円</td><td>527,262円</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>年3％という控えめな利回りでも、30年で差は52万円になります。複利の効果は、利回りより<strong>期間</strong>に強く依存します。</p>
+
+    <h2>2. 式で書くと2行</h2>
+    <div class="formula">一括運用: FV = P × (1 + r)<span>t</span>
+毎月積立: FV = M × [ (1 + i)<span>n</span> − 1 ] ÷ i</div>
+    <p>P は元本、r は年利、t は年数。M は毎月の積立額、i は月利（年利÷12）、n は積立回数です。両方を組み合わせたものが、元本＋積立の将来価値になります。</p>
+    <p>元本100万円・毎月3万円・年3％・20年なら、元本部分が1,820,755円、積立部分が9,849,060円、合計11,669,815円です。積立は「毎月少しずつ入れる」ので、入れた瞬間から運用されるわけではありません。平均の運用期間はおよそ半分の10年です。だから積立の運用益は、一括投資の半分程度になります。</p>
+
+    <h2>3. 72の法則と、その限界</h2>
+    <p>元本が2倍になる年数の目安は「72 ÷ 年利（％）」です。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>年利</th><th>72の法則</th><th>実際の倍化年数</th><th>ずれ</th></tr></thead>
+        <tbody>
+          <tr><td>1％</td><td>72年</td><td>69.7年</td><td>−2.3年</td></tr>
+          <tr><td>3％</td><td>24年</td><td>23.4年</td><td>−0.6年</td></tr>
+          <tr><td>5％</td><td>14.4年</td><td>14.2年</td><td>−0.2年</td></tr>
+          <tr><td>7％</td><td>10.3年</td><td>10.2年</td><td>−0.1年</td></tr>
+          <tr><td>10％</td><td>7.2年</td><td>7.3年</td><td>＋0.1年</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>年利が低いほどずれが大きくなりますが、桁を間違えないための道具としては十分です。「年5％なら14年で2倍」を覚えておくと、提案された利回りが現実的かどうかをその場で判断できます。</p>
+
+    <h2>4. 複利頻度の差は小さい</h2>
+    <p>毎日複利と年1回複利では、どれくらい違うのでしょうか。年3％なら、実効年利はそれぞれ3.045％と3.000％、100万円の20年後で約15,000円の差です。頻度を上げる交渉をするより、手数料を0.1％下げるほうが効きます。</p>
+    <p>ただし、頻度が問題になるのは「利息がいつ元本に組み入れられるか」が制度で決まっている場合です。日本の定期預金は満期一括で利息がつくものが多く、実質は単利に近くなります。一方、投資信託は基準価額に運用益が反映されるので、実質的に毎日複利です。</p>
+
+    <h2>5. 手数料は年1％、では20年では</h2>
+    <p>年1.5％の手数料は、20年で元本を何割削るでしょうか。年5％で運用して手数料1.5％を払うと手取りは3.5％です。100万円は20年で、2,653,298円と1,989,788円。差は663,510円で、これは元本の66％に当たります。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>手数料</th><th>手取り利回り（表面5％）</th><th>100万円の20年後</th><th>手数料なしとの差</th></tr></thead>
+        <tbody>
+          <tr><td>0％</td><td>5.0％</td><td>2,653,298円</td><td>—</td></tr>
+          <tr><td>0.5％</td><td>4.5％</td><td>2,411,714円</td><td>241,584円</td></tr>
+          <tr><td>1.0％</td><td>4.0％</td><td>2,191,123円</td><td>462,175円</td></tr>
+          <tr><td>1.5％</td><td>3.5％</td><td>1,989,788円</td><td>663,510円</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>「年1％の手数料」は、20年で見ると元本の46％に相当します。長期の積立では、商品選びの前に手数料を確認する価値が十分にあります。</p>
+
+    <h2>6. 税金も同じように効く</h2>
+    <p>日本の課税口座では、運用益に20.315％（所得税15.315％＋住民税5％）がかかります。年3％・20年で元本100万円＋毎月3万円の積立なら、税引前の運用益は約347万円、税額は約70万円、手取りの運用益は約277万円です。</p>
+    <p>NISAのような非課税制度を使えるなら、この差がそのまま残ります。ただし非課税枠には上限があり、いつでも引き出せるわけではない商品もあるので、制度の条件を確認してから使ってください。</p>
+
+    <h2>7. インフレを引いて考える</h2>
+    <p>名目の金額だけを見ると、物価が上がった分の目減りを見落とします。実質価値は「名目 ÷ (1＋インフレ率)^年数」で求めます。物価が年1％上がるなら、20年後の1,167万円は今の約956万円分の購買力です。年2％なら約785万円分。名目で増えていても、実質で減っていることは普通にあります。</p>
+    <p>預金金利0.2％・物価上昇1％なら、実質リターンはマイナス0.8％です。安全に見える預金でも、購買力は減っています。「増やす」と「減らさない」は別の課題です。</p>
+
+    <h2>8. 続けるための3つの工夫</h2>
+    <ul>
+      <li><strong>額を固定しすぎない</strong> — 毎月3万円が苦しくなったら2万円に下げる。止めるより、下げて続けるほうが長期では効きます。</li>
+      <li><strong>生活費の予備費と分ける</strong> — 半年分の生活費は別口座に。積立を崩す必要があると、複利の前提が崩れます。</li>
+      <li><strong>年に一度だけ見直す</strong> — 毎日残高を見ると判断がぶれます。年に1回、手数料と配分だけを確認するくらいが続けやすいです。</li>
+    </ul>
+
+    <div class="cta-box">
+      <h2>自分の数字で試算する</h2>
+      <p>元本・毎月の積立額・年利・年数を入れると、年ごとの推移とインフレ調整後の実質価値が出ます。利回りを3％・5％・1％と変えて、複数のシナリオを並べてみてください。</p>
+      <a class="btn" href="/ja/compound-interest-calculator.html">複利・積立計算機を開く</a>
+    </div>
+
+    <h2>関連ページ</h2>
+    <div class="grid grid-3">
+      <a class="card card-link" href="/ja/compound-interest-calculator.html"><h3>複利・積立計算機</h3><p>将来額と実質価値を計算。</p></a>
+      <a class="card card-link" href="/ja/loan-calculator.html"><h3>ローン返済額</h3><p>繰上返済と運用の比較に。</p></a>
+      <a class="card card-link" href="/ja/guides/take-home-pay-guide.html"><h3>手取り額の決まり方</h3><p>積立に回せる金額の元。</p></a>
+    </div>
+    <p style="color:var(--muted);font-size:.9rem">最終更新: 2026年12月17日</p>
+  </article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand--footer" href="/ja/index.html">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+        <strong>PayCalc</strong>
+      </a>
+      <p class="footer-note">給与・税金・お金の計算機</p>
+      <p class="footer-lang"><a href="/ja/index.html" hreflang="ja">日本語</a> · <a href="/en/index.html" hreflang="en">English</a> · <a href="/ko/index.html" hreflang="ko">한국어</a></p>
+    </div>
+    <div class="footer-col"><h2>計算機</h2><ul>
+<li><a href="/ja/salary-calculator.html">手取り計算（社会保険料・税）</a></li>
+<li><a href="/ja/compound-interest-calculator.html">複利・積立</a></li>
+<li><a href="/ja/freelance-tax-calculator.html">フリーランスの税金</a></li>
+<li><a href="/ja/loan-calculator.html">ローン返済額</a></li>
+</ul></div>
+    <div class="footer-col"><h2>ガイド</h2><ul>
+<li><a href="/ja/guides/take-home-pay-guide.html">手取り額の決まり方</a></li>
+<li><a href="/ja/guides/compound-interest-guide.html">複利の仕組み</a></li>
+<li><a href="/ja/guides/freelance-tax-guide.html">フリーランスの確定申告</a></li>
+<li><a href="/ja/guides/loan-repayment-guide.html">元利均等と元金均等</a></li>
+<li><a href="/ja/guides/year-end-tax-adjustment-2026.html">年末調整のポイント</a></li>
+</ul></div>
+    <div class="footer-col"><h2>サイト</h2><ul>
+<li><a href="/ja/about.html">運営者情報</a></li>
+<li><a href="/ja/contact.html">お問い合わせ</a></li>
+<li><a href="/ja/privacy.html">プライバシーポリシー</a></li>
+<li><a href="/ja/terms.html">利用規約・免責</a></li>
+</ul></div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p class="disclaimer"><strong>免責事項</strong> PayCalcの計算結果は、計画づくりと学習のための参考値です。税務・法務・投資・金融の助言ではありません。制度や料率は変わり、入力していない事情によって結果も変わります。重要な判断は専門家または公式の情報でご確認ください。</p>
+    <p class="copyright">© 2026 PayCalc. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

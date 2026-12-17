@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>手取り額はどう決まる？社会保険料と税金の仕組み | PayCalc</title>
+<meta name="description" content="額面の給与から手取りまでに引かれる社会保険料（健康保険・介護保険・厚生年金・雇用保険）と所得税・住民税の計算順序を、令和8年度の料率と令和8年分の控除で順番に解説します。" />
+<link rel="canonical" href="https://aonf01.github.io/ja/guides/take-home-pay-guide.html" />
+<link rel="alternate" hreflang="ja" href="https://aonf01.github.io/ja/guides/take-home-pay-guide.html" />
+<link rel="alternate" hreflang="en" href="https://aonf01.github.io/en/guides/hourly-vs-salary.html" />
+<link rel="alternate" hreflang="ko" href="https://aonf01.github.io/ko/guides/net-salary-guide.html" />
+<link rel="alternate" hreflang="x-default" href="https://aonf01.github.io/en/guides/hourly-vs-salary.html" />
+<meta name="google-adsense-account" content="ca-pub-1311619608444698" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0f766e" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="PayCalc" />
+<meta property="og:title" content="手取り額はどう決まる？社会保険料と税金の仕組み | PayCalc" />
+<meta property="og:description" content="額面の給与から手取りまでに引かれる社会保険料（健康保険・介護保険・厚生年金・雇用保険）と所得税・住民税の計算順序を、令和8年度の料率と令和8年分の控除で順番に解説します。" />
+<meta property="og:url" content="https://aonf01.github.io/ja/guides/take-home-pay-guide.html" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/style.css" />
+<script src="/assets/js/app.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1311619608444698" crossorigin="anonymous"></script>
+</head>
+<body class="page-page">
+
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ja/index.html" aria-label="PayCalc ホーム">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text"><strong>PayCalc</strong><small>給与・税金・お金の計算機</small></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="メニュー">
+      <a href="/ja/salary-calculator.html">手取り計算</a>
+      <a href="/ja/compound-interest-calculator.html">複利・積立</a>
+      <a href="/ja/freelance-tax-calculator.html">フリーランス税</a>
+      <a href="/ja/loan-calculator.html">ローン</a>
+      <a href="/ja/guides.html" class="is-active">ガイド</a>
+      <a href="/ja/about.html">運営者情報</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="/en/guides/hourly-vs-salary.html" title="View this page in English" hreflang="en">EN</a>
+      <a class="lang-switch" href="/ko/guides/net-salary-guide.html" title="한국어로 보기" hreflang="ko">KO</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">メニュー</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <article class="prose" style="padding-top:34px">
+    <p class="crumb"><a href="/ja/index.html">PayCalc</a> / <a href="/ja/guides.html">ガイド</a> / 手取り額の決まり方</p>
+    <h1>手取り額はどう決まる？社会保険料と税金の仕組み</h1>
+    <p class="lead" style="color:var(--muted);font-size:1.06rem">給与明細を見ると、額面からいくつもの項目が引かれています。順番は決まっていて、1つずつ計算できます。令和8年度の社会保険料率と令和8年分の税制で、月給35万円の例を最後まで追いながら、どこで金額が決まるのかを見ていきます。</p>
+
+    <h2>1. 額面から引かれる順番</h2>
+    <p>手取りは「額面 − 社会保険料 − 所得税 − 住民税」です。順番が大事なのは、社会保険料が税金の計算前に控除できるからです。流れはこうなります。</p>
+    <ol>
+      <li>報酬月額を<strong>標準報酬月額</strong>の等級に当てはめる</li>
+      <li>標準報酬月額に保険料率をかけて、<strong>社会保険料</strong>を出す</li>
+      <li>年間の給与収入から<strong>給与所得控除</strong>を引いて給与所得を出す</li>
+      <li>給与所得から社会保険料控除・基礎控除などを引いて<strong>課税所得</strong>を出す</li>
+      <li>課税所得に<strong>所得税</strong>の税率を当て、復興特別所得税を加える</li>
+      <li>前年の所得に対して<strong>住民税</strong>を計算する</li>
+    </ol>
+
+    <h2>2. 標準報酬月額という「丸めた報酬」</h2>
+    <p>社会保険料は、実際の月給ではなく標準報酬月額にかかります。標準報酬月額は、報酬月額を等級表に当てはめた金額です。健康保険は50等級（58,000円〜1,390,000円）、厚生年金は32等級（88,000円〜650,000円）で、たとえば報酬月額35万円なら36万円、30万円なら30万円、50万円なら50万円です。</p>
+    <p>標準報酬月額は、4月から6月の報酬の平均で決まる<strong>定時決定</strong>と、給与が大きく変わったときの<strong>随時改定</strong>で見直されます。だから引っ越して都道府県が変わっても、勤務先が同じなら保険料率は変わりません（適用は勤務先の事業所がある都道府県の料率です）。昇給しても等級が変わらなければ、保険料は据え置かれます。</p>
+
+    <h2>3. 社会保険料は4つ</h2>
+    <p>会社員が負担するのは、健康保険、介護保険（40〜64歳）、厚生年金、雇用保険です。令和8年度は、健康保険に子ども・子育て支援金0.23％（令和8年4月分から）が加わっています。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>保険料</th><th>料率（労使合計）</th><th>本人負担</th><th>月給35万円の場合</th></tr></thead>
+        <tbody>
+          <tr><td>健康保険＋支援金</td><td>9.85％＋0.23％（東京都）</td><td>2分の1</td><td>18,144円</td></tr>
+          <tr><td>介護保険</td><td>1.62％</td><td>2分の1</td><td>40歳未満は0円</td></tr>
+          <tr><td>厚生年金</td><td>18.3％</td><td>2分の1</td><td>32,940円</td></tr>
+          <tr><td>雇用保険</td><td>13.5/1,000</td><td>5/1,000</td><td>1,750円</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>合計は月52,834円、年間634,008円です。額面420万円に対して15.1％が社会保険料です。会社は同じ額を負担しているので、会社が負担する人件費は額面よりはるかに大きい、という話につながります。</p>
+
+    <h2>4. 給与所得控除と給与所得</h2>
+    <p>給与収入から経費のようなものを概算で引くのが給与所得控除です。令和8年分は、給与収入220万円以下なら74万円、220万円超360万円以下なら「収入×30％＋8万円」、360万円超660万円以下なら「収入×20％＋44万円」、660万円超850万円以下なら「収入×10％＋110万円」、850万円超は195万円です。</p>
+    <p>年収420万円なら、420万円×20％＋44万円＝128万円が給与所得控除、給与所得は292万円になります。実はこの控除、年収が増えても一定の割合では増えません。660万円を超えると控除の伸びが鈍り、850万円を超えると195万円で頭打ちになります。だから高収入になるほど、税率が上がる以上に税負担が重く感じられます。</p>
+
+    <h2>5. 所得控除で課税所得を下げる</h2>
+    <p>給与所得から引ける控除が所得控除です。会社員が必ず使うのは、社会保険料控除と基礎控除です。</p>
+    <ul>
+      <li><strong>社会保険料控除</strong> — 年間634,008円。自分が払った保険料は全額引けます。</li>
+      <li><strong>基礎控除</strong> — 令和8年分は合計所得489万円以下なら104万円。489万円超655万円以下は67万円、655万円超2,350万円以下は62万円です。</li>
+      <li><strong>配偶者控除・扶養控除</strong> — 要件を満たす配偶者や扶養親族1人につき38万円。</li>
+      <li><strong>生命保険料控除・地震保険料控除・iDeCo</strong> — 払った分に応じて、限度額の範囲で引けます。</li>
+    </ul>
+    <p>年収420万円なら、292万円 − 634,008円 − 1,040,000円 ＝ 1,245,992円。1,000円未満を切り捨てて、課税所得は1,245,000円です。</p>
+
+    <h2>6. 所得税と復興特別所得税</h2>
+    <p>課税所得に税率を当てます。所得税は超過累進税率で、5％から45％までの7段階です。1,245,000円なら5％の区分に入るので、税額は62,250円。これに復興特別所得税2.1％を加えて63,557円が年間の所得税です。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>課税所得</th><th>税率</th><th>控除額</th></tr></thead>
+        <tbody>
+          <tr><td>〜1,949,000円</td><td>5％</td><td>0円</td></tr>
+          <tr><td>1,950,000〜3,299,000円</td><td>10％</td><td>97,500円</td></tr>
+          <tr><td>3,300,000〜6,949,000円</td><td>20％</td><td>427,500円</td></tr>
+          <tr><td>6,950,000〜8,999,000円</td><td>23％</td><td>636,000円</td></tr>
+          <tr><td>9,000,000〜17,999,000円</td><td>33％</td><td>1,536,000円</td></tr>
+          <tr><td>18,000,000〜39,999,000円</td><td>40％</td><td>2,796,000円</td></tr>
+          <tr><td>40,000,000円以上</td><td>45％</td><td>4,796,000円</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>「税率が20％だから所得の20％を持っていかれる」わけではありません。上の表の控除額を引くので、実際の負担率は税率より低くなります。課税所得500万円なら、500万円×20％ − 427,500円 ＝ 572,500円で、実効の負担率は11.5％です。</p>
+
+    <h2>7. 住民税は前年の所得にかかる</h2>
+    <p>住民税は、前年1月1日から12月31日の所得に対して、6月から翌年5月に納めます。所得割10％と均等割（標準5,000円＋森林環境税1,000円）で、所得割には調整控除が入ります。基礎控除は所得税の104万円ではなく43万円なので、所得税が0円でも住民税はかかることがあります。</p>
+    <p>年収420万円の例では、住民税の課税所得は292万円 − 634,008円 − 430,000円 ＝ 1,855,992円、所得割は185,500円、調整控除2,500円を引いて183,000円、均等割6,000円を足して189,000円です。</p>
+    <p>入社1年目に住民税が引かれないのは、前年の所得がないからです。2年目から引かれ始めるので、初年度の手取りで生活設計を組むと、翌年に苦しくなります。</p>
+
+    <h2>8. 月給35万円の手取りを組み立てる</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>段階</th><th>金額</th></tr></thead>
+        <tbody>
+          <tr><td>額面の年収（月35万円×12）</td><td>4,200,000円</td></tr>
+          <tr><td>社会保険料（年）</td><td>−634,008円</td></tr>
+          <tr><td>所得税（復興特別所得税込み）</td><td>−63,557円</td></tr>
+          <tr><td>住民税</td><td>−189,000円</td></tr>
+          <tr><td><strong>年間の手取り</strong></td><td><strong>3,313,435円</strong></td></tr>
+          <tr><td>月あたりの手取り</td><td>276,120円</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>額面の78.9％が手元に残ります。この割合は、年収が上がるほど下がります。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>年収（東京・40歳未満・扶養なし）</th><th>社会保険料</th><th>所得税・住民税</th><th>手取り</th><th>手取り率</th></tr></thead>
+        <tbody>
+          <tr><td>300万円</td><td>457,728円</td><td>143,348円</td><td>2,398,924円</td><td>80.0％</td></tr>
+          <tr><td>400万円</td><td>598,944円</td><td>233,827円</td><td>3,167,229円</td><td>79.2％</td></tr>
+          <tr><td>500万円</td><td>723,144円</td><td>335,785円</td><td>3,941,071円</td><td>78.8％</td></tr>
+          <tr><td>600万円</td><td>881,400円</td><td>457,672円</td><td>4,660,928円</td><td>77.7％</td></tr>
+          <tr><td>800万円</td><td>1,164,960円</td><td>888,435円</td><td>5,946,605円</td><td>74.3％</td></tr>
+          <tr><td>1,000万円</td><td>1,265,676円</td><td>1,461,111円</td><td>7,273,213円</td><td>72.7％</td></tr>
+          <tr><td>1,200万円</td><td>1,366,404円</td><td>2,072,878円</td><td>8,560,718円</td><td>71.3％</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>1,000万円で社会保険料の伸びが鈍るのは、厚生年金の標準報酬月額が65万円で頭打ちになるためです。その分、所得税と住民税の比率が上がっていきます。</p>
+
+    <h2>9. よくある誤解</h2>
+    <ul>
+      <li><strong>「住民税は所得の10％」</strong> — 所得割は10％ですが、基礎控除43万円と調整控除があるので、所得全体の10％にはなりません。</li>
+      <li><strong>「扶養に入れれば税金が安くなる」</strong> — 扶養控除は所得控除なので、税率分だけ安くなります。38万円の控除でも、税率10％なら3万8千円の軽減です。</li>
+      <li><strong>「賞与は得」</strong> — 賞与にも社会保険料がかかります。毎月の給与を賞与に振り替えても、手取りはほとんど変わりません。</li>
+      <li><strong>「年収103万円の壁」</strong> — 令和8年分から、給与所得控除の最低保障額が74万円、基礎控除が104万円になり、所得税がかかり始める給与収入は178万円相当まで上がりました。ただし社会保険の加入要件（週20時間など）は別の基準で、税金の壁とは連動していません。</li>
+    </ul>
+
+    <div class="cta-box">
+      <h2>自分の数字で確かめる</h2>
+      <p>月給・賞与・都道府県・年齢・扶養の人数を入れると、控除の内訳まで表示されます。勤務先の健康保険組合の料率が違う場合は、近い都道府県を選んで目安にしてください。</p>
+      <a class="btn" href="/ja/salary-calculator.html">手取り計算機を開く</a>
+    </div>
+
+    <h2>関連ページ</h2>
+    <div class="grid grid-3">
+      <a class="card card-link" href="/ja/salary-calculator.html"><h3>手取り計算機</h3><p>額面から手取りまでを計算。</p></a>
+      <a class="card card-link" href="/ja/guides/year-end-tax-adjustment-2026.html"><h3>年末調整のポイント</h3><p>控除の確認と記入漏れ。</p></a>
+      <a class="card card-link" href="/ja/freelance-tax-calculator.html"><h3>フリーランスの税金</h3><p>事業所得から手取りを計算。</p></a>
+    </div>
+
+    <h2>根拠にした資料</h2>
+    <ul>
+      <li>国税庁「No.1410 給与所得控除」「No.1199 基礎控除」「No.2260 所得税の税率」（令和8年分）</li>
+      <li>全国健康保険協会「令和8年度都道府県単位保険料率」</li>
+      <li>日本年金機構「厚生年金保険料額表」（18.3％、標準報酬月額の等級）</li>
+      <li>厚生労働省「令和8（2026）年度 雇用保険料率のご案内」</li>
+      <li>総務省「個人住民税の基礎控除等について」</li>
+    </ul>
+    <p style="color:var(--muted);font-size:.9rem">最終更新: 2026年12月17日</p>
+  </article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand--footer" href="/ja/index.html">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+        <strong>PayCalc</strong>
+      </a>
+      <p class="footer-note">給与・税金・お金の計算機</p>
+      <p class="footer-lang"><a href="/ja/index.html" hreflang="ja">日本語</a> · <a href="/en/index.html" hreflang="en">English</a> · <a href="/ko/index.html" hreflang="ko">한국어</a></p>
+    </div>
+    <div class="footer-col"><h2>計算機</h2><ul>
+<li><a href="/ja/salary-calculator.html">手取り計算（社会保険料・税）</a></li>
+<li><a href="/ja/compound-interest-calculator.html">複利・積立</a></li>
+<li><a href="/ja/freelance-tax-calculator.html">フリーランスの税金</a></li>
+<li><a href="/ja/loan-calculator.html">ローン返済額</a></li>
+</ul></div>
+    <div class="footer-col"><h2>ガイド</h2><ul>
+<li><a href="/ja/guides/take-home-pay-guide.html">手取り額の決まり方</a></li>
+<li><a href="/ja/guides/compound-interest-guide.html">複利の仕組み</a></li>
+<li><a href="/ja/guides/freelance-tax-guide.html">フリーランスの確定申告</a></li>
+<li><a href="/ja/guides/loan-repayment-guide.html">元利均等と元金均等</a></li>
+<li><a href="/ja/guides/year-end-tax-adjustment-2026.html">年末調整のポイント</a></li>
+</ul></div>
+    <div class="footer-col"><h2>サイト</h2><ul>
+<li><a href="/ja/about.html">運営者情報</a></li>
+<li><a href="/ja/contact.html">お問い合わせ</a></li>
+<li><a href="/ja/privacy.html">プライバシーポリシー</a></li>
+<li><a href="/ja/terms.html">利用規約・免責</a></li>
+</ul></div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p class="disclaimer"><strong>免責事項</strong> PayCalcの計算結果は、計画づくりと学習のための参考値です。税務・法務・投資・金融の助言ではありません。制度や料率は変わり、入力していない事情によって結果も変わります。重要な判断は専門家または公式の情報でご確認ください。</p>
+    <p class="copyright">© 2026 PayCalc. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

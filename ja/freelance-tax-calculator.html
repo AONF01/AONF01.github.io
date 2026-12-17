@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>フリーランスの税金と手取り計算機（令和8年分） | PayCalc</title>
+<meta name="description" content="売上と経費から事業所得を出し、所得税・住民税・国民年金・国民健康保険を差し引いた手取り額を計算します。青色申告特別控除65万円、基礎控除104万円（令和8年分）に対応。" />
+<link rel="canonical" href="https://aonf01.github.io/ja/freelance-tax-calculator.html" />
+<link rel="alternate" hreflang="ja" href="https://aonf01.github.io/ja/freelance-tax-calculator.html" />
+<link rel="alternate" hreflang="en" href="https://aonf01.github.io/en/freelance-tax-calculator.html" />
+<link rel="alternate" hreflang="ko" href="https://aonf01.github.io/ko/freelance-tax-calculator.html" />
+<link rel="alternate" hreflang="x-default" href="https://aonf01.github.io/en/freelance-tax-calculator.html" />
+<meta name="google-adsense-account" content="ca-pub-1311619608444698" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0f766e" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="PayCalc" />
+<meta property="og:title" content="フリーランスの税金と手取り計算機（令和8年分） | PayCalc" />
+<meta property="og:description" content="売上と経費から事業所得を出し、所得税・住民税・国民年金・国民健康保険を差し引いた手取り額を計算します。青色申告特別控除65万円、基礎控除104万円（令和8年分）に対応。" />
+<meta property="og:url" content="https://aonf01.github.io/ja/freelance-tax-calculator.html" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/style.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"フリーランス税金計算機","applicationCategory":"FinanceApplication","operatingSystem":"Any","url":"https://aonf01.github.io/ja/freelance-tax-calculator.html","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"フリーランスの事業所得から税金と手取り額を計算します。"}</script>
+<script src="/assets/js/calc.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1311619608444698" crossorigin="anonymous"></script>
+</head>
+<body class="page-tool">
+
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ja/index.html" aria-label="PayCalc ホーム">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text"><strong>PayCalc</strong><small>給与・税金・お金の計算機</small></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="メニュー">
+      <a href="/ja/salary-calculator.html">手取り計算</a>
+      <a href="/ja/compound-interest-calculator.html">複利・積立</a>
+      <a href="/ja/freelance-tax-calculator.html" class="is-active">フリーランス税</a>
+      <a href="/ja/loan-calculator.html">ローン</a>
+      <a href="/ja/guides.html">ガイド</a>
+      <a href="/ja/about.html">運営者情報</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="/en/freelance-tax-calculator.html" title="View this page in English" hreflang="en">EN</a>
+      <a class="lang-switch" href="/ko/freelance-tax-calculator.html" title="한국어로 보기" hreflang="ko">KO</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">メニュー</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <div class="tool-page-head">
+    <p class="crumb"><a href="/ja/index.html">PayCalc</a> / フリーランスの税金</p>
+    <h1>フリーランスの税金と手取り計算機</h1>
+    <p class="lead">売上が600万円でも、手元に残るのはそれよりずっと少ない。フリーランスのお金は、経費を引いた事業所得から、所得税・住民税・国民年金・国民健康保険を引いた残りです。会社員のように給与から天引きされないので、自分で計算して取っておく必要があります。この計算機は、令和8年分の所得控除と税率で、年間の手取りと「税金のために残しておくべき額」を出します。</p>
+  </div>
+
+  <section id="calc-freelance-ja" aria-label="フリーランス税金計算機">
+    <div class="calc">
+      <form class="panel" onsubmit="return false">
+        <div class="panel-head"><h2>1年分の数字</h2><span class="hint">円</span></div>
+        <div class="field">
+          <label for="jf-revenue">年間の売上（税込）</label>
+          <div class="input-wrap"><span class="prefix">¥</span>
+            <input type="number" id="jf-revenue" inputmode="decimal" min="0" step="100000" value="6000000" />
+          </div>
+          <span class="sub">請求書で受け取った金額の合計。消費税は含めて入れます</span>
+        </div>
+        <div class="field">
+          <label for="jf-expenses">年間の経費</label>
+          <div class="input-wrap"><span class="prefix">¥</span>
+            <input type="number" id="jf-expenses" inputmode="decimal" min="0" step="100000" value="1500000" />
+          </div>
+          <span class="sub">通信費・機材・外注費・交通費・家賃の按分など</span>
+        </div>
+        <div class="field">
+          <label for="jf-kokuho">国民健康保険料（年間）</label>
+          <div class="input-wrap"><span class="prefix">¥</span>
+            <input type="number" id="jf-kokuho" inputmode="decimal" min="0" step="10000" value="240000" />
+          </div>
+          <span class="sub">市区町村の通知額を入れてください。家族構成と所得で決まります</span>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="jf-blue">青色申告</label>
+            <select id="jf-blue">
+              <option value="1" selected>する（65万円控除）</option>
+              <option value="0">しない（白色申告）</option>
+            </select>
+            <span class="sub">複式簿記・電子申告が65万円控除の条件です</span>
+          </div>
+          <div class="field">
+            <label for="jf-deps">扶養親族の人数</label>
+            <select id="jf-deps">
+              <option value="0" selected>0人</option>
+              <option value="1">1人</option>
+              <option value="2">2人</option>
+              <option value="3">3人</option>
+            </select>
+          </div>
+        </div>
+        <p class="assume">事業所得は「売上 − 経費 − 青色申告特別控除」で計算します。国民年金は令和8年度の定額（月17,920円・年215,040円）、国民健康保険は入力額をそのまま社会保険料控除に入れます。所得控除は基礎控除と扶養控除だけで、生命保険料控除・iDeCo・小規模企業共済などの掛金は含みません。個人事業税と消費税は計算に入っていません。</p>
+      </form>
+
+      <div class="panel panel--result">
+        <div class="result-hero">
+          <div class="k">年間の手取り（概算）</div>
+          <div class="v" id="jf-out-net">3,604,265円</div>
+          <div class="s">月平均 <strong id="jf-out-monthly">300,355円</strong> · 売上に対する手取り率 <strong id="jf-out-rate">60.1%</strong></div>
+          <div class="result-split">
+            <div>税金のために残す額<b id="jf-setaside">895,735円</b></div>
+            <div>所得税・住民税<b id="jf-tax-total">440,695円</b></div>
+            <div>年金・国保<b id="jf-social">455,040円</b></div>
+          </div>
+        </div>
+        <div style="margin-top:18px" id="jf-bars"></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <div class="panel-head"><h3>計算の内訳</h3><span class="hint">令和8年分</span></div>
+      <div class="table-scroll">
+        <table class="data">
+          <thead><tr><th>項目</th><th>金額</th></tr></thead>
+          <tbody>
+            <tr><td>売上</td><td id="jf-revenue-out">6,000,000円</td></tr>
+            <tr><td>経費</td><td id="jf-expenses-out">1,500,000円</td></tr>
+            <tr><td>青色申告特別控除</td><td id="jf-blue-deduction">650,000円</td></tr>
+            <tr><td><strong>事業所得</strong></td><td><strong id="jf-business">3,850,000円</strong></td></tr>
+            <tr><td>国民年金（令和8年度）</td><td id="jf-pension">215,040円</td></tr>
+            <tr><td>国民健康保険（入力額）</td><td id="jf-kokuho-out">240,000円</td></tr>
+            <tr><td>社会保険料控除の合計</td><td id="jf-social-out">455,040円</td></tr>
+            <tr><td>基礎控除（所得税）</td><td id="jf-basic">1,040,000円</td></tr>
+            <tr><td>課税所得（1,000円未満切捨て）</td><td id="jf-taxable">2,354,000円</td></tr>
+            <tr><td>所得税（復興特別所得税2.1％を含む）</td><td id="jf-income-tax">140,795円</td></tr>
+            <tr><td>住民税（所得割10％＋均等割）</td><td id="jf-resident">299,900円</td></tr>
+            <tr><td>売上に対する税負担率</td><td id="jf-tax-rate">7.3%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose section">
+    <h2>フリーランスの手取りは4段階で決まる</h2>
+    <p>会社員の手取りは給与明細を見れば分かりますが、フリーランスには明細がありません。代わりに、次の順番で自分で計算します。</p>
+    <ol>
+      <li><strong>売上から経費を引く</strong> — 売上600万円、経費150万円なら、まず450万円。</li>
+      <li><strong>青色申告特別控除を引く</strong> — 複式簿記で記帳し電子申告すると65万円が引けます（450万円→385万円）。これが事業所得です。</li>
+      <li><strong>所得控除を引く</strong> — 国民年金215,040円、国民健康保険240,000円、基礎控除1,040,000円で、課税所得は2,354,000円になります。</li>
+      <li><strong>税と社会保険料を引く</strong> — 所得税140,795円、住民税299,900円。手取りは3,604,265円です。</li>
+    </ol>
+    <p>この例では売上の60.1％が手元に残り、税率は売上に対して7.3％です。ただし国民健康保険を低く見積もると手取りはその分多く見えます。国保は所得と家族構成で決まり、自治体によって差が大きいので、必ず通知書の金額を入れてください。</p>
+
+    <h2>青色申告特別控除は65万円・55万円・10万円</h2>
+    <p>青色申告の控除額は、記帳と申告の方法で決まります。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>控除額</th><th>条件</th></tr></thead>
+        <tbody>
+          <tr><td>65万円</td><td>複式簿記で記帳し、貸借対照表と損益計算書を添付してe-Taxで申告（または優良な電子帳簿の保存）</td></tr>
+          <tr><td>55万円</td><td>複式簿記で記帳し、貸借対照表と損益計算書を添付して書面で申告</td></tr>
+          <tr><td>10万円</td><td>簡易な記帳で申告する場合</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>65万円と10万円の差は55万円です。課税所得がその分下がるので、税率20％の人なら所得税と住民税で年間11万円前後、手取りが変わります。会計ソフトを使えば複式簿記の負担はかなり軽くなるので、開業したその年から青色申告を選ぶ価値は大きいです。</p>
+
+    <h2>国民年金と国民健康保険</h2>
+    <p>フリーランスは厚生年金ではなく国民年金に加入します。令和8年度の保険料は月17,920円、年間215,040円の定額です（免除・納付猶予の制度があります）。この保険料は全額が社会保険料控除の対象になります。</p>
+    <p>国民健康保険は市区町村ごとに計算方法が違い、所得割・均等割・平等割を組み合わせて決まります。目安として、所得が増えると保険料も増えますが、賦課限度額（医療分・支援金分・介護分を合わせて自治体ごとに設定）で頭打ちになります。会社員時代の健康保険より負担が重くなることが多く、ここがフリーランスの家計で一番見落とされやすい項目です。</p>
+
+    <h2>所得税と住民税の違い</h2>
+    <p>所得税は国に納める税で、課税所得に5〜45％の累進税率がかかります。住民税は都道府県と市区町村に納める税で、所得割10％と均等割（標準5,000円＋森林環境税1,000円）です。所得税の基礎控除は合計所得489万円以下なら104万円ですが、住民税の基礎控除は43万円のままです。この差があるので、所得税が0円でも住民税はかかることがあります。</p>
+    <p>所得税は翌年2月16日〜3月15日の確定申告で納め、住民税は6月以降に自治体から届く納付書か特別徴収で納めます。どちらも前年の所得にかかるので、1年目に儲かった年は、2年目にまとめて払う感覚を持っておく必要があります。</p>
+
+    <h2>消費税の課税事業者になる線</h2>
+    <p>売上が1,000万円を超えると、原則として課税事業者になり、消費税の申告と納付が必要になります（基準期間の判定）。売上6,000万円の例では課税事業者ですが、この計算機の手取り額は消費税を考慮していません。請求書に消費税を上乗せして受け取っているなら、その分は預かっているお金であり、手取りの計算からは切り分けて考える必要があります。</p>
+
+    <h2>経費にできるもの、できないもの</h2>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>経費にできる</h3>
+        <ul>
+          <li>仕事用のPC・機材・ソフトの利用料</li>
+          <li>通信費、サーバー代、ドメイン代</li>
+          <li>外注費、業務委託料、デザイン費</li>
+          <li>仕事用の交通費、書籍、セミナー費</li>
+          <li>自宅兼事務所の家賃・光熱費の按分</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>経費にできない</h3>
+        <ul>
+          <li>私的な飲食・旅行・衣類</li>
+          <li>所得税・住民税そのもの（経費ではなく控除）</li>
+          <li>国民年金・国民健康保険（社会保険料控除で扱う）</li>
+          <li>家族への生活費（専従者給与の届出がなければ経費にならない）</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>よくある質問</h2>
+    <details class="faq"><summary>税金のために、売上の何％を残しておけばいいですか？</summary>
+      <div class="faq-body"><p>所得の大きさで変わりますが、所得税・住民税・国民年金・国保を合わせて、売上の15〜25％が一つの目安です。この計算機の「税金のために残す額」は、税と社会保険料の合計です。入金されたらその割合をすぐ別口座に移すと、納付月に困りません。</p></div>
+    </details>
+    <details class="faq"><summary>開業1年目でも青色申告できますか？</summary>
+      <div class="faq-body"><p>できます。ただし開業から2か月以内に「青色申告承認申請書」を提出する必要があります。期限を過ぎると、その年は白色申告になります。開業届と一緒に出すのが確実です。</p></div>
+    </details>
+    <details class="faq"><summary>iDeCoや小規模企業共済に入ると、どれくらい変わりますか？</summary>
+      <div class="faq-body"><p>掛金は全額が所得控除（小規模企業共済等掛金控除）になります。たとえばiDeCoに月2万円（年24万円）を拠出すると、課税所得が24万円下がります。税率20％の人なら所得税・住民税で年間約4万8千円、手取りが増える計算です（受け取るときに課税されます）。</p></div>
+    </details>
+    <details class="faq"><summary>扶養に入っている家族がいる場合は？</summary>
+      <div class="faq-body"><p>扶養控除は、16歳以上で合計所得62万円以下の親族が対象です。1人につき所得税38万円、住民税33万円が引けます。この計算機では扶養親族の人数を選ぶと反映されます。配偶者控除はフリーランス本人には適用されない点に注意してください（配偶者控除は配偶者の所得から引くものです）。</p></div>
+    </details>
+    <details class="faq"><summary>会社員とフリーランス、同じ年収ならどちらが得ですか？</summary>
+      <div class="faq-body"><p>額面が同じでも手取りは会社員のほうが多くなりがちです。会社員は健康保険料の半分を会社が負担し、厚生年金には会社負担分があり、雇用保険も入っています。フリーランスは全額自己負担で、国民年金の給付は厚生年金より小さくなります。同じ手取りを目指すなら、フリーランスの売上は会社員の額面より2〜3割多く必要だと考えておくと安全です。</p></div>
+    </details>
+
+    <div class="cta-box">
+      <h2>会社員として働く場合と比べる</h2>
+      <p>給与の手取りは社会保険料と税金の計算が先に決まっています。手取り計算機で、会社員の額面とフリーランスの売上を比べてみてください。</p>
+      <a class="btn" href="/ja/salary-calculator.html">手取りを計算する</a>
+    </div>
+
+    <h2>関連ページ</h2>
+    <div class="grid grid-3">
+      <a class="card card-link" href="/ja/guides/freelance-tax-guide.html"><h3>フリーランスの確定申告</h3><p>1年の流れと、控除の全体像。</p></a>
+      <a class="card card-link" href="/ja/salary-calculator.html"><h3>手取り計算</h3><p>会社員の額面から手取りを計算。</p></a>
+      <a class="card card-link" href="/ja/guides/year-end-tax-adjustment-2026.html"><h3>年末調整のポイント</h3><p>会社員側の控除の確認事項。</p></a>
+    </div>
+
+    <h2>根拠にした資料</h2>
+    <ul>
+      <li>国税庁「No.1199 基礎控除」「No.2260 所得税の税率」（令和8年分）</li>
+      <li>国税庁「青色申告特別控除」（65万円・55万円・10万円の要件）</li>
+      <li>日本年金機構「国民年金保険料」（令和8年度 月額17,920円）</li>
+      <li>総務省「個人住民税の基礎控除等について」（住民税の基礎控除は最高43万円）</li>
+    </ul>
+    <p style="color:var(--muted);font-size:.9rem">最終更新: 2026年12月17日</p>
+  </section>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand--footer" href="/ja/index.html">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+        <strong>PayCalc</strong>
+      </a>
+      <p class="footer-note">給与・税金・お金の計算機</p>
+      <p class="footer-lang"><a href="/ja/index.html" hreflang="ja">日本語</a> · <a href="/en/index.html" hreflang="en">English</a> · <a href="/ko/index.html" hreflang="ko">한국어</a></p>
+    </div>
+    <div class="footer-col"><h2>計算機</h2><ul>
+<li><a href="/ja/salary-calculator.html">手取り計算（社会保険料・税）</a></li>
+<li><a href="/ja/compound-interest-calculator.html">複利・積立</a></li>
+<li><a href="/ja/freelance-tax-calculator.html">フリーランスの税金</a></li>
+<li><a href="/ja/loan-calculator.html">ローン返済額</a></li>
+</ul></div>
+    <div class="footer-col"><h2>ガイド</h2><ul>
+<li><a href="/ja/guides/take-home-pay-guide.html">手取り額の決まり方</a></li>
+<li><a href="/ja/guides/compound-interest-guide.html">複利の仕組み</a></li>
+<li><a href="/ja/guides/freelance-tax-guide.html">フリーランスの確定申告</a></li>
+<li><a href="/ja/guides/loan-repayment-guide.html">元利均等と元金均等</a></li>
+<li><a href="/ja/guides/year-end-tax-adjustment-2026.html">年末調整のポイント</a></li>
+</ul></div>
+    <div class="footer-col"><h2>サイト</h2><ul>
+<li><a href="/ja/about.html">運営者情報</a></li>
+<li><a href="/ja/contact.html">お問い合わせ</a></li>
+<li><a href="/ja/privacy.html">プライバシーポリシー</a></li>
+<li><a href="/ja/terms.html">利用規約・免責</a></li>
+</ul></div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p class="disclaimer"><strong>免責事項</strong> PayCalcの計算結果は、計画づくりと学習のための参考値です。税務・法務・投資・金融の助言ではありません。制度や料率は変わり、入力していない事情によって結果も変わります。重要な判断は専門家または公式の情報でご確認ください。</p>
+    <p class="copyright">© 2026 PayCalc. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

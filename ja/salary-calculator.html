@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>手取り計算機（令和8年度・月給と賞与から） | PayCalc</title>
+<meta name="description" content="月給と賞与から、社会保険料（健康保険・介護保険・厚生年金・雇用保険）と所得税・住民税を差し引いた手取り額を計算します。都道府県別の協会けんぽ保険料率、令和8年分の給与所得控除・基礎控除に対応。" />
+<link rel="canonical" href="https://aonf01.github.io/ja/salary-calculator.html" />
+<link rel="alternate" hreflang="ja" href="https://aonf01.github.io/ja/salary-calculator.html" />
+<link rel="alternate" hreflang="en" href="https://aonf01.github.io/en/salary-calculator.html" />
+<link rel="alternate" hreflang="ko" href="https://aonf01.github.io/ko/salary-calculator.html" />
+<link rel="alternate" hreflang="x-default" href="https://aonf01.github.io/en/salary-calculator.html" />
+<meta name="google-adsense-account" content="ca-pub-1311619608444698" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0f766e" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="PayCalc" />
+<meta property="og:title" content="手取り計算機（令和8年度・月給と賞与から） | PayCalc" />
+<meta property="og:description" content="月給と賞与から、社会保険料（健康保険・介護保険・厚生年金・雇用保険）と所得税・住民税を差し引いた手取り額を計算します。都道府県別の協会けんぽ保険料率、令和8年分の給与所得控除・基礎控除に対応。" />
+<meta property="og:url" content="https://aonf01.github.io/ja/salary-calculator.html" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/style.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"手取り計算機","applicationCategory":"FinanceApplication","operatingSystem":"Any","url":"https://aonf01.github.io/ja/salary-calculator.html","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"月給・賞与から社会保険料と税金を差し引いた手取り額を計算します。"}</script>
+<script src="/assets/js/calc.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1311619608444698" crossorigin="anonymous"></script>
+</head>
+<body class="page-tool">
+
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ja/index.html" aria-label="PayCalc ホーム">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+      <span class="brand-text"><strong>PayCalc</strong><small>給与・税金・お金の計算機</small></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="メニュー">
+      <a href="/ja/salary-calculator.html" class="is-active">手取り計算</a>
+      <a href="/ja/compound-interest-calculator.html">複利・積立</a>
+      <a href="/ja/freelance-tax-calculator.html">フリーランス税</a>
+      <a href="/ja/loan-calculator.html">ローン</a>
+      <a href="/ja/guides.html">ガイド</a>
+      <a href="/ja/about.html">運営者情報</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="/en/salary-calculator.html" title="View this page in English" hreflang="en">EN</a>
+      <a class="lang-switch" href="/ko/salary-calculator.html" title="한국어로 보기" hreflang="ko">KO</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">メニュー</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <div class="tool-page-head">
+    <p class="crumb"><a href="/ja/index.html">PayCalc</a> / 手取り計算</p>
+    <h1>手取り計算機（令和8年度）</h1>
+    <p class="lead">額面の月給から手元に残る金額は、健康保険・介護保険・厚生年金・雇用保険という4つの社会保険料と、所得税・住民税を引いた残りです。この計算機は、勤務先の都道府県の協会けんぽ保険料率と標準報酬月額の等級表を使い、令和8年度の料率と令和8年分の税制で手取り額を出します。控除の内訳もすべて表示するので、どの数字が手取りを動かしているのかを確かめられます。</p>
+  </div>
+
+  <section id="calc-salary-ja" aria-label="手取り計算機">
+    <div class="calc">
+      <form class="panel" onsubmit="return false">
+        <div class="panel-head"><h2>給与の条件</h2><span class="hint">円</span></div>
+        <div class="field">
+          <label for="js-monthly">月給（額面・社会保険料と税を引く前）</label>
+          <div class="input-wrap"><span class="prefix">¥</span>
+            <input type="number" id="js-monthly" inputmode="decimal" min="0" step="10000" value="350000" />
+          </div>
+          <span class="sub">通勤手当や住宅手当を含む、毎月の総支給額</span>
+        </div>
+        <div class="field">
+          <label for="js-bonus">年間の賞与</label>
+          <div class="input-wrap"><span class="prefix">¥</span>
+            <input type="number" id="js-bonus" inputmode="decimal" min="0" step="100000" value="0" />
+          </div>
+          <span class="sub">夏・冬を合わせた年間の額面。賞与にも社会保険料がかかります</span>
+        </div>
+        <div class="field">
+          <label for="js-pref">勤務先の都道府県</label>
+          <select id="js-pref">
+            <option value="北海道">北海道</option>
+            <option value="青森県">青森県</option>
+            <option value="岩手県">岩手県</option>
+            <option value="宮城県">宮城県</option>
+            <option value="秋田県">秋田県</option>
+            <option value="山形県">山形県</option>
+            <option value="福島県">福島県</option>
+            <option value="茨城県">茨城県</option>
+            <option value="栃木県">栃木県</option>
+            <option value="群馬県">群馬県</option>
+            <option value="埼玉県">埼玉県</option>
+            <option value="千葉県">千葉県</option>
+            <option value="東京都" selected>東京都</option>
+            <option value="神奈川県">神奈川県</option>
+            <option value="新潟県">新潟県</option>
+            <option value="富山県">富山県</option>
+            <option value="石川県">石川県</option>
+            <option value="福井県">福井県</option>
+            <option value="山梨県">山梨県</option>
+            <option value="長野県">長野県</option>
+            <option value="岐阜県">岐阜県</option>
+            <option value="静岡県">静岡県</option>
+            <option value="愛知県">愛知県</option>
+            <option value="三重県">三重県</option>
+            <option value="滋賀県">滋賀県</option>
+            <option value="京都府">京都府</option>
+            <option value="大阪府">大阪府</option>
+            <option value="兵庫県">兵庫県</option>
+            <option value="奈良県">奈良県</option>
+            <option value="和歌山県">和歌山県</option>
+            <option value="鳥取県">鳥取県</option>
+            <option value="島根県">島根県</option>
+            <option value="岡山県">岡山県</option>
+            <option value="広島県">広島県</option>
+            <option value="山口県">山口県</option>
+            <option value="徳島県">徳島県</option>
+            <option value="香川県">香川県</option>
+            <option value="愛媛県">愛媛県</option>
+            <option value="高知県">高知県</option>
+            <option value="福岡県">福岡県</option>
+            <option value="佐賀県">佐賀県</option>
+            <option value="長崎県">長崎県</option>
+            <option value="熊本県">熊本県</option>
+            <option value="大分県">大分県</option>
+            <option value="宮崎県">宮崎県</option>
+            <option value="鹿児島県">鹿児島県</option>
+            <option value="沖縄県">沖縄県</option>
+          </select>
+          <span class="sub">住んでいる場所ではなく、勤務先の事業所がある都道府県の料率が適用されます</span>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>年齢（介護保険の有無）</label>
+            <div class="segmented" role="group" aria-label="年齢区分">
+              <label><input type="radio" name="js-age" value="under40" checked /><span>40歳未満</span></label>
+              <label><input type="radio" name="js-age" value="over40" /><span>40〜64歳</span></label>
+            </div>
+            <span class="sub">40歳以上は介護保険料率1.62％が加わります</span>
+          </div>
+          <div class="field">
+            <label for="js-spouse">控除対象配偶者</label>
+            <select id="js-spouse">
+              <option value="0">なし</option>
+              <option value="1">あり</option>
+            </select>
+            <span class="sub">配偶者の合計所得62万円以下（給与収入136万円以下）の場合</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="js-deps">扶養親族の人数</label>
+          <select id="js-deps">
+            <option value="0">0人</option>
+            <option value="1">1人</option>
+            <option value="2">2人</option>
+            <option value="3">3人</option>
+          </select>
+          <span class="sub">扶養控除の対象（16歳以上・合計所得62万円以下など）</span>
+        </div>
+        <p class="assume">標準報酬月額は報酬月額から等級表で決まる金額を使い、保険料は労使折半後の本人負担分です。賞与は標準賞与額（千円未満切捨て、健康保険は年度累計573万円・厚生年金は1回150万円が上限）で計算します。住民税は同じ年収が前年も続いたと仮定した概算で、調整控除は2,500円として扱います。</p>
+      </form>
+
+      <div class="panel panel--result">
+        <div class="result-hero">
+          <div class="k">月の手取り（概算）</div>
+          <div class="v" id="js-out-net">276,120円</div>
+          <div class="s" id="js-out-net-annual">年間の手取り 3,313,435円</div>
+          <div class="result-split">
+            <div>額面の年収<b id="js-out-gross">4,200,000円</b></div>
+            <div>社会保険料（年）<b id="js-out-ins">634,008円</b></div>
+            <div>所得税・住民税（年）<b id="js-out-tax">252,557円</b></div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="k">額面からの控除率</div><div class="v" id="js-out-eff">21.1%</div></div>
+          <div class="stat"><div class="k">標準報酬月額</div><div class="v" id="js-std">360,000円</div></div>
+          <div class="stat"><div class="k">社会保険料（月）</div><div class="v" id="js-ins-monthly">52,834円</div></div>
+          <div class="stat"><div class="k">適用した保険料率</div><div class="v" id="js-rate-note" style="font-size:.92rem">東京都の健康保険料率 10.08％で計算</div></div>
+        </div>
+        <div style="margin-top:18px" id="js-bars"></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <div class="panel-head"><h3>控除の内訳</h3><span class="hint">令和8年度・令和8年分</span></div>
+      <div class="table-scroll">
+        <table class="data">
+          <thead><tr><th>項目</th><th>金額</th></tr></thead>
+          <tbody>
+            <tr><td>健康保険料（介護保険・子ども・子育て支援金を含む）</td><td id="js-health">18,144円 / 月</td></tr>
+            <tr><td>厚生年金保険料</td><td id="js-pension">32,940円 / 月</td></tr>
+            <tr><td>雇用保険料</td><td id="js-employ">1,750円 / 月</td></tr>
+            <tr><td><strong>社会保険料 年間合計</strong></td><td><strong id="js-ins-total">634,008円</strong></td></tr>
+            <tr><td>給与所得控除</td><td id="js-salary-deduction">1,280,000円</td></tr>
+            <tr><td>給与所得（収入 − 給与所得控除）</td><td id="js-salary-income">2,920,000円</td></tr>
+            <tr><td>基礎控除（所得税）</td><td id="js-basic">1,040,000円</td></tr>
+            <tr><td>配偶者控除・扶養控除</td><td id="js-other-deductions">0円</td></tr>
+            <tr><td>所得控除の合計</td><td id="js-deduct-total">1,674,008円</td></tr>
+            <tr><td>課税所得（1,000円未満切捨て）</td><td id="js-taxable">1,245,000円</td></tr>
+            <tr><td>所得税（復興特別所得税2.1％を含む）</td><td id="js-income-tax">63,557円</td></tr>
+            <tr><td>住民税（所得割10％＋均等割）</td><td id="js-resident-tax">189,000円</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose section">
+    <h2>手取りは「引く順番」で決まる</h2>
+    <p>額面から手取りまでの道のりは、大きく3段階です。まず報酬月額が標準報酬月額の等級に当てられ、そこに社会保険料率をかけて保険料が決まります。次に、1年分の給与から給与所得控除を引いて給与所得を出し、社会保険料控除と基礎控除などを引いて課税所得を作ります。最後に課税所得に所得税の税率を当て、住民税は別に10％で計算します。</p>
+    <p>この順番が大事なのは、社会保険料が「税金の計算前に引ける控除」でもあるからです。保険料が増えると手取りは減りますが、その分だけ課税所得も下がるので、税負担は少し軽くなります。手取り計算機の内訳表を見ると、この連鎖がそのまま追えます。</p>
+
+    <h2>令和8年度の社会保険料率</h2>
+    <p>会社員が加入する健康保険は、全国健康保険協会（協会けんぽ）の場合、都道府県ごとに料率が違います。令和8年度は新潟県の9.21％から佐賀県の10.55％まで開きがあり、東京都は9.85％です。ここに、全年齢の加入者にかかる子ども・子育て支援金0.23％（令和8年4月分から）が加わり、40〜64歳では介護保険料率1.62％も加わります。いずれも労使で半分ずつ負担するので、給与から引かれるのは合計の半分です。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>保険料</th><th>令和8年度の料率（労使合計）</th><th>本人負担</th><th>対象</th></tr></thead>
+        <tbody>
+          <tr><td>健康保険</td><td>都道府県別 9.21〜10.55％</td><td>2分の1</td><td>全員</td></tr>
+          <tr><td>子ども・子育て支援金</td><td>0.23％</td><td>2分の1</td><td>全員（令和8年4月分から）</td></tr>
+          <tr><td>介護保険</td><td>1.62％</td><td>2分の1</td><td>40〜64歳</td></tr>
+          <tr><td>厚生年金</td><td>18.3％</td><td>2分の1（9.15％）</td><td>70歳未満</td></tr>
+          <tr><td>雇用保険</td><td>13.5/1,000（一般の事業）</td><td>5/1,000</td><td>全員</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>保険料は報酬月額そのものではなく、<strong>標準報酬月額</strong>にかかります。標準報酬月額は報酬月額を等級表（健康保険は50等級、厚生年金は32等級）に当てはめた金額で、たとえば報酬月額35万円なら36万円、30万円なら30万円です。だから月給が数千円上がっても、等級が変わらなければ保険料は据え置かれます。</p>
+
+    <h2>令和8年分の所得税：給与所得控除と基礎控除</h2>
+    <p>令和8年分は、令和8年度税制改正で控除の金額が変わりました（令和8年12月1日施行、令和8年分から適用）。給与所得控除は、給与収入220万円以下なら74万円、220万円超360万円以下なら「収入×30％＋8万円」、360万円超660万円以下なら「収入×20％＋44万円」、660万円超850万円以下なら「収入×10％＋110万円」、850万円超は195万円です。</p>
+    <p>基礎控除は合計所得金額で決まり、489万円以下なら104万円、489万円超655万円以下なら67万円、655万円超2,350万円以下なら62万円です。住民税の基礎控除は最高43万円のままで、この点は所得税と違います。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>課税所得</th><th>税率</th><th>控除額</th></tr></thead>
+        <tbody>
+          <tr><td>1,000円〜1,949,000円</td><td>5％</td><td>0円</td></tr>
+          <tr><td>1,950,000円〜3,299,000円</td><td>10％</td><td>97,500円</td></tr>
+          <tr><td>3,300,000円〜6,949,000円</td><td>20％</td><td>427,500円</td></tr>
+          <tr><td>6,950,000円〜8,999,000円</td><td>23％</td><td>636,000円</td></tr>
+          <tr><td>9,000,000円〜17,999,000円</td><td>33％</td><td>1,536,000円</td></tr>
+          <tr><td>18,000,000円〜39,999,000円</td><td>40％</td><td>2,796,000円</td></tr>
+          <tr><td>40,000,000円以上</td><td>45％</td><td>4,796,000円</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>所得税額には復興特別所得税2.1％が上乗せされます（令和19年分まで）。上の表で求めた税額を1.021倍したものが、実際に納める所得税等になります。</p>
+
+    <h2>手取りを1万円増やすには</h2>
+    <p>月の手取りを1万円増やす方法は、額面を上げるだけではありません。代表的なのは次の3つです。</p>
+    <ul>
+      <li><strong>課税所得を下げる</strong> — iDeCoの掛金は全額が所得控除になります。月1万円なら年12万円が控除され、税率20％の人なら所得税・住民税で年間2万円強、手取りが増えます。</li>
+      <li><strong>保険料の等級を意識する</strong> — 残業で報酬月額が上がると標準報酬月額の等級が変わり、保険料が段階的に増えます。等級の境目のすぐ上にいるなら、働き方の調整で手取りが変わることがあります。</li>
+      <li><strong>扶養の判定を確認する</strong> — 配偶者控除・扶養控除は合計所得62万円（給与収入136万円）が要件です。扶養に入れられる人がいるのに申告していないと、年間で数万円の差になります。</li>
+    </ul>
+
+    <h2>よくある質問</h2>
+    <details class="faq"><summary>賞与があると手取りの率は下がりますか？</summary>
+      <div class="faq-body"><p>賞与にも健康保険・厚生年金・雇用保険がかかるので、額面に対する手取りの率は月給と同じ程度です。ただし賞与は毎月の所得税の源泉徴収が大きめに引かれ、年末調整で戻るのが一般的です。この計算機は年末調整後の年税額で計算しているので、年間の手取りとしてはこちらの数字が近くなります。</p></div>
+    </details>
+    <details class="faq"><summary>住民税が月給から引かれていないのはなぜですか？</summary>
+      <div class="faq-body"><p>社会保険料は当月の給与から引かれますが、住民税は前年の所得に対して6月から翌年5月に分けて納める仕組みです。入社1年目は住民税が引かれず、2年目から引かれます。この計算機は「同じ年収が続いた場合」の年間の住民税を出しているので、2年目以降の手取りに近い数字になります。</p></div>
+    </details>
+    <details class="faq"><summary>健康保険組合に加入している場合は？</summary>
+      <div class="faq-body"><p>健康保険組合や共済組合は独自の保険料率を設定しているため、この計算機の協会けんぽの料率は当てはまりません。組合の料率が分かる場合は、都道府県の代わりに近い料率の県を選ぶか、保険料の差額を手計算で調整してください。厚生年金と雇用保険の部分は同じです。</p></div>
+    </details>
+    <details class="faq"><summary>年収の途中で退職した場合は計算できますか？</summary>
+      <div class="faq-body"><p>計算機は12か月分の給与を前提にしています。途中で退職した年は、給与収入がその分だけ減り、所得税は年末調整ではなく確定申告で精算されます。月給×在職月数＋賞与を月給欄に入れる方法でも、おおよその手取り額は近くなりますが、社会保険料の月数がずれる点はご注意ください。</p></div>
+    </details>
+    <details class="faq"><summary>この手取り額は実際の給与明細と一致しますか？</summary>
+      <div class="faq-body"><p>数百円から数千円の差が出ることがあります。理由は、標準報酬月額が4〜6月の報酬で決まる定時決定や随時改定のタイミング、保険料の端数処理（50銭以下切捨て・50銭超切上げ）、住民税の調整控除や独自の均等割、そして各種の年末調整の還付です。桁が合っていれば、家計の計画には十分使える精度です。</p></div>
+    </details>
+
+    <div class="cta-box">
+      <h2>手取りから、返済できる額を考える</h2>
+      <p>住宅ローンの審査は額面ではなく返済比率で見られます。手取りが分かったら、毎月いくらまで返済に回せるかをローン計算機で確かめてください。</p>
+      <a class="btn" href="/ja/loan-calculator.html">ローン返済額を計算する</a>
+    </div>
+
+    <h2>関連ページ</h2>
+    <div class="grid grid-3">
+      <a class="card card-link" href="/ja/guides/take-home-pay-guide.html"><h3>手取り額の決まり方</h3><p>控除の順番と、令和8年分の変更点を解説。</p></a>
+      <a class="card card-link" href="/ja/guides/year-end-tax-adjustment-2026.html"><h3>年末調整のポイント</h3><p>控除の確認と、よくある記入漏れ。</p></a>
+      <a class="card card-link" href="/ja/freelance-tax-calculator.html"><h3>フリーランスの税金</h3><p>事業所得から税金と手取りを計算。</p></a>
+    </div>
+
+    <h2>根拠にした資料</h2>
+    <ul>
+      <li>国税庁「No.2260 所得税の税率」（令和8年分の速算表）</li>
+      <li>国税庁「No.1199 基礎控除」（令和8年分 104万円・67万円・62万円）</li>
+      <li>国税庁「No.1410 給与所得控除」（令和8年分・令和9年分）</li>
+      <li>全国健康保険協会「令和8年度都道府県単位保険料率」</li>
+      <li>日本年金機構「厚生年金保険料額表」（保険料率18.3％、標準報酬月額の等級）</li>
+      <li>厚生労働省「令和8（2026）年度 雇用保険料率のご案内」（一般の事業 労働者負担5/1,000）</li>
+    </ul>
+    <p style="color:var(--muted);font-size:.9rem">最終更新: 2026年12月17日</p>
+  </section>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand--footer" href="/ja/index.html">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
+        <strong>PayCalc</strong>
+      </a>
+      <p class="footer-note">給与・税金・お金の計算機</p>
+      <p class="footer-lang"><a href="/ja/index.html" hreflang="ja">日本語</a> · <a href="/en/index.html" hreflang="en">English</a> · <a href="/ko/index.html" hreflang="ko">한국어</a></p>
+    </div>
+    <div class="footer-col"><h2>計算機</h2><ul>
+<li><a href="/ja/salary-calculator.html">手取り計算（社会保険料・税）</a></li>
+<li><a href="/ja/compound-interest-calculator.html">複利・積立</a></li>
+<li><a href="/ja/freelance-tax-calculator.html">フリーランスの税金</a></li>
+<li><a href="/ja/loan-calculator.html">ローン返済額</a></li>
+</ul></div>
+    <div class="footer-col"><h2>ガイド</h2><ul>
+<li><a href="/ja/guides/take-home-pay-guide.html">手取り額の決まり方</a></li>
+<li><a href="/ja/guides/compound-interest-guide.html">複利の仕組み</a></li>
+<li><a href="/ja/guides/freelance-tax-guide.html">フリーランスの確定申告</a></li>
+<li><a href="/ja/guides/loan-repayment-guide.html">元利均等と元金均等</a></li>
+<li><a href="/ja/guides/year-end-tax-adjustment-2026.html">年末調整のポイント</a></li>
+</ul></div>
+    <div class="footer-col"><h2>サイト</h2><ul>
+<li><a href="/ja/about.html">運営者情報</a></li>
+<li><a href="/ja/contact.html">お問い合わせ</a></li>
+<li><a href="/ja/privacy.html">プライバシーポリシー</a></li>
+<li><a href="/ja/terms.html">利用規約・免責</a></li>
+</ul></div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p class="disclaimer"><strong>免責事項</strong> PayCalcの計算結果は、計画づくりと学習のための参考値です。税務・法務・投資・金融の助言ではありません。制度や料率は変わり、入力していない事情によって結果も変わります。重要な判断は専門家または公式の情報でご確認ください。</p>
+    <p class="copyright">© 2026 PayCalc. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
