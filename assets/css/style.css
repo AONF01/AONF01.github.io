@@ -382,6 +382,7 @@ details.faq .faq-body p:last-child { margin-bottom: 0; }
 .footer-channels strong { color: #c7d5d3; margin-right: 4px; }
 .footer-channels a { color: #d6e3e1; text-decoration: underline; text-underline-offset: 2px; }
 .footer-channels a:hover { color: #fff; }
+.nowrap { white-space: nowrap; }
 .disclaimer { font-size: .8rem; color: #8fa3a1; line-height: 1.6; margin-bottom: 8px; }
 .disclaimer strong { color: #c7d5d3; }
 .copyright { font-size: .8rem; color: #6f8482; margin: 0; }
