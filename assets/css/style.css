@@ -332,12 +332,15 @@ details.faq .faq-body p:last-child { margin-bottom: 0; }
 .product-promo h2 { margin: 0 0 .45em; font-size: 1.22rem; }
 .product-promo p { color: var(--muted); margin-bottom: .55em; max-width: 64ch; }
 .product-promo p.product-promo__fine { font-size: .8rem; color: var(--muted-2); margin: 0; max-width: 82ch; }
-.product-promo__action { flex: 0 0 auto; text-align: right; }
-.product-promo__price { display: block; font-size: .88rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 10px; }
+.product-promo__action { flex: 0 0 auto; text-align: right; display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
+.product-promo__offer { display: block; }
+.product-promo__price { display: block; font-size: .88rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 6px; }
 .product-promo__action .btn { white-space: nowrap; }
+.product-promo__action .btn--outline { background: transparent; border: 1.5px solid var(--brand); color: var(--brand-dark); }
+.product-promo__action .btn--outline:hover { background: var(--brand-soft); color: var(--brand-dark); }
 @media (max-width: 760px) {
   .product-promo { flex-direction: column; align-items: flex-start; gap: 16px; }
-  .product-promo__action { text-align: left; }
+  .product-promo__action { text-align: left; align-items: flex-start; }
 }
 
 .section { padding: 34px 0; }
@@ -375,6 +378,10 @@ details.faq .faq-body p:last-child { margin-bottom: 0; }
 .footer-col ul { list-style: none; margin: 0; padding: 0; }
 .footer-col li { margin-bottom: 8px; }
 .footer-bottom { border-top: 1px solid rgba(255, 255, 255, .12); margin-top: 30px; padding-top: 18px; }
+.footer-channels { font-size: .82rem; color: #8fa3a1; margin: 0 0 10px; line-height: 1.7; }
+.footer-channels strong { color: #c7d5d3; margin-right: 4px; }
+.footer-channels a { color: #d6e3e1; text-decoration: underline; text-underline-offset: 2px; }
+.footer-channels a:hover { color: #fff; }
 .disclaimer { font-size: .8rem; color: #8fa3a1; line-height: 1.6; margin-bottom: 8px; }
 .disclaimer strong { color: #c7d5d3; }
 .copyright { font-size: .8rem; color: #6f8482; margin: 0; }
