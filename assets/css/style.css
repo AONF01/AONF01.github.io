@@ -455,3 +455,5 @@ details.faq .faq-body p:last-child { margin-bottom: 0; }
   .cal-dday { grid-column: 2; justify-self: start; }
 }
 @media print { .cal-toolbar, .cal-actions { display: none; } .cal-item { box-shadow: none; break-inside: avoid; } }
+.cal-h1 { word-break: keep-all; }
+.result-hero .s { word-break: keep-all; }
