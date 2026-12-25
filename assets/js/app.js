@@ -487,7 +487,7 @@
 
       // 2027년 지급분부터 달라지는 차액 (같은 매출 기준 3.3% vs 2.2%)
       setText($("#kf-out-save"), signed(res.withholdingDifference) + " (" + (res.revenue > 0 ? (res.withholdingDifference / res.revenue * 100).toFixed(1) : "0.0") + "%p)");
-      setText($("#kf-out-save-sub"), "1년 매출 기준 3.3% " + krw(res.withheldAt33) + " → 2.2% " + krw(res.withheldAt22) + " · 월 환산 " + signed(Math.round(res.withholdingDifference / 12)));
+      setText($("#kf-out-save-sub"), "3.3% " + krw(res.withheldAt33) + " → 2.2% " + krw(res.withheldAt22) + " · 월 환산 " + signed(Math.round(res.withholdingDifference / 12)));
       setText($("#kf-cmp-w26"), krw(res.withheldAt33));
       setText($("#kf-cmp-n26"), krw(res.takeHomeAt33));
       setText($("#kf-cmp-w27"), krw(res.withheldAt22));
