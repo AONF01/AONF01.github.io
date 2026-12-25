@@ -429,27 +429,48 @@
     var modeRadios = $all('input[name="kf-exp-mode"]', root);
     var pctField = $("#kf-pct-field", root);
     var amountField = $("#kf-amount-field", root);
+    var yearRadios = $all('input[name="kf-year"]', root);
 
     function mode() {
       var checked = modeRadios.filter(function (r) { return r.checked; })[0];
       return checked ? checked.value : "pct";
     }
 
+    // 지급일 기준 원천징수 세율: 2026년까지 3.3% / 2027년 일반 2.2% / 2027년 유지 업종 3.3%
+    function withholding() {
+      var checked = yearRadios.filter(function (r) { return r.checked; })[0];
+      var v = checked ? checked.value : "2026";
+      if (v === "2027") return { year: 2027, retained: false };
+      if (v === "2027-retained") return { year: 2027, retained: true };
+      return { year: 2026, retained: false };
+    }
+
+    function signed(v) { return (v > 0 ? "+" : "") + krw(v); }
+
     function render() {
       var m = mode();
       if (pctField) pctField.hidden = m !== "pct";
       if (amountField) amountField.hidden = m !== "amount";
 
+      var pick = withholding();
       var res = C.krFreelance({
         revenue: val($("#kf-revenue", root), 50000000),
         expensePct: val($("#kf-pct", root), 60),
         expenses: m === "amount" ? val($("#kf-amount", root), 0) : undefined,
         dependents: val($("#kf-deps", root), 1),
-        pensionAnnual: val($("#kf-pension", root), 0)
+        pensionAnnual: val($("#kf-pension", root), 0),
+        year: pick.year,
+        retained: pick.retained
       });
+
+      var rate = res.withholdingRates;
+      var incomeLabel = Math.round(rate.incomeRate * 100) + "%";
+      var localLabel = (rate.localRate * 100).toFixed(1) + "%";
+      var totalLabel = (rate.totalRate * 100).toFixed(1) + "%";
 
       setText($("#kf-out-net"), krw(res.net));
       setText($("#kf-out-monthly"), "월 평균 약 " + krw(res.monthlyNet));
+      setText($("#kf-lbl-split-withheld"), "원천징수 " + totalLabel);
       setText($("#kf-out-withheld"), krw(res.withheld));
       setText($("#kf-out-tax"), krw(res.totalTax));
       setText($("#kf-out-eff"), pct(res.effectiveRate));
@@ -464,6 +485,17 @@
         diffLabel.textContent = res.refund >= 0 ? "5월 종합소득세 신고 후 돌려받을 금액(환급 예상)" : "5월 종합소득세 신고 때 더 낼 금액(추납 예상)";
       }
 
+      // 2027년 지급분부터 달라지는 차액 (같은 매출 기준 3.3% vs 2.2%)
+      setText($("#kf-out-save"), signed(res.withholdingDifference) + " (" + (res.revenue > 0 ? (res.withholdingDifference / res.revenue * 100).toFixed(1) : "0.0") + "%p)");
+      setText($("#kf-out-save-sub"), "1년 매출 기준 3.3% " + krw(res.withheldAt33) + " → 2.2% " + krw(res.withheldAt22) + " · 월 환산 " + signed(Math.round(res.withholdingDifference / 12)));
+      setText($("#kf-cmp-w26"), krw(res.withheldAt33));
+      setText($("#kf-cmp-n26"), krw(res.takeHomeAt33));
+      setText($("#kf-cmp-w27"), krw(res.withheldAt22));
+      setText($("#kf-cmp-n27"), krw(res.takeHomeAt22));
+      setText($("#kf-cmp-monthly"), "월 환산(연 매출 ÷ 12): 3.3% 원천징수 " + krw(res.withheldAt33 / 12) + " → 2.2% " + krw(res.withheldAt22 / 12) + " · 월 " + signed(Math.round(res.withholdingDifference / 12)));
+
+      setText($("#kf-lbl-withheld-income"), "원천징수 소득세 (" + incomeLabel + ")");
+      setText($("#kf-lbl-withheld-local"), "원천징수 지방소득세 (" + localLabel + ")");
       setText($("#kf-income"), krw(res.businessIncome));
       setText($("#kf-expense"), krw(res.expenses));
       setText($("#kf-base"), krw(res.taxableBase));
@@ -471,6 +503,7 @@
       setText($("#kf-local"), krw(res.localTax));
       setText($("#kf-withheld-income"), krw(res.withheldIncomeTax));
       setText($("#kf-withheld-local"), krw(res.withheldLocalTax));
+      setText($("#kf-after-withheld"), krw(res.takeHomeAfterWithholding));
 
       barList($("#kf-bars"), res.revenue, [
         ["필요경비", res.expenses, "bar-fill--ins", krw(res.expenses)],
@@ -480,6 +513,7 @@
     }
 
     modeRadios.forEach(function (r) { r.addEventListener("change", render); });
+    yearRadios.forEach(function (r) { r.addEventListener("change", render); });
     bind(root, ["#kf-revenue", "#kf-pct", "#kf-amount", "#kf-deps", "#kf-pension"], render);
     render();
   }

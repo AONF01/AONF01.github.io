@@ -509,8 +509,32 @@
   /* ------------------- 6. Korean freelance withholding & comprehensive tax */
 
   /**
+   * 원천징수대상 사업소득 세율 (소득세법 제129조 제1항 제3호, 법률 제22151호, 2026.12.22 공포).
+   * 2027.1.1 이후 지급분부터 일반 인적용역은 소득세 2% + 지방소득세 0.2% = 2.2%.
+   * opts: { year: 2026|2027 (지급연도), retained: true when the 3% rate stays
+   *         (의료보건용역·보험모집인·방문판매원·음료품 계약배달 판매원) }
+   */
+  C.krFreelanceWithholding = function (opts) {
+    var o = opts || {};
+    var year = C.num(o.year, 2026) >= 2027 ? 2027 : 2026;
+    var reduced = year === 2027 && !o.retained;
+    var incomeRate = reduced ? 0.02 : 0.03;
+    var localRate = incomeRate / 10; // 개인지방소득세 = 소득세의 10%
+    return {
+      year: year,
+      reduced: reduced,
+      incomeRate: incomeRate,
+      localRate: localRate,
+      totalRate: incomeRate + localRate
+    };
+  };
+
+  /**
    * opts: { revenue, expensePct, expenses, dependents, pensionAnnual,
-   *         standardCredit }
+   *         standardCredit, year, retained }
+   * year/retained pick the withholding rate that applies to the payment date.
+   * The 3.3% and 2.2% amounts are always returned side by side so the page can
+   * show what the 2027 change is worth on the same revenue.
    */
   C.krFreelance = function (opts) {
     var o = opts || {};
@@ -524,10 +548,19 @@
 
     var businessIncome = Math.max(0, revenue - expenses);
 
-    // 3.3% withholding (소득세 3% + 지방소득세 0.3%)
-    var withheldIncomeTax = C.floorWon(revenue * 0.03);
-    var withheldLocalTax = C.floorWon(revenue * 0.003);
-    var withheld = withheldIncomeTax + withheldLocalTax;
+    // Withholding (소득세 + 지방소득세) at the rate for the payment date.
+    function withheldAt(rates) {
+      var incomeTax = C.floorWon(revenue * rates.incomeRate);
+      var localTax = C.floorWon(revenue * rates.localRate);
+      return { income: incomeTax, local: localTax, total: incomeTax + localTax };
+    }
+    var rates = C.krFreelanceWithholding({ year: o.year, retained: o.retained });
+    var at33 = withheldAt(C.krFreelanceWithholding({ year: 2026 }));
+    var at22 = withheldAt(C.krFreelanceWithholding({ year: 2027 }));
+    var w = withheldAt(rates);
+    var withheldIncomeTax = w.income;
+    var withheldLocalTax = w.local;
+    var withheld = w.total;
 
     var base = Math.max(0, businessIncome - 1500000 * dependents - pensionAnnual);
     var computedTax = Math.round(C.krTax(base));
@@ -540,9 +573,19 @@
       revenue: revenue,
       expenses: expenses,
       businessIncome: businessIncome,
+      year: rates.year,
+      retained: !!o.retained && rates.year === 2027,
+      withholdingRates: rates,
       withheld: withheld,
       withheldIncomeTax: withheldIncomeTax,
       withheldLocalTax: withheldLocalTax,
+      withheldAt33: at33.total,
+      withheldAt22: at22.total,
+      takeHomeAfterWithholding: revenue - withheld,
+      takeHomeAt33: revenue - at33.total,
+      takeHomeAt22: revenue - at22.total,
+      // 3.3% → 2.2% on the same revenue: the extra cash kept when paid in 2027.
+      withholdingDifference: at33.total - at22.total,
       taxableBase: base,
       computedTax: computedTax,
       decidedTax: decidedTax,
