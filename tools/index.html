@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<!-- AONF Local Tools landing page — live 2026-12-29. Gumroad links: 4 single tools ($9), 4-Pack ($29), 2-Pack ($15). -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AONF Local Tools — small Chrome tools that run in your browser</title>
+<meta name="description" content="AONF SnipFill, TableSnap, BlurSafe and LocalPDF — four small Chrome extensions for forms, tables, redacting screenshots and PDFs. $9 each, 4-Pack Bundle $29. 100% local, zero server, zero subscription, one-time payment." />
+<link rel="canonical" href="https://aonf01.github.io/tools/" />
+<link rel="alternate" hreflang="en" href="https://aonf01.github.io/tools/" />
+<link rel="alternate" hreflang="ko" href="https://aonf01.github.io/tools/?lang=ko" />
+<link rel="alternate" hreflang="x-default" href="https://aonf01.github.io/tools/" />
+<meta name="google-adsense-account" content="ca-pub-1311619608444698" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0f766e" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="AONF Local Tools" />
+<meta property="og:title" content="AONF Local Tools — small Chrome tools that run in your browser" />
+<meta property="og:description" content="SnipFill fills web forms, TableSnap turns web tables into clean .xlsx / .csv, BlurSafe hides sensitive info before a screenshot, LocalPDF merges, splits and compresses PDFs. $9 each, 4-Pack $29. 100% local, one-time payment." />
+<meta property="og:url" content="https://aonf01.github.io/tools/" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://aonf01.github.io/tools/img/bundle4-cover.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="AONF Local Tools — 4-Pack Bundle: SnipFill, TableSnap, BlurSafe and LocalPDF, $29 one-time" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://aonf01.github.io/tools/img/bundle4-cover.png" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/style.css" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1311619608444698" crossorigin="anonymous"></script>
+<style>
+[hidden] { display: none !important; }
+.lang-btn { background: transparent; font-family: inherit; cursor: pointer; }
+.lang-btn.is-on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.lang-btn.is-on:hover { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
+
+.tools-hero { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 36px; align-items: center; padding: 46px 0 30px; }
+.tools-hero h1 { max-width: 19ch; }
+.tools-hero .lead { color: var(--muted); font-size: 1.08rem; max-width: 60ch; }
+.tools-hero .small-note { font-size: .86rem; color: var(--muted-2); margin: 12px 0 0; max-width: 60ch; }
+.eyebrow-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.eyebrow-row .eyebrow { margin-bottom: 0; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.btn--outline { background: #fff; border: 1.5px solid var(--brand); color: var(--brand-dark); }
+.btn--outline:hover { background: var(--brand-soft); color: var(--brand-dark); }
+
+.price-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow-lg); }
+.price-card .pc-head { font-size: .76rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+.price-row { display: flex; align-items: center; gap: 13px; padding: 12px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
+.price-row:hover { text-decoration: none; }
+.price-row:hover .pr-name { color: var(--brand-dark); }
+.price-row img { width: 42px; height: 42px; border-radius: 11px; flex: 0 0 auto; }
+.price-row .pr-name { display: block; font-weight: 750; font-size: 1rem; line-height: 1.25; }
+.price-row .pr-sub { display: block; font-size: .8rem; color: var(--muted); font-weight: 500; }
+.price-row .pr-cost { margin-left: auto; font-weight: 800; font-size: 1.14rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.price-card .pc-note { margin: 12px 0 0; font-size: .82rem; color: var(--muted-2); }
+.price-card .btn { display: block; text-align: center; margin-top: 14px; }
+
+section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #bundle4, #bundle, #snipfill-ko, #tablesnap-ko, #blursafe-ko, #localpdf-ko, #bundle4-ko, #bundle-ko { scroll-margin-top: 84px; }
+.tool-row { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 30px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); margin-bottom: 22px; scroll-margin-top: 90px; }
+.tool-row--bundle { border-left: 4px solid var(--brand); }
+.tool-shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.tool-body .kicker { font-size: .76rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); margin: 0 0 6px; }
+.tool-body h2 { margin: 0 0 .4em; font-size: clamp(1.25rem, 1.05rem + 1vw, 1.55rem); }
+.tool-body .lead { color: var(--muted); font-size: 1rem; }
+.tool-body ul { margin: .3em 0 1em; padding-left: 1.15em; color: var(--ink-soft); }
+.tool-body li { margin-bottom: .42em; }
+.tier-line { font-size: .9rem; color: var(--ink-soft); background: var(--surface-2); border: 1px solid var(--line); border-radius: 11px; padding: 10px 13px; margin: 0 0 4px; }
+.tier-line b { color: var(--brand-dark); }
+.tool-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; }
+.tool-fine { font-size: .82rem; color: var(--muted-2); margin: 10px 0 0; }
+@media (max-width: 900px) {
+  .tools-hero { grid-template-columns: 1fr; padding-top: 32px; }
+  .tool-row { grid-template-columns: 1fr; gap: 18px; }
+}
+
+.coming-card h3 { margin: 8px 0 6px; }
+.coming-card p { color: var(--muted); margin-bottom: 8px; }
+.status-pill { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #92400e; background: var(--accent-soft); border-radius: 999px; padding: 3px 10px; }
+.plan-line { font-size: .86rem; color: var(--muted-2); margin: 0; }
+
+.limits-list { list-style: none; margin: 0; padding: 0; }
+.limits-list li { position: relative; padding-left: 28px; margin-bottom: 11px; color: var(--ink-soft); }
+.limits-list li::before { content: "!"; position: absolute; left: 0; top: 2px; width: 19px; height: 19px; border-radius: 50%; background: var(--accent-soft); color: #92400e; font-weight: 900; font-size: .78rem; display: grid; place-items: center; }
+.limits-list li b { color: var(--ink); }
+
+.privacy-list { margin: 0 0 1em; padding-left: 1.15em; }
+.privacy-list li { margin-bottom: 8px; color: var(--ink-soft); }
+.perm-table th:first-child, .perm-table td:first-child { width: 128px; white-space: nowrap; }
+.perm-table td { font-size: .9rem; }
+[data-l="ko"] .lead, [data-l="ko"] h1, [data-l="ko"] h2, [data-l="ko"] .tool-body li, [data-l="ko"] .limits-list li, [data-l="ko"] .privacy-list li, [data-l="ko"] .tier-line, [data-l="ko"] .small-note, [data-l="ko"] .card p { word-break: keep-all; }
+</style>
+</head>
+<body class="page-root">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/index.html" aria-label="AONF Local Tools — back to aonf01.github.io">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" role="img"><rect x="2" y="2" width="28" height="28" rx="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M17.6 6.5 10 17.4h5.2l-1 8.1 7.8-11h-5.3z" fill="currentColor"/></svg></span>
+      <span class="brand-text"><strong>AONF Local Tools</strong><small data-l="en">Small Chrome tools · 100% local</small><small data-l="ko" hidden>작은 크롬 도구 · 100% 로컬</small></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Menu">
+      <a href="#tools" data-ko-href="#tools-ko"><span data-l="en">Tools</span><span data-l="ko" hidden>도구</span></a>
+      <a href="#local" data-ko-href="#local-ko"><span data-l="en">How local</span><span data-l="ko" hidden>로컬 원칙</span></a>
+      <a href="#limits" data-ko-href="#limits-ko"><span data-l="en">Limits</span><span data-l="ko" hidden>한계</span></a>
+      <a href="#faq" data-ko-href="#faq-ko"><span data-l="en">FAQ</span><span data-l="ko" hidden>자주 묻는 질문</span></a>
+      <a href="#privacy" data-ko-href="#privacy-ko"><span data-l="en">Privacy</span><span data-l="ko" hidden>개인정보</span></a>
+      <a href="/index.html"><span data-l="en">PayCalc ↗</span><span data-l="ko" hidden>PayCalc ↗</span></a>
+    </nav>
+    <div class="header-actions">
+      <button class="lang-switch lang-btn is-on" type="button" data-set-lang="en" aria-pressed="true" title="View this page in English">English</button>
+      <button class="lang-switch lang-btn" type="button" data-set-lang="ko" aria-pressed="false" title="한국어로 보기">한국어</button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================ ENGLISH ============================ -->
+<div data-l="en">
+
+  <section class="hero hero--home">
+    <div class="wrap">
+      <div class="tools-hero">
+        <div>
+          <div class="eyebrow-row">
+            <span class="eyebrow">AONF Local Tools · 2026</span>
+          </div>
+          <h1>Small Chrome tools that run only in your browser</h1>
+          <p class="lead">SnipFill fills web forms in one click. TableSnap turns any web table into a clean Excel or CSV file. BlurSafe hides sensitive info before you take a screenshot. LocalPDF merges, splits and shrinks PDFs. No account, no server, no subscription — pay once and keep them.</p>
+          <div class="hero-meta">
+            <span>100% local</span>
+            <span>Zero server</span>
+            <span>Zero subscription</span>
+            <span>One-time payment</span>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="#tools" data-ko-href="#tools-ko">See the tools ↓</a>
+            <a class="btn btn--outline" href="#local" data-ko-href="#local-ko">What “local” means here</a>
+          </div>
+          <p class="small-note">These tools are new and made by one small studio. There are no reviews, ratings or user counts on this page — and we did not invent any.</p>
+        </div>
+
+        <aside class="price-card" aria-label="Prices">
+          <p class="pc-head">Prices · USD · one-time</p>
+          <a class="price-row" href="https://choimagic5.gumroad.com/l/aonf-snipfill" target="_blank" rel="noopener">
+            <img src="img/snipfill-icon.png" alt="" width="42" height="42" />
+            <span><span class="pr-name">AONF SnipFill</span><span class="pr-sub">Form filler &amp; text snippets</span></span>
+            <span class="pr-cost">$9</span>
+          </a>
+          <a class="price-row" href="https://choimagic5.gumroad.com/l/aonf-tablesnap" target="_blank" rel="noopener">
+            <img src="img/tablesnap-icon.png" alt="" width="42" height="42" />
+            <span><span class="pr-name">AONF TableSnap</span><span class="pr-sub">Web table → Excel &amp; CSV</span></span>
+            <span class="pr-cost">$9</span>
+          </a>
+          <a class="price-row" href="https://choimagic5.gumroad.com/l/aonf-blursafe" target="_blank" rel="noopener">
+            <img src="img/blursafe-icon.png" alt="" width="42" height="42" />
+            <span><span class="pr-name">AONF BlurSafe</span><span class="pr-sub">Hide sensitive info · clean PNG capture</span></span>
+            <span class="pr-cost">$9</span>
+          </a>
+          <a class="price-row" href="https://choimagic5.gumroad.com/l/aonf-localpdf" target="_blank" rel="noopener">
+            <img src="img/localpdf-icon.png" alt="" width="42" height="42" />
+            <span><span class="pr-name">AONF LocalPDF</span><span class="pr-sub">Merge · split · compress PDFs</span></span>
+            <span class="pr-cost">$9</span>
+          </a>
+          <a class="price-row" href="https://choimagic5.gumroad.com/l/aonf-4pack-bundle" target="_blank" rel="noopener">
+            <img src="img/bundle4-icon.png" alt="" width="42" height="42" />
+            <span><span class="pr-name">4-Pack Bundle</span><span class="pr-sub">All four Pro licenses · save $7</span></span>
+            <span class="pr-cost">$29</span>
+          </a>
+          <a class="price-row" href="https://choimagic5.gumroad.com/l/aonf-2pack-bundle" target="_blank" rel="noopener" style="border-bottom:0">
+            <img src="img/bundle2-icon.png" alt="" width="42" height="42" />
+            <span><span class="pr-name">2-Pack Bundle</span><span class="pr-sub">SnipFill Pro + TableSnap Pro · save $3</span></span>
+            <span class="pr-cost">$15</span>
+          </a>
+          <p class="pc-note">Checkout and license keys are handled by Gumroad. Each tool also has a free tier.</p>
+          <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-4pack-bundle" target="_blank" rel="noopener">Get the 4-Pack — $29</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tools">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The tools</h2>
+      </div>
+
+      <article class="tool-row" id="snipfill">
+        <div class="tool-shot">
+          <img src="img/snipfill-cover.png" alt="AONF SnipFill cover: the popup with two sample profiles (Alex Kim / alex@example.com) and a Fill this page button." width="1280" height="720" />
+        </div>
+        <div class="tool-body">
+          <p class="kicker">01 · Form filler &amp; text snippets</p>
+          <h2>AONF SnipFill — fill any web form in one click</h2>
+          <p class="lead">Stop retyping your name, email, phone and address into the same forms. Save a profile, press <strong>Fill this page</strong> (or <code>Alt+Shift+F</code>), and let short codes like <code>;addr</code> or <code>;mail</code> expand as you type.</p>
+          <ul>
+            <li>Fills English and Korean labelled fields, placeholders, React/Vue inputs, <code>contenteditable</code> and dropdowns</li>
+            <li>Never touches password, hidden, disabled or username fields</li>
+            <li>Snippets in any text box: <code>;addr</code>, <code>;mail</code>, <code>;hi</code>, <code>;date</code> — plus macros like <code>%d(YYYY-MM-DD)</code> and <code>%name%</code></li>
+            <li>JSON backup and restore of your own profiles</li>
+          </ul>
+          <p class="tier-line"><b>Free</b> — 2 profiles + unlimited snippets &nbsp;·&nbsp; <b>Pro $9</b> — unlimited profiles + site auto-run rules</p>
+          <div class="tool-cta">
+            <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-snipfill" target="_blank" rel="noopener">Get SnipFill Pro — $9</a>
+            <a href="#limits" data-ko-href="#limits-ko">Limits ↓</a>
+          </div>
+          <p class="tool-fine">One-time payment · license key issued by Gumroad · v1.x updates included</p>
+        </div>
+      </article>
+
+      <article class="tool-row" id="tablesnap">
+        <div class="tool-shot">
+          <img src="img/tablesnap-cover.png" alt="AONF TableSnap cover: a messy copy-pasted table on the left, a clean spreadsheet on the right with merged cells filled, numbers and dates cleaned and phone numbers kept as text." width="1280" height="720" />
+        </div>
+        <div class="tool-body">
+          <p class="kicker">02 · Web table → Excel &amp; CSV</p>
+          <h2>AONF TableSnap — turn any web table into a clean .xlsx or .csv</h2>
+          <p class="lead">Copy-pasting a table usually brings merged-cell holes, numbers stuck as text and dates that aren't dates. Open TableSnap on the page, pick the table and export a real spreadsheet — generated inside your browser.</p>
+          <ul>
+            <li>Finds every table on the page; hover to highlight it and see rows × columns plus a first-row preview</li>
+            <li>Expands merged cells and cleans currency (<code>₩59,800</code>, <code>$1,234.50</code>), percentages and dates</li>
+            <li>Keeps phone numbers, leading-zero codes and 16+ digit numbers as text, so nothing is mangled</li>
+            <li><code>.xlsx</code> with no external library · <code>.csv</code> with UTF-8 BOM · TSV to clipboard</li>
+          </ul>
+          <p class="tier-line"><b>Free</b> — one table at a time, unlimited rows &nbsp;·&nbsp; <b>Pro $9</b> — multi-table workbook (one sheet per table) + saved presets</p>
+          <div class="tool-cta">
+            <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-tablesnap" target="_blank" rel="noopener">Get TableSnap Pro — $9</a>
+            <a href="#limits" data-ko-href="#limits-ko">Limits ↓</a>
+          </div>
+          <p class="tool-fine">One-time payment · license key issued by Gumroad · v1.x updates included</p>
+        </div>
+      </article>
+
+      <article class="tool-row" id="blursafe">
+        <div class="tool-shot">
+          <img src="img/blursafe-cover.png" alt="AONF BlurSafe cover: the popup on a dummy page with 19 items hidden, Blur / Mosaic / Black box style buttons, Pick & hide element, Capture PNG and auto-detect switches for email, phone, API keys, card numbers, IP addresses and money amounts." width="1280" height="720" />
+        </div>
+        <div class="tool-body">
+          <p class="kicker">03 · Hide sensitive info · clean PNG capture</p>
+          <h2>AONF BlurSafe — hide emails, cards and keys, then capture a clean PNG</h2>
+          <p class="lead">Before a screenshot goes into a chat or a ticket, hide what should not be there. Click an element to blur, mosaic or black it out — or let BlurSafe auto-detect emails, phone numbers, API keys, card numbers, IP addresses and amounts as soon as the popup opens.</p>
+          <ul>
+            <li>Click any element to hide it — <strong>Blur</strong>, <strong>Mosaic</strong> (real pixelation) or <strong>Black box</strong>; click again to undo, <code>Esc</code> to finish</li>
+            <li>Auto-detect: emails and phone numbers (Korean, US, international) on Free; API keys, card numbers (Luhn-verified), IP addresses and money amounts on Pro</li>
+            <li><strong>Capture PNG</strong> saves the visible tab with the redactions baked in — straight to your Downloads folder, nothing uploaded</li>
+            <li>Pro: custom keywords, and redactions that come back when the page reloads</li>
+          </ul>
+          <p class="tier-line"><b>Free</b> — click-to-hide, all 3 styles, email + phone detection, PNG capture &nbsp;·&nbsp; <b>Pro $9</b> — API key / card / IP / money detection, custom keywords, keep redactions after reload</p>
+          <div class="tool-cta">
+            <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-blursafe" target="_blank" rel="noopener">Get BlurSafe Pro — $9</a>
+            <a href="#limits" data-ko-href="#limits-ko">Limits ↓</a>
+          </div>
+          <p class="tool-fine">One-time payment · license key issued by Gumroad · v1.x updates included</p>
+        </div>
+      </article>
+
+      <article class="tool-row" id="localpdf">
+        <div class="tool-shot">
+          <img src="img/localpdf-cover.png" alt="AONF LocalPDF cover: the popup on the Compress tab with report.pdf 1.04 MB → 380 KB (target 500 KB), target size buttons, a CONFIDENTIAL watermark option and a note that compressed text is no longer selectable." width="1280" height="720" />
+        </div>
+        <div class="tool-body">
+          <p class="kicker">04 · PDF merge · split · compress — offline</p>
+          <h2>AONF LocalPDF — merge, split and shrink PDFs without uploading them</h2>
+          <p class="lead">Most “free PDF tools” upload your file to a server first. LocalPDF works inside the popup tab: combine PDFs, turn images into a PDF, extract pages and compress to a target size while the file stays on your computer.</p>
+          <ul>
+            <li><strong>Merge</strong> PDFs in any order · <strong>Images → PDF</strong> (JPG, PNG, WebP, GIF, BMP — image size or A4) · <strong>Split</strong> with ranges like <code>1-3, 5, 8-10</code></li>
+            <li><strong>Compress to a target</strong> — 100 KB / 200 KB / 500 KB / 1 MB. Pages are re-rendered to JPEG in your browser (e.g. 1.04 MB → 380 KB) and the result shows the honest before → after size</li>
+            <li>Pro: batch compress up to 10 files, any target from 30 to 5000 KB, a CONFIDENTIAL watermark on every page of any output</li>
+            <li>Fully offline — pdf.js and pdf-lib are bundled inside the extension: no CDN, no upload, no network request</li>
+          </ul>
+          <p class="tier-line"><b>Free</b> — merge, images → PDF and split unlimited; compress one PDF to the 4 preset targets &nbsp;·&nbsp; <b>Pro $9</b> — batch (10 files), custom KB target, CONFIDENTIAL watermark</p>
+          <div class="tool-cta">
+            <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-localpdf" target="_blank" rel="noopener">Get LocalPDF Pro — $9</a>
+            <a href="#limits" data-ko-href="#limits-ko">Limits ↓</a>
+          </div>
+          <p class="tool-fine">One-time payment · license key issued by Gumroad · v1.x updates included</p>
+        </div>
+      </article>
+
+      <article class="tool-row tool-row--bundle" id="bundle4">
+        <div class="tool-shot">
+          <img src="img/bundle4-cover.png" alt="AONF Local Tools 4-Pack Bundle cover: SnipFill, TableSnap, BlurSafe and LocalPDF, $29 one-time, save $7 vs $36." width="1280" height="720" />
+        </div>
+        <div class="tool-body">
+          <p class="kicker">4-Pack Bundle</p>
+          <h2>All four Pro tools — $29 one-time (save $7)</h2>
+          <p class="lead">One purchase, four Pro licenses: SnipFill, TableSnap, BlurSafe and LocalPDF. Every tool still works on its own free tier, and v1.x updates are included for all four.</p>
+          <ul>
+            <li>SnipFill Pro — unlimited profiles and site auto-run rules</li>
+            <li>TableSnap Pro — multi-table workbooks and saved presets</li>
+            <li>BlurSafe Pro — API key / card / IP / money detection, custom keywords, redactions kept after reload</li>
+            <li>LocalPDF Pro — batch compress (10 files), custom KB target, CONFIDENTIAL watermark</li>
+            <li>Save $7 compared with buying all four separately ($9 × 4 = $36)</li>
+          </ul>
+          <div class="tool-cta">
+            <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-4pack-bundle" target="_blank" rel="noopener">Get the 4-Pack — $29</a>
+          </div>
+          <p class="tool-fine">After checkout, Gumroad shows one license key per tool; paste each key into the matching extension's Pro section. Only need two? The SnipFill + TableSnap 2-Pack is $15 below.</p>
+        </div>
+      </article>
+
+      <article class="tool-row tool-row--bundle" id="bundle">
+        <div class="tool-shot">
+          <img src="img/bundle-cover.png" alt="AONF Local Tools 2-Pack Bundle cover: SnipFill and TableSnap, $15 one-time, save $3." width="1280" height="720" />
+        </div>
+        <div class="tool-body">
+          <p class="kicker">2-Pack Bundle</p>
+          <h2>SnipFill + TableSnap — both Pro tools for $15</h2>
+          <p class="lead">Two one-time licenses in one purchase: AONF SnipFill Pro and AONF TableSnap Pro. Each tool still works on its own free tier.</p>
+          <ul>
+            <li>Both Pro licenses: unlimited profiles and site auto-run rules (SnipFill), multi-sheet workbooks and saved presets (TableSnap)</li>
+            <li>Save $3 compared with buying the two tools separately ($9 + $9)</li>
+            <li>v1.x updates included for both tools</li>
+          </ul>
+          <div class="tool-cta">
+            <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-2pack-bundle" target="_blank" rel="noopener">Get the 2-Pack — $15</a>
+          </div>
+          <p class="tool-fine">After checkout, Gumroad shows the license keys for both tools; paste each one into the matching extension's Settings.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="local" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What “local” means here</h2>
+      </div>
+      <div class="grid grid-4">
+        <div class="card">
+          <h3>Zero server</h3>
+          <p>There is no backend that receives your profiles, tables, screenshots or PDFs. All four extensions work with no network at all. The only request they can make is the Gumroad license check when you activate Pro.</p>
+        </div>
+        <div class="card">
+          <h3>Zero account</h3>
+          <p>No sign-up, no login and no email capture inside the tools. You install the extension and use it.</p>
+        </div>
+        <div class="card">
+          <h3>Zero subscription</h3>
+          <p>Pro is a single payment per tool ($9), $15 for the SnipFill + TableSnap 2-Pack, or $29 for all four. No renewals, no automatic charges; v1.x updates are included.</p>
+        </div>
+        <div class="card">
+          <h3>Zero telemetry</h3>
+          <p>No analytics, no ads and no remote code inside any extension. The only host permission is <code>api.gumroad.com</code>, for the license check.</p>
+        </div>
+      </div>
+
+      <div class="prose" style="margin-top:22px">
+        <h3>What each extension can access</h3>
+        <div class="table-scroll">
+          <table class="data perm-table">
+            <thead><tr><th>Extension</th><th style="text-align:left">Permissions and why</th></tr></thead>
+            <tbody>
+              <tr><td><strong>SnipFill</strong></td><td style="text-align:left"><code>storage</code> (save profiles, snippets, rules locally) · <code>activeTab</code>, <code>scripting</code> (fill the tab you opened) · <code>downloads</code> (JSON backup) · <code>api.gumroad.com</code> (license check) · web pages <code>http://*/*</code>, <code>https://*/*</code> — needed because snippets expand in text boxes on any site you type in.</td></tr>
+              <tr><td><strong>TableSnap</strong></td><td style="text-align:left"><code>activeTab</code>, <code>scripting</code> (read the current tab only when you open the popup) · <code>storage</code> (options, presets) · <code>downloads</code> (save .xlsx / .csv) · <code>clipboardWrite</code> (copy TSV) · <code>api.gumroad.com</code> (license check). No always-on content script and no standing access to web pages.</td></tr>
+              <tr><td><strong>BlurSafe</strong></td><td style="text-align:left"><code>activeTab</code>, <code>scripting</code> (work on the tab you opened the popup on; capture the visible tab) · <code>storage</code> (style, detection toggles, keywords; Pro per-page redaction records) · <code>downloads</code> (save PNG captures) · <code>api.gumroad.com</code> (license check) · a content script on <code>http://*/*</code>, <code>https://*/*</code> that stays idle until you open BlurSafe — or, with Pro, when a saved page loads again.</td></tr>
+              <tr><td><strong>LocalPDF</strong></td><td style="text-align:left"><code>storage</code> (settings, license state) · <code>downloads</code> (save the PDF you created) · <code>api.gumroad.com</code> (license check). No content script, no <code>activeTab</code>, no <code>scripting</code> and no access to web pages — it never reads them.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="limits" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Honest limits</h2>
+      </div>
+      <div class="prose">
+        <ul class="limits-list">
+          <li><b>Install is manual for now.</b> Download the ZIP, unzip it, open <code>chrome://extensions</code>, turn on Developer mode, choose <b>Load unpacked</b> and pick the folder. There is no Chrome Web Store listing yet — it has not been submitted.</li>
+          <li><b>No reviews or download counts.</b> These tools are new. This page has no testimonials, star ratings or “used by N people” numbers, and none were made up. If you send feedback, it is voluntary and not paid for.</li>
+          <li><b>Top-level page only.</b> None of the four tools reaches inside iframes or shadow DOM. TableSnap does not detect tables drawn with divs instead of a real <code>&lt;table&gt;</code>.</li>
+          <li><b>SnipFill:</b> password and username fields are never filled by design. <code>%clip%</code> does not read your clipboard automatically — it leaves a placeholder and asks you to paste. Always check filled values before submitting a form.</li>
+          <li><b>TableSnap:</b> exports what the page displays, so data that only appears after login is not read. Exported files were checked by parsing them with a spreadsheet library (openpyxl), not by opening them in the Microsoft Excel app. Very large tables take longer to build.</li>
+          <li><b>BlurSafe:</b> auto-detection is pattern-based — names and addresses have no fixed pattern, so they are not detected automatically; use Pro custom keywords or click them to hide them. The capture is the visible viewport only (not a full scrolled page), and iframes / shadow DOM are out of scope. Always check a capture before sharing it.</li>
+          <li><b>LocalPDF:</b> compression re-renders each page as a JPEG image, so text in a compressed PDF is no longer selectable or searchable — keep the original when you need selectable text. Password-protected PDFs cannot be opened, compression handles up to 80 pages per file, and very large (hundreds of MB) files are not supported. The bundled pdf.js and pdf-lib libraries make its ZIP about 658 KB.</li>
+          <li><b>Refunds.</b> If a tool does not work for you, reply within 14 days of purchase with your Gumroad order ID and you get your money back.</li>
+          <li><b>Not affiliated with Google.</b> Chrome is a trademark of Google LLC. AONF Local Tools is an independent, small-studio product.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Questions</h2>
+      </div>
+      <div class="prose">
+        <details class="faq"><summary>Is this really a one-time payment?</summary><div class="faq-body"><p>Yes. Pro is a single payment per tool — $9 for SnipFill, TableSnap, BlurSafe or LocalPDF — $15 for the SnipFill + TableSnap 2-Pack, or $29 for the 4-Pack with all four. There is no subscription and no renewal. v1.x updates are included.</p></div></details>
+        <details class="faq"><summary>Do I need an account?</summary><div class="faq-body"><p>No. Paste the license key from your Gumroad receipt into the extension's Settings (or its Pro section) once. The extension verifies it directly with Gumroad and re-checks at most once a week.</p></div></details>
+        <details class="faq"><summary>Does it work offline?</summary><div class="faq-body"><p>The free tier and every local feature work with no internet connection. Only activating a Pro key or re-checking it contacts <code>api.gumroad.com</code>.</p></div></details>
+        <details class="faq"><summary>Where is my data stored?</summary><div class="faq-body"><p>In your browser's local extension storage (<code>chrome.storage.local</code>) on your own device. Nothing is sent to us.</p></div></details>
+        <details class="faq"><summary>How do I install it?</summary><div class="faq-body"><p>After purchase, download the ZIP from Gumroad and unzip it. Open <code>chrome://extensions</code>, switch on Developer mode, click <b>Load unpacked</b> and choose the unzipped folder. It also works in Edge. A Chrome Web Store listing is not live yet.</p></div></details>
+        <details class="faq"><summary>What is the difference between Free and Pro?</summary><div class="faq-body"><p><b>SnipFill</b> — Free: 2 profiles and unlimited snippets. Pro: unlimited profiles and site auto-run rules (fill matching pages when they open). <b>TableSnap</b> — Free: one table at a time, unlimited rows, XLSX/CSV/TSV. Pro: export several tables into one workbook (a sheet per table) and save cleaning presets. <b>BlurSafe</b> — Free: click-to-hide with all three styles, email + phone detection and PNG capture. Pro: API keys, card numbers (Luhn-verified), IP addresses, money amounts, custom keywords and redactions that survive a reload. <b>LocalPDF</b> — Free: merge, images → PDF, split and compress one PDF to 100 KB / 200 KB / 500 KB / 1 MB. Pro: batch compress up to 10 files, any custom target from 30 to 5000 KB, CONFIDENTIAL watermark.</p></div></details>
+        <details class="faq"><summary>Can I get a refund?</summary><div class="faq-body"><p>Yes — if a tool does not work for you, reply within 14 days of purchase. Include your Gumroad order ID: <a href="mailto:hjchoi199426@gmail.com">hjchoi199426@gmail.com</a>.</p></div></details>
+        <details class="faq"><summary>Does LocalPDF compression keep the text selectable?</summary><div class="faq-body"><p>No. Compression re-renders each page as a JPEG image inside your browser, so the compressed PDF looks the same but its text is no longer selectable or searchable. Merge, Images → PDF and Split keep the original pages as they are.</p></div></details>
+        <details class="faq"><summary>Is BlurSafe a guarantee that nothing sensitive remains?</summary><div class="faq-body"><p>No. Auto-detection is pattern-based (emails, phone numbers, API keys, card numbers that pass the Luhn check, IP addresses and money amounts). Names, addresses or unusual formats are not detected — hide them with a click or with Pro custom keywords. Always look at a capture before you share it.</p></div></details>
+        <details class="faq"><summary>Do you buy or make up reviews?</summary><div class="faq-body"><p>No. There are no reviews, ratings or testimonials on this page. If you tell us what broke, that feedback is voluntary and unpaid.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="privacy" style="padding-top:8px">
+    <div class="wrap">
+      <div class="prose">
+        <h2 style="margin-top:0">Privacy</h2>
+        <p>The extensions collect nothing. What they keep stays in your browser, and the only online request is the Gumroad license check.</p>
+        <ul class="privacy-list">
+          <li><b>Data collected:</b> none. No server, no analytics, no ads and no remote code inside any extension.</li>
+          <li><b>Stored on your device:</b> SnipFill keeps profiles, snippets, rules and license state; TableSnap keeps export options, presets and license state; BlurSafe keeps style, detection toggles, custom keywords and — for Pro — per-page redaction records (up to 60 pages); LocalPDF keeps settings (language, page size, target, watermark) and license state — all in <code>chrome.storage.local</code> on your device.</li>
+          <li><b>Page access:</b> SnipFill reads field labels and placeholders on the page you fill and watches typing for snippets; TableSnap reads the active tab only when you open its popup; BlurSafe's content script stays idle until you open its popup (or, with Pro, when a saved page loads again), then scans the page text locally; LocalPDF has no content script and never reads web pages. None of them sends page content, form values, screenshots or PDFs off your device.</li>
+          <li><b>Network requests:</b> only <code>POST https://api.gumroad.com/v2/licenses/verify</code> when you activate a Pro key or when it is re-verified (at most weekly). It sends the Gumroad product ID and your license key and receives the purchase status and purchase email. Gumroad handles that data under its own privacy policy (<a href="https://gumroad.com/privacy" target="_blank" rel="noopener">gumroad.com/privacy</a>).</li>
+          <li><b>Your exported files</b> (JSON backups, .xlsx, .csv, PNG captures, PDFs) are written to your own download folder and are fully under your control.</li>
+          <li><b>This website</b> (aonf01.github.io) is separate from the extensions. It may show Google AdSense ads, has no accounts and does not receive anything you type into the tools. See the site <a href="/en/privacy.html">Privacy Policy</a>.</li>
+        </ul>
+
+        <details class="faq"><summary>AONF SnipFill — full privacy policy (effective 2026-12-29 · v1.0.0)</summary><div class="faq-body">
+          <p>AONF SnipFill is a browser extension that fills forms and expands text snippets locally on your device.</p>
+          <p><b>Data we collect:</b> None. We do not operate a server and do not collect analytics, telemetry, browsing history or usage data. The extension has no advertising and no remote code.</p>
+          <p><b>Data stored on your device:</b> Your profiles (name, email, phone, address, company, custom fields), snippets, rules and license state are stored only in your browser's local extension storage (<code>chrome.storage.local</code>). They are not transmitted to us or to anyone else. Exporting a JSON backup writes a file of your own data to a location you choose; you control that file.</p>
+          <p><b>Page access:</b> To fill a form, the extension reads field labels and placeholders on the web page you are viewing and writes your selected profile values into matching fields. To expand snippets, it watches typing in text fields on websites you visit. This processing happens entirely inside your browser. No page content or form value is ever sent off your device.</p>
+          <p><b>Network requests:</b> The only network request the extension can make is to <code>https://api.gumroad.com/v2/licenses/verify</code> (Gumroad) when you activate a Pro license key or when the license is re-verified (at most weekly). That request sends the Gumroad product ID and your license key, and receives purchase status and the email address associated with the purchase.</p>
+          <p><b>Permissions:</b> <code>storage</code>, <code>activeTab</code>, <code>scripting</code>, <code>downloads</code>, host access to <code>api.gumroad.com</code> and to <code>http://*/*</code>, <code>https://*/*</code> for the always-available snippet expansion feature.</p>
+          <p><b>Children:</b> The extension is not directed to children and collects no personal information. <b>Changes:</b> a new version will be published with a new effective date. <b>Contact:</b> <a href="mailto:hjchoi199426@gmail.com">hjchoi199426@gmail.com</a></p>
+          <p><i>Limited Use: Our use of information received from Chrome APIs complies with the Chrome Web Store User Data Policy, including the Limited Use requirements.</i></p>
+        </div></details>
+
+        <details class="faq"><summary>AONF TableSnap — full privacy policy (effective 2026-12-29 · v1.0.0)</summary><div class="faq-body">
+          <p>AONF TableSnap is a browser extension that exports web tables to <code>.xlsx</code>, <code>.csv</code> and TSV files locally on your device.</p>
+          <p><b>Data we collect:</b> None. We do not operate a server and do not collect analytics, telemetry, browsing history or usage data. The extension has no advertising and no remote code.</p>
+          <p><b>Page access:</b> TableSnap has no always-on content script. The page is read only when you open the TableSnap popup on the active tab, using the <code>activeTab</code> permission you grant by clicking the toolbar icon. The extension then lists the tables on that page and, when you choose to export, reads the cells of the selected table(s) to build the file. Table contents are never transmitted off your device.</p>
+          <p><b>Data stored on your device:</b> Your export options, saved presets and license state are stored only in <code>chrome.storage.local</code>. Exported files are saved to your download folder and are fully under your control.</p>
+          <p><b>Network requests:</b> The only network request the extension can make is to <code>https://api.gumroad.com/v2/licenses/verify</code> (Gumroad) when you activate a Pro license key or when the license is re-verified (at most weekly). That request sends the Gumroad product ID and your license key, and receives purchase status and the email address associated with the purchase.</p>
+          <p><b>Permissions:</b> <code>activeTab</code>, <code>scripting</code>, <code>storage</code>, <code>downloads</code>, <code>clipboardWrite</code>, host access to <code>api.gumroad.com</code>.</p>
+          <p><b>Children:</b> The extension is not directed to children and collects no personal information. <b>Changes:</b> a new version will be published with a new effective date. <b>Contact:</b> <a href="mailto:hjchoi199426@gmail.com">hjchoi199426@gmail.com</a></p>
+          <p><i>Limited Use: Our use of information received from Chrome APIs complies with the Chrome Web Store User Data Policy, including the Limited Use requirements.</i></p>
+        </div></details>
+
+        <details class="faq"><summary>AONF BlurSafe — full privacy policy (effective 2026-12-29 · v1.0.0)</summary><div class="faq-body">
+          <p>AONF BlurSafe is a browser extension that hides (blurs, pixelates or blacks out) sensitive content on a web page and saves a PNG screenshot of the visible tab to your device.</p>
+          <p><b>Data we collect:</b> None. We do not operate a server and do not collect analytics, telemetry, browsing history or usage data. The extension has no advertising and no remote code.</p>
+          <p><b>Page access:</b> BlurSafe's content script loads on http/https pages but stays idle — it does not read the page and does not hide anything until you open the BlurSafe popup on that tab (using the <code>activeTab</code> permission you grant by clicking the toolbar icon). While active, it scans the page's text locally for the categories you enabled and adds redaction styling to the matching elements. If you purchased Pro and a saved redaction record exists for that page URL, the same local processing runs when the page is loaded again. All processing happens inside your browser; page content is never transmitted off your device.</p>
+          <p><b>Screenshot capture:</b> When you press “Capture PNG”, the extension calls <code>chrome.tabs.captureVisibleTab</code> for the active tab and saves the PNG image directly to your Downloads folder through <code>chrome.downloads</code>. The image is not uploaded anywhere.</p>
+          <p><b>Data stored on your device:</b> Your settings (style, detection toggles, custom keywords), Pro license state, and — for Pro users only — per-page redaction records (element selectors and style, keyed by page URL, up to 60 pages) are stored only in your browser's local extension storage (<code>chrome.storage.local</code>).</p>
+          <p><b>Network requests:</b> The only network request the extension can make is to <code>https://api.gumroad.com/v2/licenses/verify</code> (Gumroad) when you activate a Pro license key or when the license is re-verified (at most weekly). That request sends the Gumroad product ID and your license key, and receives purchase status and the email address associated with the purchase. Gumroad processes that data under its own privacy policy (<a href="https://gumroad.com/privacy" target="_blank" rel="noopener">gumroad.com/privacy</a>).</p>
+          <p><b>Permissions:</b> <code>activeTab</code> and <code>scripting</code> (work on the current tab when you open the popup), <code>storage</code> (save settings and Pro state locally), <code>downloads</code> (save PNG captures), host access to <code>api.gumroad.com</code> (license check), and a content script on <code>http://*/*</code>, <code>https://*/*</code> used only for the processing described above.</p>
+          <p><b>Children:</b> The extension is not directed to children and collects no personal information. <b>Changes:</b> a new version will be published with a new effective date. <b>Contact:</b> <a href="mailto:hjchoi199426@gmail.com">hjchoi199426@gmail.com</a></p>
+          <p><i>Limited Use: Our use of information received from Chrome APIs complies with the Chrome Web Store User Data Policy, including the Limited Use requirements.</i></p>
+        </div></details>
+
+        <details class="faq"><summary>AONF LocalPDF — full privacy policy (effective 2026-12-29 · v1.0.0)</summary><div class="faq-body">
+          <p>AONF LocalPDF is a browser extension that merges, splits, converts and compresses PDF files entirely on your device.</p>
+          <p><b>Data we collect:</b> None. We do not operate a server and do not collect analytics, telemetry, browsing history or usage data. The extension has no advertising and no remote code.</p>
+          <p><b>File handling:</b> Files you choose are read into the popup tab's memory, processed locally by the bundled pdf-lib and pdf.js libraries inside the extension page, and the resulting PDF is saved to your Downloads folder through <code>chrome.downloads</code>. File contents are never transmitted anywhere. LocalPDF has no content script and does not access web pages.</p>
+          <p><b>Data stored on your device:</b> Your settings (language, image page size, compress target, watermark toggle) and Pro license state are stored only in your browser's local extension storage (<code>chrome.storage.local</code>).</p>
+          <p><b>Network requests:</b> The only network request the extension can make is to <code>https://api.gumroad.com/v2/licenses/verify</code> (Gumroad) when you activate a Pro license key or when the license is re-verified (at most weekly). That request sends the Gumroad product ID and your license key, and receives purchase status and the email address associated with the purchase. Gumroad processes that data under its own privacy policy (<a href="https://gumroad.com/privacy" target="_blank" rel="noopener">gumroad.com/privacy</a>).</p>
+          <p><b>Permissions:</b> <code>storage</code> (save settings and license state locally) and <code>downloads</code> (save the PDF you created), plus host access to <code>api.gumroad.com</code> for the license check.</p>
+          <p><b>Third-party software:</b> The extension bundles pdf-lib 1.17.1 (MIT) and pdf.js 3.11.174 (Apache-2.0). Their license texts are included under <code>lib/vendor/</code>.</p>
+          <p><b>Children:</b> The extension is not directed to children and collects no personal information. <b>Changes:</b> a new version will be published with a new effective date. <b>Contact:</b> <a href="mailto:hjchoi199426@gmail.com">hjchoi199426@gmail.com</a></p>
+          <p><i>Limited Use: Our use of information received from Chrome APIs complies with the Chrome Web Store User Data Policy, including the Limited Use requirements.</i></p>
+        </div></details>
+
+        <p class="tools-note">Questions or a bug report: <a href="mailto:hjchoi199426@gmail.com">hjchoi199426@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============================ KOREAN ============================ -->
+<div data-l="ko" hidden lang="ko">
+
+  <section class="hero hero--home">
+    <div class="wrap">
+      <div class="tools-hero">
+        <div>
+          <div class="eyebrow-row">
+            <span class="eyebrow">AONF Local Tools · 2026</span>
+          </div>
+          <h1>브라우저 안에서만 도는 작은 크롬 도구</h1>
+          <p class="lead">SnipFill은 웹 폼을 한 번에 채우고, TableSnap은 웹 표를 깔끔한 엑셀·CSV 파일로 바꿉니다. BlurSafe는 스크린샷 전에 민감한 정보를 가리고, LocalPDF는 PDF를 합치고 나누고 줄입니다. 계정도 서버도 구독도 없습니다. 한 번 결제하고 계속 씁니다.</p>
+          <div class="hero-meta">
+            <span>100% 로컬</span>
+            <span>서버 없음</span>
+            <span>구독 없음</span>
+            <span>1회 결제</span>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="#tools-ko">도구 보기 ↓</a>
+            <a class="btn btn--outline" href="#local-ko">‘로컬’이 뜻하는 것</a>
+          </div>
+          <p class="small-note">새로 만든 작은 도구라 보여 드릴 후기나 사용자 수는 아직 없습니다. 후기를 지어내지 않았고, 기능과 한계는 아래에 그대로 적었습니다.</p>
+        </div>
+
+        <aside class="price-card" aria-label="가격">
+          <p class="pc-head">가격 · USD · 1회 결제</p>
+          <a class="price-row" href="https://choimagic5.gumroad.com/l/aonf-snipfill" target="_blank" rel="noopener">
+            <img src="img/snipfill-icon.png" alt="" width="42" height="42" />
+            <span><span class="pr-name">AONF SnipFill</span><span class="pr-sub">폼 자동 채우기 · 상용구</span></span>
+            <span class="pr-cost">$9</span>
+          </a>
+          <a class="price-row" href="https://choimagic5.gumroad.com/l/aonf-tablesnap" target="_blank" rel="noopener">
+            <img src="img/tablesnap-icon.png" alt="" width="42" height="42" />
+            <span><span class="pr-name">AONF TableSnap</span><span class="pr-sub">웹 표 → 엑셀 · CSV</span></span>
+            <span class="pr-cost">$9</span>
+          </a>
+          <a class="price-row" href="https://choimagic5.gumroad.com/l/aonf-blursafe" target="_blank" rel="noopener">
+            <img src="img/blursafe-icon.png" alt="" width="42" height="42" />
+            <span><span class="pr-name">AONF BlurSafe</span><span class="pr-sub">민감 정보 가리기 · 깔끔한 PNG 캡처</span></span>
+            <span class="pr-cost">$9</span>
+          </a>
+          <a class="price-row" href="https://choimagic5.gumroad.com/l/aonf-localpdf" target="_blank" rel="noopener">
+            <img src="img/localpdf-icon.png" alt="" width="42" height="42" />
+            <span><span class="pr-name">AONF LocalPDF</span><span class="pr-sub">PDF 합치기 · 분리 · 압축</span></span>
+            <span class="pr-cost">$9</span>
+          </a>
+          <a class="price-row" href="https://choimagic5.gumroad.com/l/aonf-4pack-bundle" target="_blank" rel="noopener">
+            <img src="img/bundle4-icon.png" alt="" width="42" height="42" />
+            <span><span class="pr-name">4-Pack 합본</span><span class="pr-sub">네 도구 Pro 라이선스 · $7 절약</span></span>
+            <span class="pr-cost">$29</span>
+          </a>
+          <a class="price-row" href="https://choimagic5.gumroad.com/l/aonf-2pack-bundle" target="_blank" rel="noopener" style="border-bottom:0">
+            <img src="img/bundle2-icon.png" alt="" width="42" height="42" />
+            <span><span class="pr-name">2-Pack 합본</span><span class="pr-sub">SnipFill Pro + TableSnap Pro · $3 절약</span></span>
+            <span class="pr-cost">$15</span>
+          </a>
+          <p class="pc-note">결제와 라이선스 키 발급은 Gumroad가 처리합니다. 네 도구 모두 무료 등급이 있습니다.</p>
+          <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-4pack-bundle" target="_blank" rel="noopener">4-Pack $29로 사기</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tools-ko">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>도구</h2>
+      </div>
+
+      <article class="tool-row" id="snipfill-ko">
+        <div class="tool-shot">
+          <img src="img/snipfill-cover.png" alt="AONF SnipFill 표지: 샘플 프로필 두 개(Alex Kim / alex@example.com)와 Fill this page 버튼이 있는 팝업." width="1280" height="720" />
+        </div>
+        <div class="tool-body">
+          <p class="kicker">01 · 폼 자동 채우기 · 상용구</p>
+          <h2>AONF SnipFill — 웹 폼을 한 번에 채우세요</h2>
+          <p class="lead">이름·이메일·연락처·주소를 같은 폼에 매번 다시 치지 않아도 됩니다. 프로필을 저장해 두고 <strong>Fill this page</strong> 버튼(또는 <code>Alt+Shift+F</code>)을 누르면 끝. 입력칸에서 <code>;addr</code>, <code>;mail</code> 같은 짧은 말을 치면 그 자리에서 문구로 바뀝니다.</p>
+          <ul>
+            <li>한국어·영어 라벨, placeholder, React/Vue 입력칸, <code>contenteditable</code>, 드롭다운까지 채움</li>
+            <li>비밀번호·숨김·비활성·username 칸은 건드리지 않음</li>
+            <li><code>;addr</code>, <code>;mail</code>, <code>;hi</code>, <code>;date</code> 상용구 + <code>%d(YYYY-MM-DD)</code>, <code>%name%</code> 같은 매크로</li>
+            <li>내 프로필의 JSON 백업 · 복원</li>
+          </ul>
+          <p class="tier-line"><b>무료</b> — 프로필 2개 + 상용구 무제한 &nbsp;·&nbsp; <b>Pro $9</b> — 프로필 무제한 + 사이트 자동실행 규칙</p>
+          <div class="tool-cta">
+            <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-snipfill" target="_blank" rel="noopener">SnipFill Pro 구매 — $9</a>
+            <a href="#limits-ko">한계 보기 ↓</a>
+          </div>
+          <p class="tool-fine">1회 결제 · 라이선스 키는 Gumroad 발급 · v1.x 업데이트 포함</p>
+        </div>
+      </article>
+
+      <article class="tool-row" id="tablesnap-ko">
+        <div class="tool-shot">
+          <img src="img/tablesnap-cover.png" alt="AONF TableSnap 표지: 왼쪽의 지저분한 복사·붙여넣기 표와, 병합 셀을 펼치고 숫자·날짜를 정리한 오른쪽의 깔끔한 스프레드시트." width="1280" height="720" />
+        </div>
+        <div class="tool-body">
+          <p class="kicker">02 · 웹 표 → 엑셀 · CSV</p>
+          <h2>AONF TableSnap — 웹 표를 깨끗한 .xlsx · .csv로</h2>
+          <p class="lead">웹에서 표를 복사해 붙이면 병합 셀에 구멍이 생기고, 숫자는 글자가 되고, 날짜는 날짜가 아니게 됩니다. 표가 있는 페이지에서 TableSnap을 열고 표를 고르면 브라우저 안에서 진짜 스프레드시트 파일을 만들어 줍니다.</p>
+          <ul>
+            <li>페이지의 표를 모두 찾고, 마우스를 올리면 강조 표시 · 행×열과 첫 줄 미리보기</li>
+            <li>병합 셀 펼치기, 통화(<code>₩59,800</code>, <code>$1,234.50</code>)·퍼센트·날짜 정리</li>
+            <li>전화번호, 앞자리 0 코드, 16자리 이상 숫자는 글자로 보존</li>
+            <li>외부 라이브러리 없는 <code>.xlsx</code> · UTF-8 BOM <code>.csv</code> · 클립보드 TSV</li>
+          </ul>
+          <p class="tier-line"><b>무료</b> — 표 1개씩, 행 수 무제한 &nbsp;·&nbsp; <b>Pro $9</b> — 여러 표 통합문서(시트별) + 저장 프리셋</p>
+          <div class="tool-cta">
+            <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-tablesnap" target="_blank" rel="noopener">TableSnap Pro 구매 — $9</a>
+            <a href="#limits-ko">한계 보기 ↓</a>
+          </div>
+          <p class="tool-fine">1회 결제 · 라이선스 키는 Gumroad 발급 · v1.x 업데이트 포함</p>
+        </div>
+      </article>
+
+      <article class="tool-row" id="blursafe-ko">
+        <div class="tool-shot">
+          <img src="img/blursafe-cover.png" alt="AONF BlurSafe 표지: 더미 페이지에서 19개를 가린 팝업, 블러·모자이크·검은 박스 버튼, 요소 집어서 가리기, PNG 캡처, 이메일·전화·API 키·카드번호·IP·금액 자동 감지 스위치." width="1280" height="720" />
+        </div>
+        <div class="tool-body">
+          <p class="kicker">03 · 민감 정보 가리기 · 깔끔한 PNG 캡처</p>
+          <h2>AONF BlurSafe — 이메일·카드·키를 가리고 깨끗한 PNG로 캡처</h2>
+          <p class="lead">스크린샷을 채팅이나 티켓에 붙이기 전에, 거기 있으면 안 되는 것을 먼저 가립니다. 요소를 클릭해 블러·모자이크·검은 박스로 가리거나, 팝업을 여는 순간 자동으로 잡힌 이메일·전화번호·API 키·카드번호·IP·금액을 확인하세요.</p>
+          <ul>
+            <li>요소를 클릭해 가리기 — <strong>블러</strong>·<strong>모자이크</strong>(진짜 픽셀화)·<strong>검은 박스</strong>, 다시 클릭하면 해제, <code>Esc</code>로 종료</li>
+            <li>자동 감지: 이메일·전화번호(한국·미국·국제)는 무료, API 키·카드번호(Luhn 검증)·IP 주소·금액은 Pro</li>
+            <li><strong>PNG 캡처</strong>는 가려진 그대로 보이는 탭을 다운로드 폴더에 저장 — 어디에도 업로드하지 않음</li>
+            <li>Pro: 커스텀 키워드, 새로고침 후에도 가리기 유지</li>
+          </ul>
+          <p class="tier-line"><b>무료</b> — 클릭 가리기, 가리기 방식 3종, 이메일·전화 감지, PNG 캡처 &nbsp;·&nbsp; <b>Pro $9</b> — API 키·카드·IP·금액 감지, 커스텀 키워드, 새로고침 후 유지</p>
+          <div class="tool-cta">
+            <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-blursafe" target="_blank" rel="noopener">BlurSafe Pro 구매 — $9</a>
+            <a href="#limits-ko">한계 보기 ↓</a>
+          </div>
+          <p class="tool-fine">1회 결제 · 라이선스 키는 Gumroad 발급 · v1.x 업데이트 포함</p>
+        </div>
+      </article>
+
+      <article class="tool-row" id="localpdf-ko">
+        <div class="tool-shot">
+          <img src="img/localpdf-cover.png" alt="AONF LocalPDF 표지: Compress 탭에서 report.pdf 1.04 MB → 380 KB(목표 500 KB), 목표 크기 버튼, CONFIDENTIAL 워터마크 옵션, 압축본 글자는 선택 불가 안내." width="1280" height="720" />
+        </div>
+        <div class="tool-body">
+          <p class="kicker">04 · PDF 합치기 · 분리 · 압축 — 오프라인</p>
+          <h2>AONF LocalPDF — 업로드 없이 PDF 합치기·분리·용량 줄이기</h2>
+          <p class="lead">“무료 PDF 도구”는 대부분 파일을 남의 서버에 먼저 올립니다. LocalPDF는 팝업 탭 안에서 끝냅니다. PDF를 합치고, 이미지를 PDF로 바꾸고, 페이지를 추출하고, 목표 용량으로 줄이는 동안 파일은 내 컴퓨터에만 있습니다.</p>
+          <ul>
+            <li><strong>합치기</strong>는 원하는 순서대로 · <strong>이미지 → PDF</strong>(JPG·PNG·WebP·GIF·BMP — 이미지 크기 또는 A4) · <strong>분리</strong>는 <code>1-3, 5, 8-10</code> 범위 입력</li>
+            <li><strong>목표 용량 압축</strong> — 100 KB / 200 KB / 500 KB / 1 MB. 브라우저 안에서 페이지를 JPEG로 다시 그리고(예: 1.04 MB → 380 KB) 전후 크기를 솔직하게 보여 줍니다</li>
+            <li>Pro: 한 번에 최대 10개 일괄 압축, 30~5000 KB 직접 지정, 모든 결과 페이지에 CONFIDENTIAL 워터마크</li>
+            <li>완전 오프라인 — pdf.js·pdf-lib가 확장 안에 번들돼 있어 CDN·업로드·외부 요청이 없습니다</li>
+          </ul>
+          <p class="tier-line"><b>무료</b> — 합치기·이미지→PDF·분리 무제한, PDF 1개를 4가지 목표로 압축 &nbsp;·&nbsp; <b>Pro $9</b> — 일괄(10개), 목표 KB 직접 입력, CONFIDENTIAL 워터마크</p>
+          <div class="tool-cta">
+            <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-localpdf" target="_blank" rel="noopener">LocalPDF Pro 구매 — $9</a>
+            <a href="#limits-ko">한계 보기 ↓</a>
+          </div>
+          <p class="tool-fine">1회 결제 · 라이선스 키는 Gumroad 발급 · v1.x 업데이트 포함</p>
+        </div>
+      </article>
+
+      <article class="tool-row tool-row--bundle" id="bundle4-ko">
+        <div class="tool-shot">
+          <img src="img/bundle4-cover.png" alt="AONF Local Tools 4-Pack 합본 표지: SnipFill·TableSnap·BlurSafe·LocalPDF, $29 1회 결제, $36 대비 $7 절약." width="1280" height="720" />
+        </div>
+        <div class="tool-body">
+          <p class="kicker">4-Pack 합본</p>
+          <h2>네 Pro 도구 모두 — $29 1회 결제 ($7 절약)</h2>
+          <p class="lead">한 번 결제로 Pro 라이선스 네 개를 받습니다: SnipFill, TableSnap, BlurSafe, LocalPDF. 각 도구는 무료 등급으로도 따로 쓸 수 있고, 네 도구 모두 v1.x 업데이트를 포함합니다.</p>
+          <ul>
+            <li>SnipFill Pro — 프로필 무제한 + 사이트 자동실행 규칙</li>
+            <li>TableSnap Pro — 여러 표 통합문서 + 정리 프리셋 저장</li>
+            <li>BlurSafe Pro — API 키·카드·IP·금액 감지, 커스텀 키워드, 새로고침 후 가리기 유지</li>
+            <li>LocalPDF Pro — 일괄 압축(10개), 목표 KB 직접 입력, CONFIDENTIAL 워터마크</li>
+            <li>따로 사면 $9 × 4 = $36, 4-Pack은 $29 ($7 절약)</li>
+          </ul>
+          <div class="tool-cta">
+            <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-4pack-bundle" target="_blank" rel="noopener">4-Pack 합본 구매 — $29</a>
+          </div>
+          <p class="tool-fine">결제 후 Gumroad에 도구별 라이선스 키가 각각 표시됩니다. 각 키를 해당 확장의 Pro 영역에 붙여넣으세요. 두 개만 필요하면 아래 SnipFill + TableSnap 2-Pack이 $15입니다.</p>
+        </div>
+      </article>
+
+      <article class="tool-row tool-row--bundle" id="bundle-ko">
+        <div class="tool-shot">
+          <img src="img/bundle-cover.png" alt="AONF Local Tools 2-Pack 합본 표지: SnipFill과 TableSnap, $15 1회 결제, $3 절약." width="1280" height="720" />
+        </div>
+        <div class="tool-body">
+          <p class="kicker">2-Pack 합본</p>
+          <h2>SnipFill + TableSnap — 두 Pro 도구를 $15에</h2>
+          <p class="lead">한 번 결제로 AONF SnipFill Pro와 AONF TableSnap Pro 라이선스를 함께 받습니다. 각 도구는 무료 등급으로도 따로 쓸 수 있습니다.</p>
+          <ul>
+            <li>Pro 라이선스 두 개: 프로필 무제한·사이트 자동실행 규칙(SnipFill), 다중 시트 통합문서·프리셋 저장(TableSnap)</li>
+            <li>따로 사면 $9 + $9 = $18, 합본은 $15 (3달러 절약)</li>
+            <li>두 도구의 v1.x 업데이트 포함</li>
+          </ul>
+          <div class="tool-cta">
+            <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-2pack-bundle" target="_blank" rel="noopener">2-Pack 합본 구매 — $15</a>
+          </div>
+          <p class="tool-fine">결제 후 Gumroad에 표시되는 두 도구의 라이선스 키를 각 확장의 Settings에 붙여넣으면 됩니다.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="local-ko" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>‘로컬’이 여기서 뜻하는 것</h2>
+      </div>
+      <div class="grid grid-4">
+        <div class="card">
+          <h3>서버가 없습니다</h3>
+          <p>프로필·표·스크린샷·PDF를 받을 백엔드가 없습니다. 네 확장 모두 네트워크 없이 동작하며, 가능한 외부 요청은 Pro 라이선스 확인 한 번뿐입니다.</p>
+        </div>
+        <div class="card">
+          <h3>계정이 없습니다</h3>
+          <p>도구 안에 가입도 로그인도, 이메일 수집도 없습니다. 설치하고 바로 씁니다.</p>
+        </div>
+        <div class="card">
+          <h3>구독이 없습니다</h3>
+          <p>Pro는 도구당 1회 결제($9), SnipFill + TableSnap 2-Pack은 $15, 네 도구 4-Pack은 $29입니다. 자동 갱신·자동결제가 없고 v1.x 업데이트를 포함합니다.</p>
+        </div>
+        <div class="card">
+          <h3>추적이 없습니다</h3>
+          <p>확장 안에 분석 도구·광고·원격 코드가 없습니다. 호스트 권한은 라이선스 확인용 <code>api.gumroad.com</code> 하나뿐입니다.</p>
+        </div>
+      </div>
+
+      <div class="prose" style="margin-top:22px">
+        <h3>각 확장이 접근하는 것</h3>
+        <div class="table-scroll">
+          <table class="data perm-table">
+            <thead><tr><th>확장</th><th style="text-align:left">권한과 이유</th></tr></thead>
+            <tbody>
+              <tr><td><strong>SnipFill</strong></td><td style="text-align:left"><code>storage</code>(프로필·상용구·규칙 저장) · <code>activeTab</code>, <code>scripting</code>(연 팝업의 탭 채우기) · <code>downloads</code>(JSON 백업) · <code>api.gumroad.com</code>(라이선스 확인) · 웹페이지 <code>http://*/*</code>, <code>https://*/*</code> — 어느 사이트의 입력칸에서나 상용구가 확장되려면 필요합니다.</td></tr>
+              <tr><td><strong>TableSnap</strong></td><td style="text-align:left"><code>activeTab</code>, <code>scripting</code>(팝업을 열 때만 현재 탭 읽기) · <code>storage</code>(옵션·프리셋) · <code>downloads</code>(.xlsx/.csv 저장) · <code>clipboardWrite</code>(TSV 복사) · <code>api.gumroad.com</code>(라이선스 확인). 상시 실행 content script가 없고, 평소에 웹페이지 접근 권한도 없습니다.</td></tr>
+              <tr><td><strong>BlurSafe</strong></td><td style="text-align:left"><code>activeTab</code>, <code>scripting</code>(팝업을 연 탭에서 작업·보이는 탭 캡처) · <code>storage</code>(스타일·감지 토글·키워드, Pro 페이지별 기록) · <code>downloads</code>(PNG 캡처 저장) · <code>api.gumroad.com</code>(라이선스 확인) · <code>http://*/*</code>, <code>https://*/*</code> content script(BlurSafe를 열 때, 또는 Pro 저장 페이지를 다시 부를 때만 동작·그전엔 대기).</td></tr>
+              <tr><td><strong>LocalPDF</strong></td><td style="text-align:left"><code>storage</code>(설정·라이선스 상태) · <code>downloads</code>(만든 PDF 저장) · <code>api.gumroad.com</code>(라이선스 확인). content script 없음, <code>activeTab</code>·<code>scripting</code> 없음, 웹페이지를 전혀 읽지 않습니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="limits-ko" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>솔직한 한계</h2>
+      </div>
+      <div class="prose">
+        <ul class="limits-list">
+          <li><b>설치는 아직 직접 합니다.</b> ZIP을 받아 압축을 풀고 <code>chrome://extensions</code> → 개발자 모드 → <b>압축해제된 확장 프로그램 로드</b>로 폴더를 고릅니다. Chrome 웹스토어 등록은 아직 없습니다(제출 전).</li>
+          <li><b>후기·다운로드 수 없음.</b> 새 도구라 이 페이지에 후기·별점·“N명이 사용 중” 같은 숫자가 없고, 지어낸 것도 없습니다. 보내 주시는 피드백은 자발적인 것이며 대가를 드리지 않습니다.</li>
+          <li><b>최상위 문서만.</b> 네 도구 모두 iframe 안쪽과 shadow DOM은 다루지 않습니다. TableSnap은 진짜 <code>&lt;table&gt;</code>이 아니라 div로 그린 표는 감지하지 못합니다.</li>
+          <li><b>SnipFill:</b> 비밀번호·username 칸은 설계상 채우지 않습니다. <code>%clip%</code>은 클립보드를 자동으로 읽지 않고 자리표시만 남긴 뒤 붙여넣기를 안내합니다. 폼을 제출하기 전에 채워진 값을 확인하세요.</li>
+          <li><b>TableSnap:</b> 화면에 보이는 DOM 그대로 내보내므로 로그인 후에만 보이는 데이터는 읽지 못합니다. 내보낸 파일은 스프레드시트 라이브러리(openpyxl)로 값을 검증했고 Microsoft Excel 앱에서 직접 열어 보지는 않았습니다. 아주 큰 표는 만드는 시간이 더 걸립니다.</li>
+          <li><b>BlurSafe:</b> 자동 감지는 패턴(정규식·Luhn) 기반입니다. 이름·주소처럼 패턴이 없는 정보는 자동으로 잡지 못하니 Pro 커스텀 키워드나 직접 클릭으로 가리세요. 캡처는 보이는 화면(뷰포트)만 찍으며 전체 스크롤 캡처는 아닙니다. iframe·shadow DOM 내부는 대상이 아닙니다. 공유하기 전에 캡처를 꼭 한 번 확인하세요.</li>
+          <li><b>LocalPDF:</b> 압축은 페이지를 JPEG 이미지로 다시 그리는 방식이라 압축본의 글자는 선택·검색할 수 없습니다. 글자가 필요하면 원본을 보관하세요. 비밀번호가 걸린 PDF는 열 수 없고, 압축은 파일당 최대 80쪽, 수백 MB급 초대용량 파일은 지원하지 않습니다. 번들된 pdf.js·pdf-lib 라이브러리 때문에 ZIP이 약 658 KB입니다.</li>
+          <li><b>환불.</b> 동작하지 않으면 구매 후 14일 이내에 Gumroad 주문 번호와 함께 답장해 주시면 환불해 드립니다.</li>
+          <li><b>Google과 무관.</b> Chrome은 Google LLC의 상표이며, AONF Local Tools는 독립된 작은 제작사의 제품입니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq-ko" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>자주 묻는 질문</h2>
+      </div>
+      <div class="prose">
+        <details class="faq"><summary>정말 1회 결제인가요?</summary><div class="faq-body"><p>네. Pro는 도구당 한 번 결제입니다 — SnipFill·TableSnap·BlurSafe·LocalPDF 각 $9, SnipFill + TableSnap 2-Pack $15, 네 도구 4-Pack $29. 구독도 갱신도 없고 v1.x 업데이트를 포함합니다.</p></div></details>
+        <details class="faq"><summary>계정을 만들어야 하나요?</summary><div class="faq-body"><p>아니요. Gumroad 영수증의 라이선스 키를 확장의 Settings(또는 Pro 영역)에 한 번 붙여넣으면 Gumroad와 직접 확인하며, 재확인은 최대 주 1회입니다.</p></div></details>
+        <details class="faq"><summary>오프라인에서도 되나요?</summary><div class="faq-body"><p>무료 등급과 모든 로컬 기능은 인터넷 없이 동작합니다. Pro 키를 등록하거나 재확인할 때만 <code>api.gumroad.com</code>에 접속합니다.</p></div></details>
+        <details class="faq"><summary>내 데이터는 어디에 저장되나요?</summary><div class="faq-body"><p>내 기기의 브라우저 확장 로컬 저장소(<code>chrome.storage.local</code>)에만 저장됩니다. 개발자에게 전송되지 않습니다.</p></div></details>
+        <details class="faq"><summary>설치는 어떻게 하나요?</summary><div class="faq-body"><p>구매 후 Gumroad에서 ZIP을 받아 압축을 풉니다. <code>chrome://extensions</code>에서 개발자 모드를 켜고 <b>압축해제된 확장 프로그램 로드</b>를 눌러 압축을 푼 폴더를 고르세요. Edge에서도 됩니다. Chrome 웹스토어 등록은 아직 없습니다.</p></div></details>
+        <details class="faq"><summary>무료와 Pro의 차이는?</summary><div class="faq-body"><p><b>SnipFill</b> — 무료: 프로필 2개, 상용구 무제한. Pro: 프로필 무제한 + 사이트 자동실행 규칙(정해 둔 페이지가 열리면 자동으로 채움). <b>TableSnap</b> — 무료: 표 1개씩, 행 수 무제한, XLSX·CSV·TSV. Pro: 여러 표를 통합문서 하나로(시트별) + 정리 프리셋 저장. <b>BlurSafe</b> — 무료: 클릭 가리기(3종 스타일), 이메일·전화 감지, PNG 캡처. Pro: API 키·카드번호(Luhn 검증)·IP·금액 감지, 커스텀 키워드, 새로고침 후 가리기 유지. <b>LocalPDF</b> — 무료: 합치기·이미지→PDF·분리, PDF 1개를 100 KB / 200 KB / 500 KB / 1 MB로 압축. Pro: 한 번에 10개 일괄 압축, 30~5000 KB 직접 지정, CONFIDENTIAL 워터마크.</p></div></details>
+        <details class="faq"><summary>환불은 되나요?</summary><div class="faq-body"><p>네 — 동작하지 않으면 구매 후 14일 이내에 Gumroad 주문 번호와 함께 <a href="mailto:hjchoi199426@gmail.com">hjchoi199426@gmail.com</a>으로 답장해 주세요.</p></div></details>
+        <details class="faq"><summary>LocalPDF로 압축해도 글자 선택이 되나요?</summary><div class="faq-body"><p>아니요. 압축은 브라우저 안에서 페이지를 JPEG 이미지로 다시 그리는 방식이라, 압축본은 모습은 같지만 글자를 선택·검색할 수 없습니다. 합치기·이미지→PDF·분리는 원본 페이지를 그대로 보존합니다.</p></div></details>
+        <details class="faq"><summary>BlurSafe로 가리면 민감한 정보가 하나도 안 남나요?</summary><div class="faq-body"><p>아니요. 자동 감지는 패턴 기반(이메일·전화번호·API 키·Luhn 검증을 통과한 카드번호·IP 주소·금액)입니다. 이름·주소나 특이한 형식은 자동으로 잡히지 않으니 클릭하거나 Pro 커스텀 키워드로 가려 주세요. 공유하기 전에 캡처를 꼭 확인하세요.</p></div></details>
+        <details class="faq"><summary>후기를 돈으로 사거나 지어내나요?</summary><div class="faq-body"><p>아니요. 이 페이지에는 후기·평점이 없습니다. 불편한 점을 알려 주시는 피드백은 자발적이며 대가를 드리지 않습니다.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="privacy-ko" style="padding-top:8px">
+    <div class="wrap">
+      <div class="prose">
+        <h2 style="margin-top:0">개인정보</h2>
+        <p>확장은 아무것도 수집하지 않습니다. 남는 것은 내 브라우저 안에만 있고, 외부 요청은 Gumroad 라이선스 확인 하나뿐입니다.</p>
+        <ul class="privacy-list">
+          <li><b>수집하는 정보:</b> 없음. 확장 안에 서버·분석·광고·원격 코드가 없습니다.</li>
+          <li><b>기기에 저장되는 정보:</b> SnipFill은 프로필·상용구·규칙·라이선스 상태, TableSnap은 내보내기 옵션·프리셋·라이선스 상태, BlurSafe는 스타일·감지 토글·커스텀 키워드와 (Pro) 페이지별 가리기 기록(최대 60페이지), LocalPDF는 설정(언어·페이지 크기·목표 용량·워터마크)과 라이선스 상태 — 모두 내 기기의 <code>chrome.storage.local</code>에만 저장됩니다.</li>
+          <li><b>페이지 접근:</b> SnipFill은 폼을 채우거나 상용구를 확장할 때 그 페이지의 라벨·입력칸만 읽고, TableSnap은 팝업을 열 때만 현재 탭을 읽습니다. BlurSafe의 content script는 팝업을 열 때(또는 Pro 저장 페이지를 새로 불러올 때)까지 대기만 하다가 그때 페이지 텍스트를 로컬에서 찾습니다. LocalPDF는 content script가 없어 웹페이지를 전혀 읽지 않습니다. 어느 도구도 페이지 내용·입력값·캡처·PDF를 기기 밖으로 보내지 않습니다.</li>
+          <li><b>네트워크 요청:</b> Pro 키를 등록하거나 재확인(최대 주 1회)할 때 <code>POST https://api.gumroad.com/v2/licenses/verify</code> 한 곳뿐입니다. Gumroad 상품 ID와 라이선스 키를 보내고 구매 상태·구매 이메일을 받습니다. Gumroad의 처리에는 Gumroad 개인정보처리방침(<a href="https://gumroad.com/privacy" target="_blank" rel="noopener">gumroad.com/privacy</a>)이 적용됩니다.</li>
+          <li><b>내보낸 파일</b>(JSON 백업, .xlsx, .csv, PNG 캡처, PDF)은 내 다운로드 폴더에 저장되며 전적으로 내가 관리합니다.</li>
+          <li><b>이 웹사이트</b>(aonf01.github.io)는 확장과 별개입니다. Google AdSense 광고를 표시할 수 있고 계정이 없으며, 도구에 입력한 값을 받지 않습니다. 사이트 <a href="/ko/privacy.html">개인정보처리방침</a>을 보세요.</li>
+        </ul>
+
+        <details class="faq"><summary>AONF SnipFill — 개인정보처리방침 전문 (시행일 2026-12-29 · v1.0.0)</summary><div class="faq-body">
+          <p>AONF SnipFill은 내 기기 안에서만 폼을 채우고 상용구를 확장하는 브라우저 확장프로그램입니다.</p>
+          <p><b>수집하는 정보:</b> 없습니다. 운영 서버가 없고 분석·통계·방문 기록·사용 기록을 수집하지 않으며, 광고나 원격 코드 실행도 없습니다.</p>
+          <p><b>기기에 저장되는 정보:</b> 프로필(이름·이메일·연락처·주소·회사·커스텀 필드), 상용구, 규칙, 라이선스 상태는 내 브라우저의 확장프로그램 로컬 저장소(<code>chrome.storage.local</code>)에만 보관됩니다. 당사나 제3자에게 전송되지 않습니다. JSON 백업을 내보내면 사용자가 고른 위치에 내 데이터 파일이 저장되며, 그 파일은 사용자가 관리합니다.</p>
+          <p><b>페이지 접근:</b> 폼을 채우기 위해 보고 있는 웹페이지의 입력칸 라벨과 placeholder를 읽고 선택한 프로필 값을 일치하는 칸에 씁니다. 상용구 확장을 위해 방문한 웹사이트 입력칸에서 타이핑을 감지합니다. 이 처리는 모두 브라우저 안에서만 이뤄지며 페이지 내용이나 입력값이 기기 밖으로 나가지 않습니다.</p>
+          <p><b>네트워크 요청:</b> 확장프로그램이 보낼 수 있는 외부 요청은 Pro 라이선스 키를 등록할 때와 재확인할 때(최대 주 1회) <code>https://api.gumroad.com/v2/licenses/verify</code>(Gumroad) 한 곳뿐입니다. 이 요청은 Gumroad 상품 ID와 라이선스 키를 보내고 구매 상태와 구매 이메일을 받아옵니다.</p>
+          <p><b>권한:</b> <code>storage</code>, <code>activeTab</code>, <code>scripting</code>, <code>downloads</code>, <code>api.gumroad.com</code>, 그리고 상용구 타이핑 확장을 위한 <code>http://*/*</code>·<code>https://*/*</code>.</p>
+          <p><b>아동:</b> 아동을 대상으로 하지 않으며 아동의 개인정보를 수집하지 않습니다. <b>변경:</b> 방침이 바뀌면 새 버전과 새 시행일을 게시합니다. <b>문의:</b> <a href="mailto:hjchoi199426@gmail.com">hjchoi199426@gmail.com</a></p>
+          <p><i>제한적 사용: Chrome API를 통해 받은 정보의 사용은 Limited Use 요구사항을 포함한 Chrome 웹스토어 사용자 데이터 정책을 준수합니다.</i></p>
+        </div></details>
+
+        <details class="faq"><summary>AONF TableSnap — 개인정보처리방침 전문 (시행일 2026-12-29 · v1.0.0)</summary><div class="faq-body">
+          <p>AONF TableSnap은 웹 표를 내 기기 안에서 <code>.xlsx</code>, <code>.csv</code>, TSV 파일로 내보내는 브라우저 확장프로그램입니다.</p>
+          <p><b>수집하는 정보:</b> 없습니다. 운영 서버가 없고 분석·통계·방문 기록·사용 기록을 수집하지 않으며, 광고나 원격 코드 실행도 없습니다.</p>
+          <p><b>페이지 접근:</b> TableSnap은 상시 실행되는 content script가 없습니다. 도구 모음 아이콘을 눌러 부여한 <code>activeTab</code> 권한으로 팝업을 연 현재 탭만 읽습니다. 팝업은 그 페이지의 표 목록을 보여 주고, 내보내기를 선택했을 때만 선택한 표의 셀을 읽어 파일을 만듭니다. 표 내용이 기기 밖으로 전송되지 않습니다.</p>
+          <p><b>기기에 저장되는 정보:</b> 내보내기 옵션, 저장한 프리셋, 라이선스 상태는 <code>chrome.storage.local</code>에만 보관됩니다. 내보낸 파일은 다운로드 폴더에 저장되며 전적으로 사용자가 관리합니다.</p>
+          <p><b>네트워크 요청:</b> 확장프로그램이 보낼 수 있는 외부 요청은 Pro 라이선스 키를 등록할 때와 재확인할 때(최대 주 1회) <code>https://api.gumroad.com/v2/licenses/verify</code>(Gumroad) 한 곳뿐입니다. 이 요청은 Gumroad 상품 ID와 라이선스 키를 보내고 구매 상태와 구매 이메일을 받아옵니다.</p>
+          <p><b>권한:</b> <code>activeTab</code>, <code>scripting</code>, <code>storage</code>, <code>downloads</code>, <code>clipboardWrite</code>, <code>api.gumroad.com</code>.</p>
+          <p><b>아동:</b> 아동을 대상으로 하지 않으며 아동의 개인정보를 수집하지 않습니다. <b>변경:</b> 방침이 바뀌면 새 버전과 새 시행일을 게시합니다. <b>문의:</b> <a href="mailto:hjchoi199426@gmail.com">hjchoi199426@gmail.com</a></p>
+          <p><i>제한적 사용: Chrome API를 통해 받은 정보의 사용은 Limited Use 요구사항을 포함한 Chrome 웹스토어 사용자 데이터 정책을 준수합니다.</i></p>
+        </div></details>
+
+        <details class="faq"><summary>AONF BlurSafe — 개인정보처리방침 전문 (시행일 2026-12-29 · v1.0.0)</summary><div class="faq-body">
+          <p>AONF BlurSafe는 웹페이지의 민감한 내용을 가리고(블러·모자이크·검은 박스) 보이는 탭을 PNG 스크린샷으로 내 기기에 저장하는 브라우저 확장프로그램입니다.</p>
+          <p><b>수집하는 정보:</b> 없습니다. 운영 서버가 없고, 분석·통계·방문 기록·사용 기록을 수집하지 않으며, 광고나 원격 코드 실행도 없습니다.</p>
+          <p><b>페이지 접근:</b> BlurSafe의 content script는 http/https 페이지에 로드되지만 <b>대기만 합니다.</b> 페이지를 읽지도, 무언가를 가리지도 않으며, 도구 모음 아이콘을 눌러 부여한 <code>activeTab</code> 권한으로 <b>그 탭에서 BlurSafe 팝업을 열었을 때만</b> 동작합니다. 동작 중에는 켜 둔 분류에 해당하는 텍스트를 로컬에서 찾아 일치하는 요소에 가리기 스타일을 적용합니다. Pro를 구매해 해당 페이지 URL의 저장된 가리기 기록이 있으면 페이지를 다시 불러올 때 같은 로컬 처리가 실행됩니다. 모든 처리는 브라우저 안에서 이뤄지며 페이지 내용이 기기 밖으로 전송되지 않습니다.</p>
+          <p><b>스크린샷 캡처:</b> “Capture PNG”를 누르면 확장프로그램이 활성 탭에 <code>chrome.tabs.captureVisibleTab</code>을 호출하고, PNG 이미지를 <code>chrome.downloads</code>로 다운로드 폴더에 바로 저장합니다. 이미지는 어디에도 업로드되지 않습니다.</p>
+          <p><b>기기에 저장되는 정보:</b> 설정(스타일·감지 토글·커스텀 키워드), Pro 라이선스 상태, 그리고 <b>Pro 사용자에 한해</b> 페이지별 가리기 기록(페이지 URL 기준 요소 선택자·스타일, 최대 60페이지)이 내 브라우저의 확장프로그램 로컬 저장소(<code>chrome.storage.local</code>)에만 보관됩니다.</p>
+          <p><b>네트워크 요청:</b> 확장프로그램이 보낼 수 있는 외부 요청은 Pro 라이선스 키를 등록할 때와 라이선스를 재확인할 때(최대 주 1회) <code>https://api.gumroad.com/v2/licenses/verify</code>(Gumroad) 한 곳뿐입니다. 이 요청은 Gumroad 상품 ID와 라이선스 키를 보내고 구매 상태와 구매 이메일을 받아옵니다. Gumroad의 데이터 처리는 Gumroad 개인정보처리방침(<a href="https://gumroad.com/privacy" target="_blank" rel="noopener">gumroad.com/privacy</a>)을 따릅니다.</p>
+          <p><b>권한:</b> <code>activeTab</code>·<code>scripting</code>(팝업을 열 때 현재 탭에서 동작), <code>storage</code>(설정·Pro 상태를 기기에 저장), <code>downloads</code>(PNG 캡처 저장), <code>api.gumroad.com</code> 호스트 접근(라이선스 확인), 그리고 위 처리에만 쓰이는 <code>http://*/*</code>·<code>https://*/*</code> content script.</p>
+          <p><b>아동:</b> 아동을 대상으로 하지 않으며 아동의 개인정보를 수집하지 않습니다. <b>변경:</b> 방침이 바뀌면 새 버전과 새 시행일을 게시합니다. <b>문의:</b> <a href="mailto:hjchoi199426@gmail.com">hjchoi199426@gmail.com</a></p>
+          <p><i>제한적 사용: Chrome API를 통해 받은 정보의 사용은 Limited Use 요구사항을 포함한 Chrome 웹스토어 사용자 데이터 정책을 준수합니다.</i></p>
+        </div></details>
+
+        <details class="faq"><summary>AONF LocalPDF — 개인정보처리방침 전문 (시행일 2026-12-29 · v1.0.0)</summary><div class="faq-body">
+          <p>AONF LocalPDF는 PDF 파일을 내 기기 안에서 합치고, 나누고, 변환하고, 압축하는 브라우저 확장프로그램입니다.</p>
+          <p><b>수집하는 정보:</b> 없습니다. 운영 서버가 없고, 분석·통계·방문 기록·사용 기록을 수집하지 않으며, 광고나 원격 코드 실행도 없습니다.</p>
+          <p><b>파일 처리:</b> 사용자가 고른 파일은 팝업 탭의 메모리로 읽어 들여, 확장 페이지 안에 번들된 pdf-lib·pdf.js 라이브러리가 로컬에서 처리하고, 결과 PDF는 <code>chrome.downloads</code>로 다운로드 폴더에 저장합니다. 파일 내용은 어디로도 전송되지 않습니다. LocalPDF에는 content script가 없고 웹페이지에 접근하지 않습니다.</p>
+          <p><b>기기에 저장되는 정보:</b> 설정(언어·이미지 페이지 크기·목표 용량·워터마크 토글)과 Pro 라이선스 상태는 내 브라우저의 확장프로그램 로컬 저장소(<code>chrome.storage.local</code>)에만 보관됩니다.</p>
+          <p><b>네트워크 요청:</b> 확장프로그램이 보낼 수 있는 외부 요청은 Pro 라이선스 키를 등록할 때와 라이선스를 재확인할 때(최대 주 1회) <code>https://api.gumroad.com/v2/licenses/verify</code>(Gumroad) 한 곳뿐입니다. 이 요청은 Gumroad 상품 ID와 라이선스 키를 보내고 구매 상태와 구매 이메일을 받아옵니다. Gumroad의 데이터 처리는 Gumroad 개인정보처리방침(<a href="https://gumroad.com/privacy" target="_blank" rel="noopener">gumroad.com/privacy</a>)을 따릅니다.</p>
+          <p><b>권한:</b> <code>storage</code>(설정·라이선스 상태를 기기에 저장), <code>downloads</code>(만든 PDF 저장), <code>api.gumroad.com</code> 호스트 접근(라이선스 확인).</p>
+          <p><b>제3자 소프트웨어:</b> pdf-lib 1.17.1(MIT)과 pdf.js 3.11.174(Apache-2.0)를 번들했으며 라이선스 전문은 <code>lib/vendor/</code>에 있습니다.</p>
+          <p><b>아동:</b> 아동을 대상으로 하지 않으며 아동의 개인정보를 수집하지 않습니다. <b>변경:</b> 방침이 바뀌면 새 버전과 새 시행일을 게시합니다. <b>문의:</b> <a href="mailto:hjchoi199426@gmail.com">hjchoi199426@gmail.com</a></p>
+          <p><i>제한적 사용: Chrome API를 통해 받은 정보의 사용은 Limited Use 요구사항을 포함한 Chrome 웹스토어 사용자 데이터 정책을 준수합니다.</i></p>
+        </div></details>
+
+        <p class="tools-note">질문·버그 신고: <a href="mailto:hjchoi199426@gmail.com">hjchoi199426@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand--footer" href="/index.html"><strong>AONF Local Tools</strong></a>
+      <p class="footer-note" data-l="en">Small Chrome tools that run in your browser · aonf01.github.io/tools</p>
+      <p class="footer-note" data-l="ko" hidden>브라우저 안에서만 도는 작은 크롬 도구 · aonf01.github.io/tools</p>
+      <p class="footer-lang"><a href="/index.html">PayCalc</a> · <a href="/en/about.html" data-l="en">About</a><a href="/ko/about.html" data-l="ko" hidden>소개</a></p>
+    </div>
+    <div class="footer-col"><h2 data-l="en">Tools</h2><h2 data-l="ko" hidden>도구</h2><ul>
+      <li><a href="#snipfill" data-ko-href="#snipfill-ko">AONF SnipFill — $9</a></li>
+      <li><a href="#tablesnap" data-ko-href="#tablesnap-ko">AONF TableSnap — $9</a></li>
+      <li><a href="#blursafe" data-ko-href="#blursafe-ko">AONF BlurSafe — $9</a></li>
+      <li><a href="#localpdf" data-ko-href="#localpdf-ko">AONF LocalPDF — $9</a></li>
+      <li><a href="#bundle4" data-ko-href="#bundle4-ko">4-Pack Bundle — $29</a></li>
+      <li><a href="#bundle" data-ko-href="#bundle-ko">2-Pack Bundle — $15</a></li>
+    </ul></div>
+    <div class="footer-col"><h2 data-l="en">Site</h2><h2 data-l="ko" hidden>사이트</h2><ul>
+      <li><a href="/en/about.html" data-l="en">About</a><a href="/ko/about.html" data-l="ko" hidden>소개</a></li>
+      <li><a href="/en/contact.html" data-l="en">Contact</a><a href="/ko/contact.html" data-l="ko" hidden>문의</a></li>
+      <li><a href="/en/privacy.html" data-l="en">Privacy Policy</a><a href="/ko/privacy.html" data-l="ko" hidden>개인정보처리방침</a></li>
+      <li><a href="/en/terms.html" data-l="en">Terms</a><a href="/ko/terms.html" data-l="ko" hidden>이용약관·면책</a></li>
+    </ul></div>
+    <div class="footer-col"><h2 data-l="en">Shop</h2><h2 data-l="ko" hidden>판매처</h2><ul>
+      <li><a href="https://choimagic5.gumroad.com/" target="_blank" rel="noopener">Gumroad</a></li>
+      <li><a href="https://x.com/AONF01" target="_blank" rel="noopener">X @AONF01</a></li>
+    </ul></div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p class="footer-channels"><strong>Official channels · 공식 채널</strong> <a href="https://x.com/AONF01" target="_blank" rel="noopener">X @AONF01</a> · <a href="https://choimagic5.gumroad.com/" target="_blank" rel="noopener">Gumroad</a> · <a href="https://www.redbubble.com/people/aonf01/shop" target="_blank" rel="noopener">Redbubble</a> · <a href="https://marpple.shop/kr/aonf01" target="_blank" rel="noopener">AONF Official Goods (KR)</a></p>
+    <p class="disclaimer"><strong>Disclaimer / 면책 안내</strong> AONF Local Tools is an independent product and is not affiliated with Google LLC. Chrome is a trademark of Google LLC. These tools are provided as-is; check filled values and exported files before relying on them. AONF Local Tools는 Google과 무관한 독립 제품이며, 채워진 값과 내보낸 파일은 사용 전에 확인해 주세요.</p>
+    <p class="copyright">© 2026 AONF (AONF 주식회사) · aonf01.github.io/tools</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var doc = document.documentElement;
+  var TITLES = {
+    en: "AONF Local Tools — small Chrome tools that run in your browser",
+    ko: "AONF Local Tools — 브라우저 안에서만 도는 작은 크롬 도구"
+  };
+
+  function pick(lang, save) {
+    lang = lang === "ko" ? "ko" : "en";
+    doc.lang = lang;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-l]"), function (el) {
+      el.hidden = el.getAttribute("data-l") !== lang;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".lang-btn"), function (b) {
+      var on = b.getAttribute("data-set-lang") === lang;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    document.title = TITLES[lang];
+    Array.prototype.forEach.call(document.querySelectorAll("a[data-ko-href]"), function (a) {
+      if (!a.dataset.enHref) a.dataset.enHref = a.getAttribute("href");
+      a.setAttribute("href", lang === "ko" ? a.dataset.koHref : a.dataset.enHref);
+    });
+    if (save) {
+      try { localStorage.setItem("aonf_tools_lang", lang); } catch (e) {}
+      try {
+        var url = new URL(window.location.href);
+        if (lang === "ko") url.searchParams.set("lang", "ko"); else url.searchParams.delete("lang");
+        history.replaceState(null, "", url.pathname + url.search + url.hash);
+      } catch (e) {}
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".lang-btn"), function (b) {
+    b.addEventListener("click", function () { pick(b.getAttribute("data-set-lang"), true); });
+  });
+
+  var initial = "en";
+  try {
+    var q = new URLSearchParams(window.location.search).get("lang");
+    if (q === "ko") initial = "ko";
+    else if (q === "en") initial = "en";
+    else if (localStorage.getItem("aonf_tools_lang") === "ko") initial = "ko";
+  } catch (e) {}
+  pick(initial, false);
+
+  var toggle = document.querySelector(".nav-toggle"), nav = document.getElementById("site-nav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+})();
+</script>
+</body>
+</html>
