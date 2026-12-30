@@ -1,48 +1,124 @@
 <!DOCTYPE html>
+<!-- AONF Local Tools — official home (2026-12-31).
+     Ads-free by policy: this page loads no ad script, no analytics and no third-party fonts.
+     hreflang: this root is its own single-language cluster (en + x-default → /); the PayCalc
+     calculator hubs live at /ko/index.html, /en/index.html and /ja/index.html and point only
+     at each other. Do not add the root to their cluster. -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>PayCalc — Salary, Tax & Finance Calculators</title>
-<meta name="description" content="Free salary, tax and finance calculators in English and Korean. 연봉 실수령액, 3.3% 프리랜서 세금, 예·적금 이자, 대출 상환까지 2026년 기준으로 계산합니다." />
+<title>AONF Local Tools — Official home · No account. No server. No subscription.</title>
+<meta name="description" content="AONF Local Tools official home: five 100% local browser extensions — SnipFill, TableSnap, BlurSafe, LocalPDF and LocalPrint. $9 each, 4-Pack $24. No account, no server, no subscription. No ads. No tracking. Pay once, keep the file." />
 <link rel="canonical" href="https://aonf01.github.io/" />
 <link rel="alternate" hreflang="en" href="https://aonf01.github.io/" />
-<link rel="alternate" hreflang="ko" href="https://aonf01.github.io/ko/index.html" />
-<link rel="alternate" hreflang="ja" href="https://aonf01.github.io/ja/index.html" />
 <link rel="alternate" hreflang="x-default" href="https://aonf01.github.io/" />
 <meta name="google-adsense-account" content="ca-pub-1311619608444698" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0f766e" />
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="PayCalc" />
-<meta property="og:title" content="PayCalc — Salary, Tax & Finance Calculators" />
-<meta property="og:description" content="Free salary, tax and finance calculators in English and Korean. 연봉 실수령액, 3.3% 프리랜서 세금, 예·적금 이자, 대출 상환까지 2026년 기준으로 계산합니다." />
+<meta property="og:site_name" content="AONF Local Tools" />
+<meta property="og:title" content="AONF Local Tools — No account. No server. No subscription. Pay once, keep the file." />
+<meta property="og:description" content="Five 100% local browser extensions for Chrome, Edge &amp; Firefox: SnipFill, TableSnap, BlurSafe, LocalPDF and LocalPrint. $9 each, 4-Pack $24. No ads. No tracking." />
 <meta property="og:url" content="https://aonf01.github.io/" />
 <meta property="og:locale" content="en_US" />
-<meta property="og:image" content="https://aonf01.github.io/assets/og/og-en.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="PayCalc — free salary, tax and loan calculators (2026)" />
+<meta property="og:image" content="https://aonf01.github.io/tools/img/bundle4-cover.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="AONF Local Tools — 4-Pack Bundle: SnipFill, TableSnap, BlurSafe and LocalPDF, $24 one-time" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://aonf01.github.io/assets/og/og-en.png" />
-<meta name="twitter:image:alt" content="PayCalc — free salary, tax and loan calculators (2026)" />
+<meta name="twitter:image" content="https://aonf01.github.io/tools/img/bundle4-cover.png" />
+<meta name="twitter:image:alt" content="AONF Local Tools — 4-Pack Bundle, $24 one-time" />
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="/assets/css/style.css" />
-<script src="/assets/js/app.js" defer></script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1311619608444698" crossorigin="anonymous"></script>
+<style>
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 36px; align-items: center; }
+.hero-slogan { display: block; margin: 0 0 12px; padding: 12px 18px; max-width: 46ch; background: linear-gradient(135deg, #0f766e 0%, #0b5d56 100%); color: #fff; border-radius: 14px; font-size: clamp(1.08rem, .95rem + .8vw, 1.5rem); font-weight: 800; letter-spacing: -.01em; line-height: 1.38; word-break: keep-all; box-shadow: 0 14px 30px -18px rgba(11, 93, 86, .85); }
+.hero-slogan strong { color: #fde68a; font-weight: 800; }
+.hero-claim { display: inline-block; margin: 0 0 16px; padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--brand); background: #fff; color: var(--brand-dark); font-weight: 800; font-size: .98rem; letter-spacing: .01em; }
+.hero-claim::before { content: "●"; color: var(--brand); margin-right: 7px; font-size: .7em; vertical-align: 2px; }
+.hero .small-note { font-size: .86rem; color: var(--muted-2); margin: 14px 0 0; max-width: 62ch; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.btn--outline { background: #fff; border: 1.5px solid var(--brand); color: var(--brand-dark); }
+.btn--outline:hover { background: var(--brand-soft); color: var(--brand-dark); }
+.btn--sm { font-size: .86rem; padding: 8px 14px; }
+
+.price-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow-lg); }
+.price-card .pc-head { font-size: .76rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+.price-row { display: flex; align-items: center; gap: 13px; padding: 11px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
+.price-row:hover { text-decoration: none; }
+.price-row:hover .pr-name { color: var(--brand-dark); }
+.price-row img { width: 42px; height: 42px; border-radius: 11px; flex: 0 0 auto; }
+.price-row .pr-name { display: block; font-weight: 750; font-size: 1rem; line-height: 1.25; }
+.price-row .pr-sub { display: block; font-size: .8rem; color: var(--muted); font-weight: 500; }
+.price-row .pr-cost { margin-left: auto; font-weight: 800; font-size: 1.14rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.price-card .pc-note { margin: 12px 0 0; font-size: .82rem; color: var(--muted-2); }
+.price-card .btn { display: block; text-align: center; margin-top: 14px; }
+
+.tool-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 1000px) { .tool-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 660px) { .tool-cards { grid-template-columns: 1fr; } }
+.tool-card { display: flex; flex-direction: column; }
+.tool-card .tc-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.tool-card .tc-head img { width: 44px; height: 44px; border-radius: 11px; flex: 0 0 auto; }
+.tool-card .kicker { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); margin: 0 0 2px; }
+.tool-card h3 { margin: 0; font-size: 1.16rem; }
+.tool-card p { color: var(--ink-soft); font-size: .93rem; margin-bottom: .7em; }
+.tool-card .tier-line { font-size: .82rem; color: var(--ink-soft); background: var(--surface-2); border: 1px solid var(--line); border-radius: 11px; padding: 9px 12px; margin: auto 0 0; }
+.tool-card .tier-line b { color: var(--brand-dark); }
+.store-line { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+.store-btn { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; font-weight: 700; padding: 7px 12px; border: 1.5px solid var(--brand); border-radius: 999px; background: var(--brand-soft); color: var(--brand-dark); text-decoration: none; line-height: 1.25; }
+.store-btn:hover { background: var(--brand); color: #fff; text-decoration: none; }
+.store-status { font-size: .78rem; color: var(--muted-2); margin: 8px 0 0 !important; }
+.tc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; }
+.tc-actions .text-link { font-size: .86rem; font-weight: 700; }
+.tool-card--bundle { border-left: 4px solid var(--brand); }
+.bundle-line { margin: 16px 0 0; font-size: .92rem; color: var(--muted); }
+.bundle-line a { font-weight: 700; }
+
+.calc-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 860px) { .calc-cards { grid-template-columns: 1fr; } }
+.calc-card .lang-code { font-size: .76rem; font-weight: 800; letter-spacing: .14em; color: var(--brand); text-transform: uppercase; }
+.calc-card h3 { margin: 6px 0 6px; font-size: 1.15rem; }
+.calc-card p { color: var(--muted); font-size: .92rem; margin-bottom: 10px; }
+.calc-card ul { margin: 0; padding-left: 1.1em; font-size: .93rem; }
+.calc-card li { margin-bottom: .4em; }
+.calc-lead { color: var(--muted); max-width: 68ch; margin-bottom: 18px; }
+.calc-note { margin-top: 14px; font-size: .82rem; color: var(--muted-2); max-width: 70ch; }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "AONF Local Tools",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "item": {"@type": "SoftwareApplication", "name": "AONF SnipFill", "applicationCategory": "BrowserApplication", "operatingSystem": "Chrome, Edge, Firefox", "url": "https://aonf01.github.io/tools/#snipfill", "offers": {"@type": "Offer", "price": "9", "priceCurrency": "USD"}}},
+    {"@type": "ListItem", "position": 2, "item": {"@type": "SoftwareApplication", "name": "AONF TableSnap", "applicationCategory": "BrowserApplication", "operatingSystem": "Chrome, Edge, Firefox", "url": "https://aonf01.github.io/tools/#tablesnap", "offers": {"@type": "Offer", "price": "9", "priceCurrency": "USD"}}},
+    {"@type": "ListItem", "position": 3, "item": {"@type": "SoftwareApplication", "name": "AONF BlurSafe", "applicationCategory": "BrowserApplication", "operatingSystem": "Chrome, Edge, Firefox", "url": "https://aonf01.github.io/tools/#blursafe", "offers": {"@type": "Offer", "price": "9", "priceCurrency": "USD"}}},
+    {"@type": "ListItem", "position": 4, "item": {"@type": "SoftwareApplication", "name": "AONF LocalPDF", "applicationCategory": "BrowserApplication", "operatingSystem": "Chrome, Edge, Firefox", "url": "https://aonf01.github.io/tools/#localpdf", "offers": {"@type": "Offer", "price": "9", "priceCurrency": "USD"}}},
+    {"@type": "ListItem", "position": 5, "item": {"@type": "SoftwareApplication", "name": "AONF LocalPrint", "applicationCategory": "BrowserApplication", "operatingSystem": "Chrome, Edge, Firefox", "url": "https://aonf01.github.io/tools/#localprint", "offers": {"@type": "Offer", "price": "9", "priceCurrency": "USD"}}}
+  ]
+}
+</script>
 </head>
-<body class="page-root">
+<body class="page-root page-root-home">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/index.html" aria-label="PayCalc home">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" role="img"><rect x="2" y="3" width="28" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 10h6a3.2 3.2 0 0 1 0 6.4H9zm0 6.4h7.5a3.2 3.2 0 0 1 0 6.4H9z" fill="currentColor"/><circle cx="23" cy="10" r="1.7" fill="currentColor"/></svg></span>
-      <span class="brand-text"><strong>PayCalc</strong><small>Salary, tax &amp; finance calculators</small></span>
+    <a class="brand" href="/" aria-label="AONF Local Tools — official home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28" role="img"><rect x="2" y="2" width="28" height="28" rx="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M17.6 6.5 10 17.4h5.2l-1 8.1 7.8-11h-5.3z" fill="currentColor"/></svg></span>
+      <span class="brand-text"><strong>AONF Local Tools</strong><small>Chrome · Edge · Firefox</small></span>
     </a>
-    <div class="header-actions" style="margin-left:auto">
-      <a class="lang-switch" href="/ja/index.html" title="日本語で表示" hreflang="ja">日本語</a>
-      <a class="lang-switch" href="/ko/index.html" hreflang="ko">한국어</a>
-      <a class="lang-switch" href="/en/index.html" hreflang="en">English</a>
+    <nav class="site-nav" id="site-nav" aria-label="Menu">
+      <a href="#tools">Tools</a>
+      <a href="#local">How local</a>
+      <a href="#calculators">Free calculators</a>
+      <a href="/tools/">Demos · FAQ ↗</a>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="/tools/?lang=ko" title="한국어로 보기">한국어</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
   </div>
 </header>
@@ -50,121 +126,309 @@
 <main id="main">
   <section class="hero hero--home">
     <div class="wrap">
-      <span class="eyebrow">PayCalc · 2026</span>
-      <h1>Free calculators for pay, tax and borrowing</h1>
-      <p class="lead">Four working calculators in each language, with the formula, the 2026 parameters and a worked example written out on the page. Nothing you type leaves your browser.</p>
-      <p class="lead" style="margin-top:-4px">手取り・複利・フリーランスの税金・住宅ローンを、令和8年度の料率と令和8年分の税制で計算します。計算式もページに公開しています。</p>
-      <p class="lead" style="margin-top:-4px">연봉 실수령액부터 프리랜서 3.3%, 예·적금 이자, 대출 상환까지 — 계산 과정을 페이지에 그대로 적어 둔 무료 계산기입니다. 회원가입도, 입력값 전송도 없습니다.</p>
-      <div class="hero-meta">
-        <span>No sign-up</span>
-        <span>회원가입 없음</span>
-        <span>2026 US federal rates · 2026년 4대보험 요율 · 令和8年度の社会保険料率</span>
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">AONF Local Tools · Official home</span>
+          <p class="hero-slogan">No account. No server. No subscription.<br /><strong>Pay once, keep the file.</strong></p>
+          <p class="hero-claim">No ads. No tracking.</p>
+          <h1>Five local browser tools that never send your data anywhere</h1>
+          <p class="lead">SnipFill fills web forms in one click. TableSnap turns web tables into clean Excel or CSV files. BlurSafe hides sensitive info before you take a screenshot. LocalPDF merges, splits and shrinks PDFs. LocalPrint strips ads and clutter, then saves a clean vector PDF with your browser's own Print → Save as PDF. No account, no server, no subscription — pay once and keep them.</p>
+          <div class="hero-meta">
+            <span>Chrome · Edge · Firefox</span>
+            <span>100% local</span>
+            <span>Zero server</span>
+            <span>Zero subscription</span>
+            <span>$9 each · 4-Pack $24</span>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="#tools">See the five tools ↓</a>
+            <a class="btn btn--outline" href="/tools/">Demos, honest limits &amp; FAQ →</a>
+          </div>
+          <p class="small-note">This home page loads no ad scripts, no analytics, no cookies and no third-party fonts. The free calculator &amp; guide pages in 한국어 / English / 日本語 (linked at the bottom) are separate content and may show Google AdSense ads.</p>
+        </div>
+
+        <aside class="price-card" aria-label="Prices">
+          <p class="pc-head">Prices · USD · one-time</p>
+          <a class="price-row" href="https://choimagic5.gumroad.com/l/aonf-snipfill" target="_blank" rel="noopener">
+            <img src="/tools/img/snipfill-icon.png" alt="" width="42" height="42" />
+            <span><span class="pr-name">AONF SnipFill</span><span class="pr-sub">Form filler &amp; text snippets</span></span>
+            <span class="pr-cost">$9</span>
+          </a>
+          <a class="price-row" href="https://choimagic5.gumroad.com/l/aonf-tablesnap" target="_blank" rel="noopener">
+            <img src="/tools/img/tablesnap-icon.png" alt="" width="42" height="42" />
+            <span><span class="pr-name">AONF TableSnap</span><span class="pr-sub">Web table → Excel &amp; CSV</span></span>
+            <span class="pr-cost">$9</span>
+          </a>
+          <a class="price-row" href="https://choimagic5.gumroad.com/l/aonf-blursafe" target="_blank" rel="noopener">
+            <img src="/tools/img/blursafe-icon.png" alt="" width="42" height="42" />
+            <span><span class="pr-name">AONF BlurSafe</span><span class="pr-sub">Hide sensitive info · clean PNG capture</span></span>
+            <span class="pr-cost">$9</span>
+          </a>
+          <a class="price-row" href="https://choimagic5.gumroad.com/l/aonf-localpdf" target="_blank" rel="noopener">
+            <img src="/tools/img/localpdf-icon.png" alt="" width="42" height="42" />
+            <span><span class="pr-name">AONF LocalPDF</span><span class="pr-sub">Merge · split · compress PDFs</span></span>
+            <span class="pr-cost">$9</span>
+          </a>
+          <a class="price-row" href="https://choimagic5.gumroad.com/l/aonf-localprint" target="_blank" rel="noopener">
+            <img src="/tools/img/localprint-icon.png" alt="" width="42" height="42" />
+            <span><span class="pr-name">AONF LocalPrint</span><span class="pr-sub">Clean page → vector PDF</span></span>
+            <span class="pr-cost">$9</span>
+          </a>
+          <a class="price-row" href="https://choimagic5.gumroad.com/l/aonf-4pack-bundle" target="_blank" rel="noopener">
+            <img src="/tools/img/bundle4-icon.png" alt="" width="42" height="42" />
+            <span><span class="pr-name">4-Pack Bundle</span><span class="pr-sub">All four Pro licenses · save $12 (33% off)</span></span>
+            <span class="pr-cost">$24</span>
+          </a>
+          <a class="price-row" href="https://choimagic5.gumroad.com/l/aonf-2pack-bundle" target="_blank" rel="noopener" style="border-bottom:0">
+            <img src="/tools/img/bundle2-icon.png" alt="" width="42" height="42" />
+            <span><span class="pr-name">2-Pack Bundle</span><span class="pr-sub">SnipFill Pro + TableSnap Pro · save $3</span></span>
+            <span class="pr-cost">$15</span>
+          </a>
+          <p class="pc-note">Checkout and license keys are handled by Gumroad. Each tool also has a free tier.</p>
+          <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-4pack-bundle" target="_blank" rel="noopener">Get the 4-Pack — $24</a>
+        </aside>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="tools">
     <div class="wrap">
       <div class="section-head">
-        <h2>Choose a language · 언어 선택</h2>
+        <h2>The five tools</h2>
+        <a href="/tools/">Full details, demos &amp; FAQ →</a>
       </div>
-      <div class="lang-cards">
-        <a class="lang-card" href="/en/index.html" hreflang="en">
-          <span class="go" aria-hidden="true">→</span>
-          <span class="lang-code">English</span>
-          <h2>Salary, tax &amp; finance calculators</h2>
-          <p>US and global calculations with 2026 federal rates and full formulas.</p>
-          <ul>
-            <li>Salary &amp; hourly-to-annual + take-home pay</li>
-            <li>Compound interest &amp; retirement projection</li>
-            <li>Freelance / 1099 tax &amp; rate builder</li>
-            <li>Loan &amp; mortgage payment, amortization</li>
-          </ul>
-        </a>
-        <a class="lang-card" href="/ko/index.html" hreflang="ko">
-          <span class="go" aria-hidden="true">→</span>
+      <div class="tool-cards">
+
+        <article class="card tool-card" id="snipfill">
+          <div class="tc-head">
+            <img src="/tools/img/snipfill-icon.png" alt="" width="44" height="44" />
+            <div><p class="kicker">01 · Form filler &amp; text snippets</p><h3>AONF SnipFill</h3></div>
+          </div>
+          <p>Stop retyping your name, email, phone and address into the same forms. Save a profile, press <strong>Fill this page</strong> (or <code>Alt+Shift+F</code>), and let short codes like <code>;addr</code> or <code>;mail</code> expand as you type.</p>
+          <p class="tier-line"><b>Free</b> — 2 profiles + unlimited snippets &nbsp;·&nbsp; <b>Pro $9</b> — unlimited profiles + site auto-run rules</p>
+          <div class="store-line">
+            <a class="store-btn" href="https://microsoftedge.microsoft.com/addons/detail/lfmclaghjlekhkhimemacoelillldpag" target="_blank" rel="noopener">Install free · Microsoft Edge Add-ons ↗</a>
+          </div>
+          <p class="store-status">Chrome Web Store: in review · Firefox Add-ons: in review · Manual ZIP install works now.</p>
+          <div class="tc-actions">
+            <a class="btn btn--sm" href="https://choimagic5.gumroad.com/l/aonf-snipfill" target="_blank" rel="noopener">Get Pro — $9</a>
+            <a class="text-link" href="/tools/#snipfill">Demo &amp; details →</a>
+          </div>
+        </article>
+
+        <article class="card tool-card" id="tablesnap">
+          <div class="tc-head">
+            <img src="/tools/img/tablesnap-icon.png" alt="" width="44" height="44" />
+            <div><p class="kicker">02 · Web table → Excel &amp; CSV</p><h3>AONF TableSnap</h3></div>
+          </div>
+          <p>Turn any web table into a clean <code>.xlsx</code> or <code>.csv</code>. Open TableSnap on the page, pick a table and export a real spreadsheet — generated inside your browser, with merged cells expanded and numbers, dates and phone numbers kept intact.</p>
+          <p class="tier-line"><b>Free</b> — one table at a time, unlimited rows &nbsp;·&nbsp; <b>Pro $9</b> — multi-table workbook + saved presets</p>
+          <div class="store-line">
+            <a class="store-btn" href="https://chromewebstore.google.com/detail/kpkknlladligcnpcpbkimjdjnkhmhgek" target="_blank" rel="noopener">Install free · Chrome Web Store ↗</a>
+            <a class="store-btn" href="https://microsoftedge.microsoft.com/addons/detail/kalggmgamiebihnlpmfnfeoooifdfmap" target="_blank" rel="noopener">Install free · Microsoft Edge Add-ons ↗</a>
+          </div>
+          <p class="store-status">Firefox Add-ons: in review.</p>
+          <div class="tc-actions">
+            <a class="btn btn--sm" href="https://choimagic5.gumroad.com/l/aonf-tablesnap" target="_blank" rel="noopener">Get Pro — $9</a>
+            <a class="text-link" href="/tools/#tablesnap">Demo &amp; details →</a>
+          </div>
+        </article>
+
+        <article class="card tool-card" id="blursafe">
+          <div class="tc-head">
+            <img src="/tools/img/blursafe-icon.png" alt="" width="44" height="44" />
+            <div><p class="kicker">03 · Hide sensitive info · clean PNG capture</p><h3>AONF BlurSafe</h3></div>
+          </div>
+          <p>Hide emails, cards and API keys, then capture a clean PNG. Click an element to blur, mosaic or black it out — or let BlurSafe auto-detect emails, phone numbers, API keys, card numbers, IP addresses and amounts. Always review a capture before sharing.</p>
+          <p class="tier-line"><b>Free</b> — click-to-hide, 3 styles, email + phone detection, PNG capture &nbsp;·&nbsp; <b>Pro $9</b> — API key / card / IP / money detection, custom keywords</p>
+          <p class="store-status">Store listings: Microsoft Edge Add-ons and Firefox Add-ons are in review; the Chrome Web Store listing is a draft (not public yet). Manual ZIP install works now.</p>
+          <div class="tc-actions">
+            <a class="btn btn--sm" href="https://choimagic5.gumroad.com/l/aonf-blursafe" target="_blank" rel="noopener">Get Pro — $9</a>
+            <a class="text-link" href="/tools/#blursafe">Demo &amp; details →</a>
+          </div>
+        </article>
+
+        <article class="card tool-card" id="localpdf">
+          <div class="tc-head">
+            <img src="/tools/img/localpdf-icon.png" alt="" width="44" height="44" />
+            <div><p class="kicker">04 · PDF merge · split · compress — offline</p><h3>AONF LocalPDF</h3></div>
+          </div>
+          <p>Merge, split and shrink PDFs without uploading them. Compress to a target size, combine PDFs, turn images into a PDF or extract pages — fully offline, with pdf.js and pdf-lib bundled inside the extension.</p>
+          <p class="tier-line"><b>Free</b> — merge, images → PDF, split unlimited; compress one PDF to preset targets &nbsp;·&nbsp; <b>Pro $9</b> — batch (10 files), custom KB target, CONFIDENTIAL watermark</p>
+          <div class="store-line">
+            <a class="store-btn" href="https://microsoftedge.microsoft.com/addons/detail/eofmfldegjmnlhmjmimlnmedmnicncdd" target="_blank" rel="noopener">Install free · Microsoft Edge Add-ons ↗</a>
+          </div>
+          <p class="store-status">Chrome Web Store: draft (not public yet) · Firefox Add-ons: in review.</p>
+          <div class="tc-actions">
+            <a class="btn btn--sm" href="https://choimagic5.gumroad.com/l/aonf-localpdf" target="_blank" rel="noopener">Get Pro — $9</a>
+            <a class="text-link" href="/tools/#localpdf">Demo &amp; details →</a>
+          </div>
+        </article>
+
+        <article class="card tool-card" id="localprint">
+          <div class="tc-head">
+            <img src="/tools/img/localprint-icon.png" alt="" width="44" height="44" />
+            <div><p class="kicker">05 · Clean page → vector PDF</p><h3>AONF LocalPrint</h3></div>
+          </div>
+          <p>Strip ads, cookie banners, fixed headers, sidebars, newsletter boxes and popups with one click, then save a clean vector PDF through your browser's own Print → Save as PDF — text stays selectable and searchable.</p>
+          <p class="tier-line"><b>Free</b> — clean page, picker + undo + restore, typography, Print → Save as PDF (no watermark) &nbsp;·&nbsp; <b>Pro $9</b> — clean HTML &amp; Markdown download, per-site presets, custom print header &amp; footer</p>
+          <div class="store-line">
+            <a class="store-btn" href="https://microsoftedge.microsoft.com/addons/detail/kgfhfjkjnmjmmopkleokcgmnbiopdfpo" target="_blank" rel="noopener">Install free · Microsoft Edge Add-ons ↗</a>
+          </div>
+          <p class="store-status">Chrome Web Store: draft (not public yet) · Firefox Add-ons: in review · Manual ZIP install works now.</p>
+          <div class="tc-actions">
+            <a class="btn btn--sm" href="https://choimagic5.gumroad.com/l/aonf-localprint" target="_blank" rel="noopener">Get Pro — $9</a>
+            <a class="text-link" href="/tools/#localprint">Demo &amp; details →</a>
+          </div>
+        </article>
+
+        <article class="card tool-card tool-card--bundle" id="bundle4">
+          <div class="tc-head">
+            <img src="/tools/img/bundle4-icon.png" alt="" width="44" height="44" />
+            <div><p class="kicker">4-Pack Bundle</p><h3>All four Pro tools — $24</h3></div>
+          </div>
+          <p>One purchase, four Pro licenses: SnipFill, TableSnap, BlurSafe and LocalPDF. Every tool still works on its own free tier, and v1.x updates are included for all four.</p>
+          <p class="tier-line"><b>$24 one-time</b> — save $12 compared with buying all four separately ($9 × 4 = $36), 33% off.</p>
+          <div class="tc-actions">
+            <a class="btn btn--sm" href="https://choimagic5.gumroad.com/l/aonf-4pack-bundle" target="_blank" rel="noopener">Get the 4-Pack — $24</a>
+            <a class="text-link" href="/tools/#bundle4">Details →</a>
+          </div>
+        </article>
+
+      </div>
+      <p class="bundle-line">Only need two? <a href="https://choimagic5.gumroad.com/l/aonf-2pack-bundle" target="_blank" rel="noopener">SnipFill + TableSnap 2-Pack — $15</a> (save $3).</p>
+    </div>
+  </section>
+
+  <section class="section" id="local" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What “local” means here</h2>
+      </div>
+      <div class="grid grid-4">
+        <div class="card">
+          <h3>Zero server</h3>
+          <p>There is no backend that receives your profiles, tables, screenshots, PDFs or cleaned pages. All five extensions work with no network at all. The only request they can make is the Gumroad license check when you activate Pro (LocalPrint's Free mode makes no network requests at all).</p>
+        </div>
+        <div class="card">
+          <h3>Zero account</h3>
+          <p>No sign-up, no login and no email capture inside the tools. You install the extension and use it.</p>
+        </div>
+        <div class="card">
+          <h3>Zero subscription</h3>
+          <p>Pro is a single payment per tool ($9), $15 for the SnipFill + TableSnap 2-Pack, or $24 for the 4-Pack. No renewals, no automatic charges; v1.x updates are included.</p>
+        </div>
+        <div class="card">
+          <h3>No ads. No tracking.</h3>
+          <p>No analytics, no ads and no remote code inside any extension — and this home page loads no ad scripts, no analytics and no cookies. The only host permission is <code>api.gumroad.com</code>, for the license check.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="calculators" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Free calculators &amp; guides — 한국어 · English · 日本語</h2>
+      </div>
+      <p class="calc-lead">Separate from the tools above: free salary, tax and finance calculators and plain-language guides, kept current for 2026. No sign-up, nothing to install, and your numbers never leave your browser.</p>
+      <div class="calc-cards">
+        <div class="card calc-card">
           <span class="lang-code">한국어</span>
-          <h2>연봉·세금·금융 계산기</h2>
+          <h3>연봉·세금·금융 계산기</h3>
           <p>2026년 4대보험 요율과 국세청 세율표를 반영한 한국형 계산기.</p>
           <ul>
-            <li>2026 연봉·월급 실수령액 (4대보험·근로소득세)</li>
-            <li>프리랜서 3.3%·종합소득세 환급/추납</li>
-            <li>예금·적금 이자 (단리·복리·15.4% 세금)</li>
-            <li>대출 원리금균등·원금균등·만기일시</li>
+            <li><a href="/ko/salary-calculator.html">연봉 실수령액 계산기</a></li>
+            <li><a href="/ko/freelance-tax-calculator.html">프리랜서 3.3%·종합소득세</a></li>
+            <li><a href="/ko/interest-calculator.html">예·적금 이자 계산기</a></li>
+            <li><a href="/ko/loan-calculator.html">대출 상환 계산기</a></li>
+            <li><a href="/ko/guides.html">가이드 전체 보기 →</a></li>
           </ul>
-        </a>
-        <a class="lang-card" href="/ja/index.html" hreflang="ja">
-          <span class="go" aria-hidden="true">→</span>
+        </div>
+        <div class="card calc-card">
+          <span class="lang-code">English</span>
+          <h3>Salary, tax &amp; finance calculators</h3>
+          <p>US and global calculations with 2026 federal rates and full formulas.</p>
+          <ul>
+            <li><a href="/en/salary-calculator.html">Salary &amp; take-home pay calculator</a></li>
+            <li><a href="/en/compound-interest-calculator.html">Compound interest &amp; retirement</a></li>
+            <li><a href="/en/freelance-tax-calculator.html">Freelance / 1099 tax &amp; rate</a></li>
+            <li><a href="/en/loan-calculator.html">Loan &amp; mortgage payment</a></li>
+            <li><a href="/en/guides.html">All guides →</a></li>
+          </ul>
+        </div>
+        <div class="card calc-card">
           <span class="lang-code">日本語</span>
-          <h2>給与・税金・お金の計算機</h2>
+          <h3>給与・税金・お金の計算機</h3>
           <p>令和8年度の社会保険料率と令和8年分の税制に対応した日本向けの計算機。</p>
           <ul>
-            <li>手取り計算（健康保険・厚生年金・所得税・住民税）</li>
-            <li>複利・積立の将来額と20年後の実質価値</li>
-            <li>フリーランスの事業所得・青色申告・国民年金</li>
-            <li>住宅ローンの元利均等・元金均等</li>
+            <li><a href="/ja/salary-calculator.html">手取り計算機</a></li>
+            <li><a href="/ja/compound-interest-calculator.html">複利・積立の将来額</a></li>
+            <li><a href="/ja/freelance-tax-calculator.html">フリーランスの事業所得・青色申告</a></li>
+            <li><a href="/ja/loan-calculator.html">住宅ローンの返済</a></li>
+            <li><a href="/ja/guides.html">ガイド一覧 →</a></li>
           </ul>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0" id="local-tools">
-    <div class="wrap">
-      <aside class="product-promo" aria-label="AONF Local Tools — 5 local browser extensions for Chrome, Edge &amp; Firefox">
-        <div class="product-promo__body">
-          <span class="product-promo__eyebrow">AONF Local Tools · Chrome · Edge · Firefox</span>
-          <h2>AONF Local Tools — 5 local browser tools for Chrome, Edge &amp; Firefox (100% local, zero subscriptions, $9 each · 4-Pack $24)</h2>
-          <p>SnipFill fills web forms in one click · TableSnap turns any web table into a clean .xlsx or .csv · BlurSafe hides emails, cards and API keys before a screenshot · LocalPDF merges, splits and compresses PDFs without uploading · LocalPrint strips ads, cookie banners and clutter, then saves a clean vector PDF with the browser's own Print → Save as PDF. One-time payment — pay once and keep them.</p>
-          <p class="product-promo__fine">Runs in your browser; no account, no server. Checkout and license keys are handled by Gumroad. Store listings are rolling out: TableSnap is live on the Chrome Web Store and Microsoft Edge Add-ons; SnipFill and LocalPDF are live on Microsoft Edge Add-ons. Manual ZIP install always works. · <a href="/tools/?lang=ko">한국어 설명 보기</a></p>
-        </div>
-        <div class="product-promo__action">
-          <div class="product-promo__offer">
-            <span class="product-promo__price">$9 each · 4-Pack $24 (save $12)</span>
-            <a class="btn" href="/tools/">See AONF Local Tools &amp; demos →</a>
-          </div>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0">
-    <div class="wrap">
-      <div class="grid grid-3">
-        <div class="card">
-          <h3>Formulas, not black boxes</h3>
-          <p>Every result can be reproduced by hand: the bracket table, the contribution rates, the rounding order. 계산 근거는 페이지마다 표로 공개합니다.</p>
-        </div>
-        <div class="card">
-          <h3>Estimates, clearly labelled</h3>
-          <p>These tools are for planning, not tax filing or financial advice. 계산 결과는 참고용이며 세무·금융 자문이 아닙니다.</p>
-        </div>
-        <div class="card">
-          <h3>Private by construction</h3>
-          <p>No accounts, no analytics, no server receiving your inputs. 입력한 금액은 기기 밖으로 나가지 않습니다.</p>
         </div>
       </div>
+      <p class="calc-note">The calculator and guide pages in /ko/, /en/ and /ja/ may show Google AdSense ads (see the <a href="/en/privacy.html">Privacy Policy</a>). This AONF Local Tools home page and <a href="/tools/">/tools/</a> never do.</p>
     </div>
   </section>
 </main>
 
-
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <a class="brand brand--footer" href="/index.html"><strong>PayCalc</strong></a>
-      <p class="footer-note">Salary, tax &amp; finance calculators · 연봉·세금·금융 계산기 · 給与・税金・お金の計算機</p>
-      <p class="footer-lang"><a href="/en/index.html" hreflang="en">English</a> · <a href="/ko/index.html" hreflang="ko">한국어</a> · <a href="/ja/index.html" hreflang="ja">日本語</a></p>
+      <a class="brand brand--footer" href="/"><strong>AONF Local Tools</strong></a>
+      <p class="footer-note">Local browser tools for Chrome, Edge &amp; Firefox · aonf01.github.io</p>
+      <p class="footer-lang">Free calculators: <a href="/ko/index.html">한국어</a> · <a href="/en/index.html">English</a> · <a href="/ja/index.html">日本語</a></p>
     </div>
-    <div class="footer-col"><h2>Site</h2><ul><li><a href="/en/about.html">About</a></li><li><a href="/en/contact.html">Contact</a></li><li><a href="/en/privacy.html">Privacy Policy</a></li><li><a href="/en/terms.html">Terms</a></li></ul></div>
-<div class="footer-col"><h2>사이트</h2><ul><li><a href="/ko/about.html">소개</a></li><li><a href="/ko/contact.html">문의</a></li><li><a href="/ko/privacy.html">개인정보처리방침</a></li><li><a href="/ko/terms.html">이용약관·면책</a></li></ul></div>
+    <div class="footer-col"><h2>Tools</h2><ul>
+      <li><a href="/tools/#snipfill">AONF SnipFill — $9</a></li>
+      <li><a href="/tools/#tablesnap">AONF TableSnap — $9</a></li>
+      <li><a href="/tools/#blursafe">AONF BlurSafe — $9</a></li>
+      <li><a href="/tools/#localpdf">AONF LocalPDF — $9</a></li>
+      <li><a href="/tools/#localprint">AONF LocalPrint — $9</a></li>
+      <li><a href="/tools/#bundle4">4-Pack Bundle — $24</a></li>
+      <li><a href="/tools/#bundle">2-Pack Bundle — $15</a></li>
+      <li><a href="/tools/">Demos, limits &amp; FAQ</a></li>
+    </ul></div>
+    <div class="footer-col"><h2>Site</h2><ul>
+      <li><a href="/en/about.html">About</a></li>
+      <li><a href="/en/contact.html">Contact</a></li>
+      <li><a href="/en/privacy.html">Privacy Policy</a></li>
+      <li><a href="/en/terms.html">Terms</a></li>
+    </ul></div>
+    <div class="footer-col"><h2>Shop</h2><ul>
+      <li><a href="https://choimagic5.gumroad.com/" target="_blank" rel="noopener">Gumroad</a></li>
+      <li><a href="https://x.com/AONF01" target="_blank" rel="noopener">X @AONF01</a></li>
+      <li><a href="https://www.redbubble.com/people/aonf01/shop" target="_blank" rel="noopener">Redbubble</a></li>
+      <li><a href="https://marpple.shop/kr/aonf01" target="_blank" rel="noopener">AONF Official Goods (KR)</a></li>
+    </ul></div>
   </div>
   <div class="wrap footer-bottom">
-    <p class="footer-channels"><strong>Official channels · 공식 채널</strong> <a href="https://x.com/AONF01" target="_blank" rel="noopener">X @AONF01</a> · <a href="https://choimagic5.gumroad.com/" target="_blank" rel="noopener">Gumroad</a> · <a href="/tools/">AONF Local Tools</a> · <a href="https://www.redbubble.com/people/aonf01/shop" target="_blank" rel="noopener">Redbubble</a> · <a href="https://marpple.shop/kr/aonf01" target="_blank" rel="noopener">AONF Official Goods (KR)</a></p>
-    <p class="disclaimer"><strong>Disclaimer / 면책 안내</strong> PayCalc provides free estimates for planning and education, not tax, legal, investment, or financial advice. 계산 결과는 참고용 추정치이며 세무·법률·투자 자문이 아닙니다.</p>
-    <p class="copyright">© 2026 PayCalc (페이캘크). All rights reserved.</p>
+    <p class="footer-channels"><strong>Official channels · 공식 채널</strong> <a href="https://x.com/AONF01" target="_blank" rel="noopener">X @AONF01</a> · <a href="https://choimagic5.gumroad.com/" target="_blank" rel="noopener">Gumroad</a> · <a href="https://www.redbubble.com/people/aonf01/shop" target="_blank" rel="noopener">Redbubble</a> · <a href="https://marpple.shop/kr/aonf01" target="_blank" rel="noopener">AONF Official Goods (KR)</a></p>
+    <p class="disclaimer"><strong>Disclaimer / 면책 안내</strong> AONF Local Tools is an independent product and is not affiliated with Google LLC, Microsoft Corporation or the Mozilla Foundation. Chrome is a trademark of Google LLC; Microsoft Edge is a trademark of Microsoft Corporation; Firefox is a trademark of the Mozilla Foundation. These tools are provided as-is; check filled values and exported files before relying on them. AI Disclosure: built with an AI assistant. · AONF Local Tools는 Google·Microsoft·Mozilla와 무관한 독립 제품이며, 채워진 값과 내보낸 파일은 사용 전에 확인해 주세요. AI 활용 고지: AI 비서와 함께 제작했습니다.</p>
+    <p class="copyright">© 2026 AONF (AONF 주식회사) · aonf01.github.io</p>
   </div>
 </footer>
 
+<script>
+(function () {
+  "use strict";
+  var toggle = document.querySelector(".nav-toggle"), nav = document.getElementById("site-nav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    Array.prototype.forEach.call(nav.querySelectorAll("a"), function (a) {
+      a.addEventListener("click", function () {
+        nav.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+})();
+</script>
 </body>
 </html>

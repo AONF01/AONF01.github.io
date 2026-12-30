@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AONF Local Tools landing page — live 2026-12-29, updated 2026-12-30: 5 tools (SnipFill, TableSnap, BlurSafe, LocalPDF, LocalPrint) for Chrome · Edge · Firefox; verified store links only (TableSnap Chrome+Edge; SnipFill, LocalPDF, LocalPrint Edge). Gumroad links: 5 single tools ($9), 4-Pack ($24), 2-Pack ($15). -->
+<!-- AONF Local Tools landing page — live 2026-12-29, updated 2026-12-31: ads-free by policy (no AdSense script, no analytics); 5 tools (SnipFill, TableSnap, BlurSafe, LocalPDF, LocalPrint) for Chrome · Edge · Firefox; verified store links only (TableSnap Chrome+Edge; SnipFill, LocalPDF, LocalPrint Edge). Gumroad links: 5 single tools ($9), 4-Pack ($24), 2-Pack ($15). -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -27,7 +27,6 @@
 <meta name="twitter:image" content="https://aonf01.github.io/tools/img/bundle4-cover.png" />
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="/assets/css/style.css" />
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1311619608444698" crossorigin="anonymous"></script>
 <style>
 [hidden] { display: none !important; }
 .lang-btn { background: transparent; font-family: inherit; cursor: pointer; }
@@ -120,7 +119,7 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
       <a href="#limits" data-ko-href="#limits-ko"><span data-l="en">Limits</span><span data-l="ko" hidden>한계</span></a>
       <a href="#faq" data-ko-href="#faq-ko"><span data-l="en">FAQ</span><span data-l="ko" hidden>자주 묻는 질문</span></a>
       <a href="#privacy" data-ko-href="#privacy-ko"><span data-l="en">Privacy</span><span data-l="ko" hidden>개인정보</span></a>
-      <a href="/index.html"><span data-l="en">PayCalc ↗</span><span data-l="ko" hidden>PayCalc ↗</span></a>
+      <a href="/en/index.html" data-ko-href="/ko/index.html"><span data-l="en">Free calculators ↗</span><span data-l="ko" hidden>무료 계산기 ↗</span></a>
     </nav>
     <div class="header-actions">
       <button class="lang-switch lang-btn is-on" type="button" data-set-lang="en" aria-pressed="true" title="View this page in English">English</button>
@@ -509,7 +508,7 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
           <li><b>Page access:</b> SnipFill reads field labels and placeholders on the page you fill and watches typing for snippets; TableSnap reads the active tab only when you open its popup; BlurSafe's content script stays idle until you open its popup (or, with Pro, when a saved page loads again), then scans the page text locally; LocalPDF has no content script and never reads web pages; LocalPrint reads and cleans the active tab only when you open its popup (a one-time injection — no always-on content script and no <code>&lt;all_urls&gt;</code> access) and then opens the browser's own Print dialog. None of them sends page content, form values, screenshots, PDFs or exported files off your device.</li>
           <li><b>Network requests:</b> only <code>POST https://api.gumroad.com/v2/licenses/verify</code> when you activate a Pro key or when it is re-verified (at most weekly). It sends the Gumroad product ID and your license key and receives the purchase status and purchase email. Gumroad handles that data under its own privacy policy (<a href="https://gumroad.com/privacy" target="_blank" rel="noopener">gumroad.com/privacy</a>).</li>
           <li><b>Your exported files</b> (JSON backups, .xlsx, .csv, PNG captures, PDFs, clean HTML and Markdown) are written to your own download folder and are fully under your control.</li>
-          <li><b>This website</b> (aonf01.github.io) is separate from the extensions. It may show Google AdSense ads, has no accounts and does not receive anything you type into the tools. See the site <a href="/en/privacy.html">Privacy Policy</a>.</li>
+          <li><b>This website</b> (aonf01.github.io) is separate from the extensions. The AONF Local Tools pages — this page and the site home — load no ad scripts and no analytics; the free calculator and guide pages under /en/, /ko/ and /ja/ may show Google AdSense ads. The site has no accounts and does not receive anything you type into the tools. See the site <a href="/en/privacy.html">Privacy Policy</a>.</li>
         </ul>
 
         <details class="faq"><summary>AONF SnipFill — full privacy policy (effective 2026-12-29 · v1.0.0)</summary><div class="faq-body">
@@ -953,7 +952,7 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
           <li><b>페이지 접근:</b> SnipFill은 폼을 채우거나 상용구를 확장할 때 그 페이지의 라벨·입력칸만 읽고, TableSnap은 팝업을 열 때만 현재 탭을 읽습니다. BlurSafe의 content script는 팝업을 열 때(또는 Pro 저장 페이지를 새로 불러올 때)까지 대기만 하다가 그때 페이지 텍스트를 로컬에서 찾습니다. LocalPDF는 content script가 없어 웹페이지를 전혀 읽지 않습니다. LocalPrint는 팝업을 열 때만 현재 탭을 읽어 정리하고(1회성 주입 — 상시 content script 없음, <code>&lt;all_urls&gt;</code> 접근 없음) 브라우저 자체의 인쇄 창을 엽니다. 어느 도구도 페이지 내용·입력값·캡처·PDF·내보낸 파일을 기기 밖으로 보내지 않습니다.</li>
           <li><b>네트워크 요청:</b> Pro 키를 등록하거나 재확인(최대 주 1회)할 때 <code>POST https://api.gumroad.com/v2/licenses/verify</code> 한 곳뿐입니다(LocalPrint 무료 모드는 네트워크 요청 없음). Gumroad 상품 ID와 라이선스 키를 보내고 구매 상태·구매 이메일을 받습니다. Gumroad의 처리에는 Gumroad 개인정보처리방침(<a href="https://gumroad.com/privacy" target="_blank" rel="noopener">gumroad.com/privacy</a>)이 적용됩니다.</li>
           <li><b>내보낸 파일</b>(JSON 백업, .xlsx, .csv, PNG 캡처, PDF, 클린 HTML·Markdown)은 내 다운로드 폴더에 저장되며 전적으로 내가 관리합니다.</li>
-          <li><b>이 웹사이트</b>(aonf01.github.io)는 확장과 별개입니다. Google AdSense 광고를 표시할 수 있고 계정이 없으며, 도구에 입력한 값을 받지 않습니다. 사이트 <a href="/ko/privacy.html">개인정보처리방침</a>을 보세요.</li>
+          <li><b>이 웹사이트</b>(aonf01.github.io)는 확장과 별개입니다. AONF Local Tools 페이지(이 페이지와 사이트 홈)는 광고 스크립트도 분석 도구도 불러오지 않고, /ko/·/en/·/ja/의 무료 계산기·가이드 페이지는 Google AdSense 광고를 표시할 수 있습니다. 사이트에 계정은 없고, 도구에 입력한 값을 받지 않습니다. 사이트 <a href="/ko/privacy.html">개인정보처리방침</a>을 보세요.</li>
         </ul>
 
         <details class="faq"><summary>AONF SnipFill — 개인정보처리방침 전문 (시행일 2026-12-29 · v1.0.0)</summary><div class="faq-body">
@@ -1028,7 +1027,7 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
       <a class="brand brand--footer" href="/index.html"><strong>AONF Local Tools</strong></a>
       <p class="footer-note" data-l="en">Local browser tools for Chrome, Edge &amp; Firefox · aonf01.github.io/tools</p>
       <p class="footer-note" data-l="ko" hidden>Chrome · Edge · Firefox 로컬 브라우저 도구 · aonf01.github.io/tools</p>
-      <p class="footer-lang"><a href="/index.html">PayCalc</a> · <a href="/en/about.html" data-l="en">About</a><a href="/ko/about.html" data-l="ko" hidden>소개</a></p>
+      <p class="footer-lang"><a href="/en/index.html" data-l="en">Free calculators</a><a href="/ko/index.html" data-l="ko" hidden>무료 계산기</a> · <a href="/en/about.html" data-l="en">About</a><a href="/ko/about.html" data-l="ko" hidden>소개</a></p>
     </div>
     <div class="footer-col"><h2 data-l="en">Tools</h2><h2 data-l="ko" hidden>도구</h2><ul>
       <li><a href="#snipfill" data-ko-href="#snipfill-ko">AONF SnipFill — $9</a></li>
