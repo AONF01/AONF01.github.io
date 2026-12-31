@@ -1,0 +1,66 @@
+# AONF Local Tools — aonf01.github.io
+
+Official home of **AONF Local Tools**: five small, local-first browser extensions for Chrome, Microsoft Edge and Firefox.
+
+> **No account. No server. No subscription. Pay once, keep the file.**
+
+- Official home: https://aonf01.github.io/
+- All five tools, demos, honest limits and FAQ: https://aonf01.github.io/tools/
+- Store: https://choimagic5.gumroad.com/
+- X: https://x.com/AONF01
+
+## The five tools
+
+| Tool | What it does | Free tier | Pro (one-time $9) |
+|---|---|---|---|
+| **AONF SnipFill** | Fills web forms in one click (or `Alt+Shift+F`) and expands `;snippets` like `;addr`, `;mail` as you type | 2 profiles + unlimited snippets | Unlimited profiles + site auto-run rules |
+| **AONF TableSnap** | Turns a web table into a clean `.xlsx` / `.csv` inside the browser (merged cells expanded, numbers, dates and phone numbers kept intact) | One table at a time, unlimited rows, all cleaning options | Multi-table workbook (one sheet per table) + saved presets |
+| **AONF BlurSafe** | Hides emails, phones, cards, API keys and more on the page, then captures a clean PNG | Click-to-hide (blur, mosaic, black box), email + phone detection, PNG capture | API key / card / IP / money detection, custom keywords, redactions kept after reload |
+| **AONF LocalPDF** | Merges, splits, converts images to PDF and compresses PDFs offline (pdf.js + pdf-lib bundled) | Merge, images → PDF, split unlimited; compress one file to preset targets | Batch up to 10 files, custom KB target, CONFIDENTIAL watermark |
+| **AONF LocalPrint** | Strips ads, cookie banners, fixed headers, sidebars and popups, then saves a clean vector PDF with the browser's own Print → Save as PDF | Clean page, picker + undo + restore, typography, image toggle, print (no watermark), JSON backup | Clean HTML & Markdown download, per-site presets, custom print header/footer |
+
+## Pricing (USD, one-time)
+
+- **Single tool: $9** — [SnipFill](https://choimagic5.gumroad.com/l/aonf-snipfill) · [TableSnap](https://choimagic5.gumroad.com/l/aonf-tablesnap) · [BlurSafe](https://choimagic5.gumroad.com/l/aonf-blursafe) · [LocalPDF](https://choimagic5.gumroad.com/l/aonf-localpdf) · [LocalPrint](https://choimagic5.gumroad.com/l/aonf-localprint)
+- **2-Pack: $15** — SnipFill + TableSnap · https://choimagic5.gumroad.com/l/aonf-2pack-bundle
+- **4-Pack: $24** — SnipFill, TableSnap, BlurSafe and LocalPDF (save $12 vs. $36) · https://choimagic5.gumroad.com/l/aonf-4pack-bundle
+
+Every tool has a free tier. v1.x updates are included. Refunds: within 7 days of purchase if the tool does not work as described (email with your Gumroad order ID).
+
+## Where each tool is listed (as of 2026-12-31)
+
+| Tool | Chrome Web Store | Microsoft Edge Add-ons | Firefox Add-ons |
+|---|---|---|---|
+| AONF SnipFill | in review | [Install free](https://microsoftedge.microsoft.com/addons/detail/lfmclaghjlekhkhimemacoelillldpag) | in review |
+| AONF TableSnap | [Install free](https://chromewebstore.google.com/detail/kpkknlladligcnpcpbkimjdjnkhmhgek) | [Install free](https://microsoftedge.microsoft.com/addons/detail/kalggmgamiebihnlpmfnfeoooifdfmap) | in review |
+| AONF BlurSafe | draft (listing limit 2/2) | in review | in review |
+| AONF LocalPDF | draft (listing limit 2/2) | [Install free](https://microsoftedge.microsoft.com/addons/detail/eofmfldegjmnlhmjmimlnmedmnicncdd) | in review |
+| AONF LocalPrint | draft (listing limit 2/2) | [Install free](https://microsoftedge.microsoft.com/addons/detail/kgfhfjkjnmjmmopkleokcgmnbiopdfpo) | in review |
+
+A manual ZIP install (unzip → browser extensions page → Developer mode → Load unpacked) works today for every tool; the steps and downloads are on https://aonf01.github.io/tools/.
+
+## Privacy
+
+- No analytics, no ads, no remote code, no CDN inside any extension.
+- Profiles, settings and files stay on your device (`chrome.storage.local` and your Downloads folder).
+- The only network request is the Gumroad license check when you activate Pro (re-checked at most once a week). LocalPrint's Free mode makes no network requests at all.
+- This root home page and `/tools/` load no ad scripts, no analytics and no cookies.
+
+## What is in this repository
+
+This repository is the GitHub Pages site:
+
+- `index.html` — the ads-free AONF Local Tools official home (EN)
+- `tools/` — all five tools with demos, honest limits, FAQ and store links
+- `ko/`, `en/`, `ja/` — free salary, tax and finance calculators and guides (separate content; these pages may show Google AdSense ads)
+- `assets/`, `sitemap.xml`, `robots.txt`, `404.html`
+
+## Legal
+
+AONF Local Tools is an independent product and is not affiliated with Google LLC, Microsoft Corporation or the Mozilla Foundation. Chrome, Microsoft Edge and Firefox are trademarks of their respective owners. These tools are provided as-is; check filled values and exported files before relying on them.
+
+Demo clips and screenshots: © AONF · No unauthorized reposting or redistribution.
+
+AI Disclosure: built with an AI assistant.
+
+© 2026 AONF
