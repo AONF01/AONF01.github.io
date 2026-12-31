@@ -9,7 +9,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>AONF Local Tools — Official home · No account. No server. No subscription.</title>
-<meta name="description" content="AONF Local Tools official home: five 100% local browser extensions — SnipFill, TableSnap, BlurSafe, LocalPDF and LocalPrint. $9 each, 4-Pack $24. No account, no server, no subscription. No ads. No tracking. Pay once, keep the file." />
+<meta name="description" content="AONF Local Tools official home: five 100% local browser extensions — SnipFill, TableSnap, BlurSafe, LocalPDF and LocalPrint. $9 each, 2-Pack $15, 4-Pack $24, 6-Pack (01–06) $33 (coming soon). No account, no server, no subscription. No ads. No tracking. Pay once, keep the file." />
 <link rel="canonical" href="https://aonf01.github.io/" />
 <link rel="alternate" hreflang="en" href="https://aonf01.github.io/" />
 <link rel="alternate" hreflang="x-default" href="https://aonf01.github.io/" />
@@ -19,7 +19,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="AONF Local Tools" />
 <meta property="og:title" content="AONF Local Tools — No account. No server. No subscription. Pay once, keep the file." />
-<meta property="og:description" content="Five 100% local browser extensions for Chrome, Edge &amp; Firefox: SnipFill, TableSnap, BlurSafe, LocalPDF and LocalPrint. $9 each, 4-Pack $24. No ads. No tracking." />
+<meta property="og:description" content="Five 100% local browser extensions for Chrome, Edge &amp; Firefox: SnipFill, TableSnap, BlurSafe, LocalPDF and LocalPrint. $9 each, 2-Pack $15, 4-Pack $24, 6-Pack (01–06) $33 (coming soon). No ads. No tracking." />
 <meta property="og:url" content="https://aonf01.github.io/" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:image" content="https://aonf01.github.io/tools/img/bundle4-cover.png" />
@@ -48,6 +48,8 @@
 .price-row { display: flex; align-items: center; gap: 13px; padding: 11px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
 .price-row:hover { text-decoration: none; }
 .price-row:hover .pr-name { color: var(--brand-dark); }
+.price-row--soon { cursor: default; }
+.price-row--soon:hover .pr-name { color: inherit; }
 .price-row img { width: 42px; height: 42px; border-radius: 11px; flex: 0 0 auto; }
 .price-row .pr-name { display: block; font-weight: 750; font-size: 1rem; line-height: 1.25; }
 .price-row .pr-sub { display: block; font-size: .8rem; color: var(--muted); font-weight: 500; }
@@ -138,7 +140,7 @@
             <span>100% local</span>
             <span>Zero server</span>
             <span>Zero subscription</span>
-            <span>$9 each · 4-Pack $24</span>
+            <span>$9 each · 2-Pack $15 · 4-Pack $24 · 6-Pack $33 (coming soon)</span>
           </div>
           <div class="btn-row">
             <a class="btn" href="#tools">See the five tools ↓</a>
@@ -179,11 +181,16 @@
             <span><span class="pr-name">4-Pack Bundle</span><span class="pr-sub">All four Pro licenses · save $12 (33% off)</span></span>
             <span class="pr-cost">$24</span>
           </a>
-          <a class="price-row" href="https://choimagic5.gumroad.com/l/aonf-2pack-bundle" target="_blank" rel="noopener" style="border-bottom:0">
+          <a class="price-row" href="https://choimagic5.gumroad.com/l/aonf-2pack-bundle" target="_blank" rel="noopener">
             <img src="/tools/img/bundle2-icon.png" alt="" width="42" height="42" />
             <span><span class="pr-name">2-Pack Bundle</span><span class="pr-sub">SnipFill Pro + TableSnap Pro · save $3</span></span>
             <span class="pr-cost">$15</span>
           </a>
+          <div class="price-row price-row--soon" style="border-bottom:0">
+            <span aria-hidden="true" style="width:42px;height:42px;flex:0 0 auto"></span>
+            <span><span class="pr-name">6-Pack (01–06)</span><span class="pr-sub">coming soon</span></span>
+            <span class="pr-cost">$33</span>
+          </div>
           <p class="pc-note">Checkout and license keys are handled by Gumroad. Each tool also has a free tier.</p>
           <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-4pack-bundle" target="_blank" rel="noopener">Get the 4-Pack — $24</a>
         </aside>
@@ -316,7 +323,7 @@
         </div>
         <div class="card">
           <h3>Zero subscription</h3>
-          <p>Pro is a single payment per tool ($9), $15 for the SnipFill + TableSnap 2-Pack, or $24 for the 4-Pack. No renewals, no automatic charges; v1.x updates are included.</p>
+          <p>Pro is a single payment per tool ($9), $15 for the SnipFill + TableSnap 2-Pack, $24 for the 4-Pack, or $33 for the 6-Pack (01–06, coming soon). No renewals, no automatic charges; v1.x updates are included.</p>
         </div>
         <div class="card">
           <h3>No ads. No tracking.</h3>
@@ -391,6 +398,7 @@
       <li><a href="/tools/#localprint">AONF LocalPrint — $9</a></li>
       <li><a href="/tools/#bundle4">4-Pack Bundle — $24</a></li>
       <li><a href="/tools/#bundle">2-Pack Bundle — $15</a></li>
+      <li>6-Pack (01–06) — $33 (coming soon)</li>
       <li><a href="/tools/">Demos, limits &amp; FAQ</a></li>
     </ul></div>
     <div class="footer-col"><h2>Site</h2><ul>

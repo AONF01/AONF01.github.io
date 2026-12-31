@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- AONF Local Tools landing page — live 2026-12-29, updated 2026-12-31: ads-free by policy (no AdSense script, no analytics); 5 tools (SnipFill, TableSnap, BlurSafe, LocalPDF, LocalPrint) for Chrome · Edge · Firefox; verified store links only (TableSnap Chrome+Edge; SnipFill Chrome+Edge; LocalPDF, LocalPrint Edge). Gumroad links: 5 single tools ($9), 4-Pack ($24), 2-Pack ($15). -->
+<!-- AONF Local Tools landing page — live 2026-12-29, updated 2026-12-31: ads-free by policy (no AdSense script, no analytics); 5 tools (SnipFill, TableSnap, BlurSafe, LocalPDF, LocalPrint) for Chrome · Edge · Firefox; verified store links only (TableSnap Chrome+Edge; SnipFill Chrome+Edge; LocalPDF, LocalPrint Edge). Gumroad links: 5 single tools ($9), 4-Pack ($24), 2-Pack ($15); 6-Pack (01–06) $33 is listed as coming soon only (no Gumroad product until 06 LocalImg ships). -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>AONF Local Tools — local browser tools for Chrome, Edge &amp; Firefox</title>
-<meta name="description" content="AONF SnipFill, TableSnap, BlurSafe, LocalPDF and LocalPrint — five small local browser extensions for Chrome, Edge and Firefox: forms, tables, redacting screenshots, PDFs and clean-page vector PDF printing. $9 each, 4-Pack Bundle $24. 100% local, zero server, zero subscription, one-time payment." />
+<meta name="description" content="AONF SnipFill, TableSnap, BlurSafe, LocalPDF and LocalPrint — five small local browser extensions for Chrome, Edge and Firefox: forms, tables, redacting screenshots, PDFs and clean-page vector PDF printing. $9 each, 2-Pack $15, 4-Pack Bundle $24, 6-Pack (01–06) $33 (coming soon). 100% local, zero server, zero subscription, one-time payment." />
 <link rel="canonical" href="https://aonf01.github.io/tools/" />
 <link rel="alternate" hreflang="en" href="https://aonf01.github.io/tools/" />
 <link rel="alternate" hreflang="ko" href="https://aonf01.github.io/tools/?lang=ko" />
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="AONF Local Tools" />
 <meta property="og:title" content="AONF Local Tools — local browser tools for Chrome, Edge &amp; Firefox" />
-<meta property="og:description" content="SnipFill fills web forms, TableSnap turns web tables into clean .xlsx / .csv, BlurSafe hides sensitive info before a screenshot, LocalPDF merges, splits and compresses PDFs, LocalPrint strips ads and clutter and saves a clean vector PDF with the browser's own Print → Save as PDF. $9 each, 4-Pack $24. 100% local, one-time payment." />
+<meta property="og:description" content="SnipFill fills web forms, TableSnap turns web tables into clean .xlsx / .csv, BlurSafe hides sensitive info before a screenshot, LocalPDF merges, splits and compresses PDFs, LocalPrint strips ads and clutter and saves a clean vector PDF with the browser's own Print → Save as PDF. $9 each, 2-Pack $15, 4-Pack $24, 6-Pack (01–06) $33 (coming soon). 100% local, one-time payment." />
 <meta property="og:url" content="https://aonf01.github.io/tools/" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:image" content="https://aonf01.github.io/tools/img/bundle4-cover.png" />
@@ -55,6 +55,8 @@
 .price-row { display: flex; align-items: center; gap: 13px; padding: 12px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
 .price-row:hover { text-decoration: none; }
 .price-row:hover .pr-name { color: var(--brand-dark); }
+.price-row--soon { cursor: default; }
+.price-row--soon:hover .pr-name { color: inherit; }
 .price-row img { width: 42px; height: 42px; border-radius: 11px; flex: 0 0 auto; }
 .price-row .pr-name { display: block; font-weight: 750; font-size: 1rem; line-height: 1.25; }
 .price-row .pr-sub { display: block; font-size: .8rem; color: var(--muted); font-weight: 500; }
@@ -190,11 +192,16 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
             <span><span class="pr-name">4-Pack Bundle</span><span class="pr-sub">All four Pro licenses · save $12 (33% off)</span></span>
             <span class="pr-cost">$24</span>
           </a>
-          <a class="price-row" href="https://choimagic5.gumroad.com/l/aonf-2pack-bundle" target="_blank" rel="noopener" style="border-bottom:0">
+          <a class="price-row" href="https://choimagic5.gumroad.com/l/aonf-2pack-bundle" target="_blank" rel="noopener">
             <img src="img/bundle2-icon.png" alt="" width="42" height="42" />
             <span><span class="pr-name">2-Pack Bundle</span><span class="pr-sub">SnipFill Pro + TableSnap Pro · save $3</span></span>
             <span class="pr-cost">$15</span>
           </a>
+          <div class="price-row price-row--soon" style="border-bottom:0">
+            <span aria-hidden="true" style="width:42px;height:42px;flex:0 0 auto"></span>
+            <span><span class="pr-name">6-Pack (01–06)</span><span class="pr-sub">coming soon</span></span>
+            <span class="pr-cost">$33</span>
+          </div>
           <p class="pc-note">Checkout and license keys are handled by Gumroad. Each tool also has a free tier.</p>
           <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-4pack-bundle" target="_blank" rel="noopener">Get the 4-Pack — $24</a>
         </aside>
@@ -428,7 +435,7 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
         </div>
         <div class="card">
           <h3>Zero subscription</h3>
-          <p>Pro is a single payment per tool ($9), $15 for the SnipFill + TableSnap 2-Pack, or $24 for the 4-Pack. No renewals, no automatic charges; v1.x updates are included.</p>
+          <p>Pro is a single payment per tool ($9), $15 for the SnipFill + TableSnap 2-Pack, $24 for the 4-Pack, or $33 for the 6-Pack (01–06, coming soon). No renewals, no automatic charges; v1.x updates are included.</p>
         </div>
         <div class="card">
           <h3>Zero telemetry</h3>
@@ -482,7 +489,7 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
         <h2>Questions</h2>
       </div>
       <div class="prose">
-        <details class="faq"><summary>Is this really a one-time payment?</summary><div class="faq-body"><p>Yes. Pro is a single payment per tool — $9 for SnipFill, TableSnap, BlurSafe, LocalPDF or LocalPrint — $15 for the SnipFill + TableSnap 2-Pack, or $24 for the 4-Pack with all four. There is no subscription and no renewal. v1.x updates are included. Browser updates: v1.x compatibility updates are included at no extra charge (checked monthly against new Chrome MV3 releases).</p></div></details>
+        <details class="faq"><summary>Is this really a one-time payment?</summary><div class="faq-body"><p>Yes. Pro is a single payment per tool — $9 for SnipFill, TableSnap, BlurSafe, LocalPDF or LocalPrint — $15 for the SnipFill + TableSnap 2-Pack, $24 for the 4-Pack with all four, or $33 for the 6-Pack (01–06, coming soon). There is no subscription and no renewal. v1.x updates are included. Browser updates: v1.x compatibility updates are included at no extra charge (checked monthly against new Chrome MV3 releases).</p></div></details>
         <details class="faq"><summary>Do I need an account?</summary><div class="faq-body"><p>No. Paste the license key from your Gumroad receipt into the extension's Settings (or its Pro section) once. The extension verifies it directly with Gumroad and re-checks at most once a week.</p></div></details>
         <details class="faq"><summary>Does it work offline?</summary><div class="faq-body"><p>The free tier and every local feature work with no internet connection. Only activating a Pro key or re-checking it contacts <code>api.gumroad.com</code>.</p></div></details>
         <details class="faq"><summary>Where is my data stored?</summary><div class="faq-body"><p>In your browser's local extension storage (<code>chrome.storage.local</code>) on your own device. Nothing is sent to us.</p></div></details>
@@ -635,11 +642,16 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
             <span><span class="pr-name">4-Pack 합본</span><span class="pr-sub">네 도구 Pro 라이선스 · $12 절약 (33% 할인)</span></span>
             <span class="pr-cost">$24</span>
           </a>
-          <a class="price-row" href="https://choimagic5.gumroad.com/l/aonf-2pack-bundle" target="_blank" rel="noopener" style="border-bottom:0">
+          <a class="price-row" href="https://choimagic5.gumroad.com/l/aonf-2pack-bundle" target="_blank" rel="noopener">
             <img src="img/bundle2-icon.png" alt="" width="42" height="42" />
             <span><span class="pr-name">2-Pack 합본</span><span class="pr-sub">SnipFill Pro + TableSnap Pro · $3 절약</span></span>
             <span class="pr-cost">$15</span>
           </a>
+          <div class="price-row price-row--soon" style="border-bottom:0">
+            <span aria-hidden="true" style="width:42px;height:42px;flex:0 0 auto"></span>
+            <span><span class="pr-name">6-Pack (01–06)</span><span class="pr-sub">예정</span></span>
+            <span class="pr-cost">$33</span>
+          </div>
           <p class="pc-note">결제와 라이선스 키 발급은 Gumroad가 처리합니다. 다섯 도구 모두 무료 등급이 있습니다.</p>
           <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-4pack-bundle" target="_blank" rel="noopener">4-Pack $24로 사기</a>
         </aside>
@@ -873,7 +885,7 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
         </div>
         <div class="card">
           <h3>구독이 없습니다</h3>
-          <p>Pro는 도구당 1회 결제($9), SnipFill + TableSnap 2-Pack은 $15, 4-Pack은 $24입니다. 자동 갱신·자동결제가 없고 v1.x 업데이트를 포함합니다.</p>
+          <p>Pro는 도구당 1회 결제($9), SnipFill + TableSnap 2-Pack은 $15, 4-Pack은 $24, 6-Pack(01–06)은 $33(예정)입니다. 자동 갱신·자동결제가 없고 v1.x 업데이트를 포함합니다.</p>
         </div>
         <div class="card">
           <h3>추적이 없습니다</h3>
@@ -927,7 +939,7 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
         <h2>자주 묻는 질문</h2>
       </div>
       <div class="prose">
-        <details class="faq"><summary>정말 1회 결제인가요?</summary><div class="faq-body"><p>네. Pro는 도구당 한 번 결제입니다 — SnipFill·TableSnap·BlurSafe·LocalPDF·LocalPrint 각 $9, SnipFill + TableSnap 2-Pack $15, 네 도구 4-Pack $24. 구독도 갱신도 없고 v1.x 업데이트를 포함합니다. 브라우저 업데이트: v1.x 버전 호환 업데이트는 추가 비용 없이 포함됩니다 (매월 새 Chrome MV3 기준 점검).</p></div></details>
+        <details class="faq"><summary>정말 1회 결제인가요?</summary><div class="faq-body"><p>네. Pro는 도구당 한 번 결제입니다 — SnipFill·TableSnap·BlurSafe·LocalPDF·LocalPrint 각 $9, SnipFill + TableSnap 2-Pack $15, 네 도구 4-Pack $24, 6-Pack(01–06) $33(예정). 구독도 갱신도 없고 v1.x 업데이트를 포함합니다. 브라우저 업데이트: v1.x 버전 호환 업데이트는 추가 비용 없이 포함됩니다 (매월 새 Chrome MV3 기준 점검).</p></div></details>
         <details class="faq"><summary>계정을 만들어야 하나요?</summary><div class="faq-body"><p>아니요. Gumroad 영수증의 라이선스 키를 확장의 Settings(또는 Pro 영역)에 한 번 붙여넣으면 Gumroad와 직접 확인하며, 재확인은 최대 주 1회입니다.</p></div></details>
         <details class="faq"><summary>오프라인에서도 되나요?</summary><div class="faq-body"><p>무료 등급과 모든 로컬 기능은 인터넷 없이 동작합니다. Pro 키를 등록하거나 재확인할 때만 <code>api.gumroad.com</code>에 접속합니다.</p></div></details>
         <details class="faq"><summary>내 데이터는 어디에 저장되나요?</summary><div class="faq-body"><p>내 기기의 브라우저 확장 로컬 저장소(<code>chrome.storage.local</code>)에만 저장됩니다. 개발자에게 전송되지 않습니다.</p></div></details>
@@ -1039,6 +1051,7 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
       <li><a href="#localprint" data-ko-href="#localprint-ko">AONF LocalPrint — $9</a></li>
       <li><a href="#bundle4" data-ko-href="#bundle4-ko">4-Pack Bundle — $24</a></li>
       <li><a href="#bundle" data-ko-href="#bundle-ko">2-Pack Bundle — $15</a></li>
+      <li><span data-l="en">6-Pack (01–06) — $33 (coming soon)</span><span data-l="ko" hidden>6-Pack (01–06) — $33 (예정)</span></li>
       <li><a href="/en/guides/local-vs-cloud-browser-tools-privacy-cost-checklist.html" data-l="en">Guide: local vs cloud — 3-year cost</a><a href="/ko/guides/local-vs-cloud-browser-tools-privacy-cost-checklist.html" data-l="ko" hidden>가이드: 로컬 vs 구독 비용 (한국어)</a></li>
     </ul></div>
     <div class="footer-col"><h2 data-l="en">Site</h2><h2 data-l="ko" hidden>사이트</h2><ul>
