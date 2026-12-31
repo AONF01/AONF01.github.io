@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AONF Local Tools landing page — live 2026-12-29, updated 2026-12-31: ads-free by policy (no AdSense script, no analytics); 5 tools (SnipFill, TableSnap, BlurSafe, LocalPDF, LocalPrint) for Chrome · Edge · Firefox; verified store links only (TableSnap Chrome+Edge; SnipFill Chrome+Edge; LocalPDF, LocalPrint Edge). Gumroad links: 5 single tools ($9), 4-Pack ($24), 2-Pack ($15); 6-Pack (01–06) $33 is listed as coming soon only (no Gumroad product until 06 LocalImg ships). -->
+<!-- AONF Local Tools landing page — live 2026-12-29, updated 2026-12-31: ads-free by policy (no AdSense script, no analytics); 5 tools (SnipFill, TableSnap, BlurSafe, LocalPDF, LocalPrint) for Chrome · Edge · Firefox; verified store links only (TableSnap Chrome+Edge; SnipFill Chrome+Edge; LocalPDF, LocalPrint Edge). Gumroad links: 5 single tools ($9), 4-Pack ($24), 2-Pack ($15); 6-Pack (01–06) $33 is listed as coming soon only (no Gumroad product until 06 LocalImg ships). Demo clips: 5 short neutral-badge GIFs (LOCAL EXTENSION · MV3, 3.6–4.8 s, 800×448 / LocalPrint 800×500) served from /tools/demo/ with loading=lazy + width/height. -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -69,6 +69,7 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
 .tool-row--bundle { border-left: 4px solid var(--brand); }
 .tool-shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
 .tool-demo { margin: 14px 0 0; }
+.tool-demo--solo { margin-top: 0; }
 .tool-demo img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
 .tool-demo figcaption { margin: 8px 2px 0; font-size: .78rem; line-height: 1.5; color: var(--muted-2); }
 .demo-tag { display: inline-block; font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--brand-dark); background: var(--brand-soft); border-radius: 999px; padding: 2px 8px; margin-right: 6px; vertical-align: 1px; }
@@ -219,8 +220,8 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
         <div class="tool-shot">
           <img src="img/snipfill-cover.png" alt="AONF SnipFill cover: the popup with two sample profiles (Alex Kim / alex@example.com) and a Fill this page button." width="1280" height="720" />
           <figure class="tool-demo">
-            <img src="demo/snipfill-demo.gif" alt="Animated demo: AONF SnipFill fills six fields of a sample US form in one click, then expands ;addr and ;sign snippets as you type." width="1280" height="720" loading="lazy" decoding="async" />
-            <figcaption><span class="demo-tag">Demo</span>Real extension on a sample US page (14.2 s, silent GIF) · Demo clips &amp; screenshots: No unauthorized reposting or redistribution. © AONF</figcaption>
+            <img src="demo/snipfill-demo.gif" alt="Animated demo: AONF SnipFill fills six fields of a sample US form in one click (name, email, phone, company, address, tax ID) and shows the Filled 6 fields toast." width="800" height="448" loading="lazy" decoding="async" />
+            <figcaption><span class="demo-tag">Demo</span>Real extension on a sample US page (4.6 s clip, silent GIF) · Demo clips &amp; screenshots: No unauthorized reposting or redistribution. © AONF</figcaption>
           </figure>
         </div>
         <div class="tool-body">
@@ -252,8 +253,8 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
         <div class="tool-shot">
           <img src="img/tablesnap-cover.png" alt="AONF TableSnap cover: a messy copy-pasted table on the left, a clean spreadsheet on the right with merged cells filled, numbers and dates cleaned and phone numbers kept as text." width="1280" height="720" />
           <figure class="tool-demo">
-            <img src="demo/tablesnap-demo.gif" alt="Animated demo: AONF TableSnap lists the tables on a sample US sales report, exports one to a clean .xlsx and previews the cleaned cells." width="1280" height="720" loading="lazy" decoding="async" />
-            <figcaption><span class="demo-tag">Demo</span>Real extension on a sample US page (13.6 s, silent GIF) · Demo clips &amp; screenshots: No unauthorized reposting or redistribution. © AONF</figcaption>
+            <img src="demo/tablesnap-demo.gif" alt="Animated demo: AONF TableSnap applies the cleaning options, downloads a table from a sample US sales report as a clean .xlsx and previews the cleaned cells." width="800" height="448" loading="lazy" decoding="async" />
+            <figcaption><span class="demo-tag">Demo</span>Real extension on a sample US page (4.8 s clip, silent GIF) · Demo clips &amp; screenshots: No unauthorized reposting or redistribution. © AONF</figcaption>
           </figure>
         </div>
         <div class="tool-body">
@@ -284,8 +285,8 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
         <div class="tool-shot">
           <img src="img/blursafe-cover.png" alt="AONF BlurSafe cover: the popup on a dummy page with 19 items hidden, Blur / Mosaic / Black box style buttons, Pick & hide element, Capture PNG and auto-detect switches for email, phone, API keys, card numbers, IP addresses and money amounts." width="1280" height="720" />
           <figure class="tool-demo">
-            <img src="demo/blursafe-demo.gif" alt="Animated demo: AONF BlurSafe auto-detects emails, phone numbers, API keys and card numbers on a sample US support ticket, mosaics them and saves a clean PNG." width="1280" height="720" loading="lazy" decoding="async" />
-            <figcaption><span class="demo-tag">Demo</span>Real extension on a sample US page (13.9 s, silent GIF) · Demo clips &amp; screenshots: No unauthorized reposting or redistribution. © AONF</figcaption>
+            <img src="demo/blursafe-demo.gif" alt="Animated demo: on a sample US support ticket, AONF BlurSafe switches the style to Mosaic and all six detected matches (email, phone, card, API key and more) are pixelated at once." width="800" height="448" loading="lazy" decoding="async" />
+            <figcaption><span class="demo-tag">Demo</span>Real extension on a sample US page (3.6 s clip, silent GIF) · Demo clips &amp; screenshots: No unauthorized reposting or redistribution. © AONF</figcaption>
           </figure>
         </div>
         <div class="tool-body">
@@ -313,8 +314,8 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
         <div class="tool-shot">
           <img src="img/localpdf-cover.png" alt="AONF LocalPDF cover: the popup on the Compress tab with report.pdf 1.04 MB → 380 KB (target 500 KB), target size buttons, a CONFIDENTIAL watermark option and a note that compressed text is no longer selectable." width="1280" height="720" />
           <figure class="tool-demo">
-            <img src="demo/localpdf-demo.gif" alt="Animated demo: AONF LocalPDF compresses report.pdf from 1.04 MB to 380 KB against a 500 KB target inside the popup tab." width="1280" height="720" loading="lazy" decoding="async" />
-            <figcaption><span class="demo-tag">Demo</span>Real extension on a sample US page (14.5 s, silent GIF) · Demo clips &amp; screenshots: No unauthorized reposting or redistribution. © AONF</figcaption>
+            <img src="demo/localpdf-demo.gif" alt="Animated demo: AONF LocalPDF compresses report.pdf from 1.04 MB to 380 KB against a 500 KB target inside the popup tab." width="800" height="448" loading="lazy" decoding="async" />
+            <figcaption><span class="demo-tag">Demo</span>Real extension on a sample US page (4.6 s clip, silent GIF) · Demo clips &amp; screenshots: No unauthorized reposting or redistribution. © AONF</figcaption>
           </figure>
         </div>
         <div class="tool-body">
@@ -343,10 +344,9 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
 
       <article class="tool-row" id="localprint">
         <div class="tool-shot">
-          <img src="img/localprint-cover.png" alt="AONF LocalPrint cover: the popup shows Cleaned · 8 items hidden, typography sliders and a Print / Save as PDF button on a sample US article." width="1280" height="800" />
-          <figure class="tool-demo">
-            <img src="img/localprint-ui.png" alt="Before and after: AONF LocalPrint's real popup on a sample US soup recipe page with ads, cookie banner, fixed header, sidebar, newsletter box and popup, and the same article cleaned in reading mode." width="1280" height="800" loading="lazy" decoding="async" />
-            <figcaption><span class="demo-tag">Before → After</span>Real popup on a sample US page (1280×800 screenshot) · Screenshots: No unauthorized reposting or redistribution. © AONF</figcaption>
+          <figure class="tool-demo tool-demo--solo">
+            <img src="demo/localprint-demo.gif" alt="Animated demo: AONF LocalPrint cover, then its real popup on a sample US soup recipe page with ads, cookie banner, fixed header, sidebar, newsletter box and popup, and the same article cleaned in reading mode." width="800" height="500" loading="lazy" decoding="async" />
+            <figcaption><span class="demo-tag">Demo</span>Cover → real popup on a sample US page, before and after cleaning (4.4 s clip, silent GIF) · Demo clips &amp; screenshots: No unauthorized reposting or redistribution. © AONF</figcaption>
           </figure>
         </div>
         <div class="tool-body">
@@ -669,8 +669,8 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
         <div class="tool-shot">
           <img src="img/snipfill-cover.png" alt="AONF SnipFill 표지: 샘플 프로필 두 개(Alex Kim / alex@example.com)와 Fill this page 버튼이 있는 팝업." width="1280" height="720" />
           <figure class="tool-demo">
-            <img src="demo/snipfill-demo.gif" alt="시연 영상: AONF SnipFill이 샘플 미국 폼의 여섯 칸을 한 번에 채우고, ;addr·;sign 상용구가 입력하는 대로 펼쳐진다." width="1280" height="720" loading="lazy" decoding="async" />
-            <figcaption><span class="demo-tag">시연</span>샘플 미국 페이지에서 실제 확장 실행(14.2초, 무음 GIF) · Demo clips &amp; screenshots: No unauthorized reposting or redistribution. © AONF</figcaption>
+            <img src="demo/snipfill-demo.gif" alt="시연 영상: AONF SnipFill이 샘플 미국 폼의 여섯 칸(이름·이메일·전화·회사·주소·세금 ID)을 한 번에 채우고 Filled 6 fields 알림을 띄운다." width="800" height="448" loading="lazy" decoding="async" />
+            <figcaption><span class="demo-tag">시연</span>샘플 미국 페이지에서 실제 확장 실행(4.6초 클립, 무음 GIF) · Demo clips &amp; screenshots: No unauthorized reposting or redistribution. © AONF</figcaption>
           </figure>
         </div>
         <div class="tool-body">
@@ -702,8 +702,8 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
         <div class="tool-shot">
           <img src="img/tablesnap-cover.png" alt="AONF TableSnap 표지: 왼쪽의 지저분한 복사·붙여넣기 표와, 병합 셀을 펼치고 숫자·날짜를 정리한 오른쪽의 깔끔한 스프레드시트." width="1280" height="720" />
           <figure class="tool-demo">
-            <img src="demo/tablesnap-demo.gif" alt="시연 영상: AONF TableSnap이 샘플 미국 매출 보고서의 표를 찾아 하나를 깔끔한 .xlsx로 내보내고, 정리된 셀을 미리 보여 준다." width="1280" height="720" loading="lazy" decoding="async" />
-            <figcaption><span class="demo-tag">시연</span>샘플 미국 페이지에서 실제 확장 실행(13.6초, 무음 GIF) · Demo clips &amp; screenshots: No unauthorized reposting or redistribution. © AONF</figcaption>
+            <img src="demo/tablesnap-demo.gif" alt="시연 영상: AONF TableSnap이 정리 옵션을 적용해 샘플 미국 매출 보고서의 표를 깔끔한 .xlsx로 내려받고, 정리된 셀을 미리 보여 준다." width="800" height="448" loading="lazy" decoding="async" />
+            <figcaption><span class="demo-tag">시연</span>샘플 미국 페이지에서 실제 확장 실행(4.8초 클립, 무음 GIF) · Demo clips &amp; screenshots: No unauthorized reposting or redistribution. © AONF</figcaption>
           </figure>
         </div>
         <div class="tool-body">
@@ -734,8 +734,8 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
         <div class="tool-shot">
           <img src="img/blursafe-cover.png" alt="AONF BlurSafe 표지: 더미 페이지에서 19개를 가린 팝업, 블러·모자이크·검은 박스 버튼, 요소 집어서 가리기, PNG 캡처, 이메일·전화·API 키·카드번호·IP·금액 자동 감지 스위치." width="1280" height="720" />
           <figure class="tool-demo">
-            <img src="demo/blursafe-demo.gif" alt="시연 영상: AONF BlurSafe가 샘플 미국 지원 티켓에서 이메일·전화번호·API 키·카드번호를 자동 감지해 모자이크로 가리고, 가려진 그대로 PNG로 저장한다." width="1280" height="720" loading="lazy" decoding="async" />
-            <figcaption><span class="demo-tag">시연</span>샘플 미국 페이지에서 실제 확장 실행(13.9초, 무음 GIF) · Demo clips &amp; screenshots: No unauthorized reposting or redistribution. © AONF</figcaption>
+            <img src="demo/blursafe-demo.gif" alt="시연 영상: 샘플 미국 지원 티켓에서 AONF BlurSafe를 Mosaic 스타일로 바꾸자 자동 감지된 여섯 항목(이메일·전화·카드번호·API 키 등)이 한 번에 픽셀화된다." width="800" height="448" loading="lazy" decoding="async" />
+            <figcaption><span class="demo-tag">시연</span>샘플 미국 페이지에서 실제 확장 실행(3.6초 클립, 무음 GIF) · Demo clips &amp; screenshots: No unauthorized reposting or redistribution. © AONF</figcaption>
           </figure>
         </div>
         <div class="tool-body">
@@ -763,8 +763,8 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
         <div class="tool-shot">
           <img src="img/localpdf-cover.png" alt="AONF LocalPDF 표지: Compress 탭에서 report.pdf 1.04 MB → 380 KB(목표 500 KB), 목표 크기 버튼, CONFIDENTIAL 워터마크 옵션, 압축본 글자는 선택 불가 안내." width="1280" height="720" />
           <figure class="tool-demo">
-            <img src="demo/localpdf-demo.gif" alt="시연 영상: AONF LocalPDF가 팝업 탭 안에서 report.pdf를 목표 500 KB에 맞춰 1.04 MB에서 380 KB로 압축한다." width="1280" height="720" loading="lazy" decoding="async" />
-            <figcaption><span class="demo-tag">시연</span>샘플 미국 페이지에서 실제 확장 실행(14.5초, 무음 GIF) · Demo clips &amp; screenshots: No unauthorized reposting or redistribution. © AONF</figcaption>
+            <img src="demo/localpdf-demo.gif" alt="시연 영상: AONF LocalPDF가 팝업 탭 안에서 report.pdf를 목표 500 KB에 맞춰 1.04 MB에서 380 KB로 압축한다." width="800" height="448" loading="lazy" decoding="async" />
+            <figcaption><span class="demo-tag">시연</span>샘플 미국 페이지에서 실제 확장 실행(4.6초 클립, 무음 GIF) · Demo clips &amp; screenshots: No unauthorized reposting or redistribution. © AONF</figcaption>
           </figure>
         </div>
         <div class="tool-body">
@@ -793,10 +793,9 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
 
       <article class="tool-row" id="localprint-ko">
         <div class="tool-shot">
-          <img src="img/localprint-cover.png" alt="AONF LocalPrint 표지: 팝업에 Cleaned · 8 items hidden, 글꼴·줄간격 슬라이더, Print / Save as PDF 버튼이 보이는 샘플 미국 기사." width="1280" height="800" />
-          <figure class="tool-demo">
-            <img src="img/localprint-ui.png" alt="전후 비교: 광고·쿠키 배너·고정 헤더·사이드바·뉴스레터·팝업이 있던 샘플 미국 수프 레시피 페이지의 실제 LocalPrint 팝업과, 읽기 모드로 정리된 같은 기사." width="1280" height="800" loading="lazy" decoding="async" />
-            <figcaption><span class="demo-tag">전 → 후</span>샘플 미국 페이지에서 실제 팝업 실행(1280×800 스크린샷) · Screenshots: No unauthorized reposting or redistribution. © AONF</figcaption>
+          <figure class="tool-demo tool-demo--solo">
+            <img src="demo/localprint-demo.gif" alt="시연 영상: AONF LocalPrint 표지에서 실제 팝업으로 넘어가 광고·쿠키 배너·고정 헤더·사이드바·뉴스레터·팝업이 있던 샘플 미국 수프 레시피 페이지와 읽기 모드로 정리된 같은 기사를 보여 준다." width="800" height="500" loading="lazy" decoding="async" />
+            <figcaption><span class="demo-tag">시연</span>표지 → 샘플 미국 페이지의 실제 팝업, 정리 전과 후(4.4초 클립, 무음 GIF) · Demo clips &amp; screenshots: No unauthorized reposting or redistribution. © AONF</figcaption>
           </figure>
         </div>
         <div class="tool-body">
