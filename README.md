@@ -24,6 +24,7 @@ Official home of **AONF Local Tools**: five small, local-first browser extension
 - **Single tool: $9** — [SnipFill](https://choimagic5.gumroad.com/l/aonf-snipfill) · [TableSnap](https://choimagic5.gumroad.com/l/aonf-tablesnap) · [BlurSafe](https://choimagic5.gumroad.com/l/aonf-blursafe) · [LocalPDF](https://choimagic5.gumroad.com/l/aonf-localpdf) · [LocalPrint](https://choimagic5.gumroad.com/l/aonf-localprint)
 - **2-Pack: $15** — SnipFill + TableSnap · https://choimagic5.gumroad.com/l/aonf-2pack-bundle
 - **4-Pack: $24** — SnipFill, TableSnap, BlurSafe and LocalPDF (save $12 vs. $36) · https://choimagic5.gumroad.com/l/aonf-4pack-bundle
+- **6-Pack (01–06): $33 (coming soon)**
 
 Every tool has a free tier. v1.x updates are included. Refunds: within 7 days of purchase if the tool does not work as described (email with your Gumroad order ID).
 
@@ -31,13 +32,13 @@ Every tool has a free tier. v1.x updates are included. Refunds: within 7 days of
 
 | Tool | Chrome Web Store | Microsoft Edge Add-ons | Firefox Add-ons |
 |---|---|---|---|
-| AONF SnipFill | in review | [Install free](https://microsoftedge.microsoft.com/addons/detail/lfmclaghjlekhkhimemacoelillldpag) | in review |
+| AONF SnipFill | live (v1.0.1 in review) | [Install free](https://microsoftedge.microsoft.com/addons/detail/lfmclaghjlekhkhimemacoelillldpag) | in review |
 | AONF TableSnap | [Install free](https://chromewebstore.google.com/detail/kpkknlladligcnpcpbkimjdjnkhmhgek) | [Install free](https://microsoftedge.microsoft.com/addons/detail/kalggmgamiebihnlpmfnfeoooifdfmap) | in review |
 | AONF BlurSafe | draft (listing limit 2/2) | in review | in review |
 | AONF LocalPDF | draft (listing limit 2/2) | [Install free](https://microsoftedge.microsoft.com/addons/detail/eofmfldegjmnlhmjmimlnmedmnicncdd) | in review |
 | AONF LocalPrint | draft (listing limit 2/2) | [Install free](https://microsoftedge.microsoft.com/addons/detail/kgfhfjkjnmjmmopkleokcgmnbiopdfpo) | in review |
 
-A manual ZIP install (unzip → browser extensions page → Developer mode → Load unpacked) works today for every tool; the steps and downloads are on https://aonf01.github.io/tools/.
+Free installs are through Chrome Web Store / Microsoft Edge Add-ons for the listings that are live (linked in the table above). The other listings are in store review — a direct install button will appear on https://aonf01.github.io/tools/ once approved. No free manual ZIP link is hosted on the site yet.
 
 ## Privacy
 
