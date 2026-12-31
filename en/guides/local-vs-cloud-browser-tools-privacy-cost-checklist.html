@@ -9,7 +9,8 @@
 <meta name="description" content="A $9 one-time local browser tool against a $5-a-month subscription ($180 per tool over 3 years): the cost math, five checks to prove a tool runs on your device, and where the five AONF Local Tools stand today." />
 <link rel="canonical" href="https://aonf01.github.io/en/guides/local-vs-cloud-browser-tools-privacy-cost-checklist.html" />
 <link rel="alternate" hreflang="en" href="https://aonf01.github.io/en/guides/local-vs-cloud-browser-tools-privacy-cost-checklist.html" />
-<link rel="alternate" hreflang="ko" href="https://aonf01.github.io/tools/?lang=ko" />
+<link rel="alternate" hreflang="ko" href="https://aonf01.github.io/ko/guides/local-vs-cloud-browser-tools-privacy-cost-checklist.html" />
+<link rel="alternate" hreflang="ja" href="https://aonf01.github.io/ja/guides/local-vs-cloud-browser-tools-privacy-cost-checklist.html" />
 <link rel="alternate" hreflang="x-default" href="https://aonf01.github.io/en/guides/local-vs-cloud-browser-tools-privacy-cost-checklist.html" />
 <meta name="google-adsense-account" content="ca-pub-1311619608444698" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -20,6 +21,8 @@
 <meta property="og:description" content="Three years of a $5/month subscription is $180 per tool. AONF Local Tools is $9 once ($24 for the 4-Pack). The cost math and a five-point checklist to verify any browser tool stays on your device." />
 <meta property="og:url" content="https://aonf01.github.io/en/guides/local-vs-cloud-browser-tools-privacy-cost-checklist.html" />
 <meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:locale:alternate" content="ja_JP" />
 <meta property="article:published_time" content="2026-12-31" />
 <meta property="article:modified_time" content="2026-12-31" />
 <meta property="og:image" content="https://aonf01.github.io/tools/img/bundle4-cover.png" />
@@ -31,6 +34,21 @@
 <meta name="twitter:image:alt" content="AONF Local Tools — 4-Pack Bundle, $24 one-time" />
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="/assets/css/style.css" />
+<style>
+.lang-switch.is-current { border-color: var(--brand); color: var(--brand-dark); background: var(--brand-soft); }
+@media (max-width: 640px) {
+  .header-inner { gap: 8px; }
+  .brand-text small { display: none; }
+  .brand-text strong { font-size: 1rem; white-space: nowrap; }
+  .header-actions { gap: 5px; }
+  .lang-switch { padding: 5px 8px; font-size: .78rem; }
+  .nav-toggle { padding: 5px 8px; white-space: nowrap; }
+}
+@media (max-width: 420px) {
+  .header-inner { flex-wrap: wrap; padding-top: 6px; padding-bottom: 6px; gap: 4px 8px; }
+  .header-actions { flex: 1 1 100%; justify-content: flex-end; }
+}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -77,7 +95,9 @@
       <a href="/en/index.html">Free calculators</a>
     </nav>
     <div class="header-actions">
-      <a class="lang-switch" href="/tools/?lang=ko" title="한국어로 보기">한국어</a>
+      <a class="lang-switch is-current" href="/en/guides/local-vs-cloud-browser-tools-privacy-cost-checklist.html" hreflang="en" aria-current="page" title="English">English</a>
+      <a class="lang-switch" href="/ko/guides/local-vs-cloud-browser-tools-privacy-cost-checklist.html" hreflang="ko" title="한국어로 보기">한국어</a>
+      <a class="lang-switch" href="/ja/guides/local-vs-cloud-browser-tools-privacy-cost-checklist.html" hreflang="ja" title="日本語で読む">日本語</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
   </div>
@@ -89,7 +109,7 @@
     <p class="crumb"><a href="/">AONF Local Tools</a> / <a href="/en/guides.html">Guides</a> / Local vs cloud</p>
     <header class="article-header" style="padding-top:0">
       <h1>Local browser tools vs. cloud subscriptions: the 3-year cost and a 5-point privacy checklist</h1>
-      <p class="article-meta"><span>Privacy &amp; cost</span><span>Updated 31 December 2026</span><span>6 min read</span></p>
+      <p class="article-meta"><span>Privacy &amp; cost</span><span>Updated 31 December 2026</span><span>6 min read</span><span>Also in <a href="/ko/guides/local-vs-cloud-browser-tools-privacy-cost-checklist.html" hreflang="ko">한국어</a> · <a href="/ja/guides/local-vs-cloud-browser-tools-privacy-cost-checklist.html" hreflang="ja">日本語</a></span></p>
       <p class="lead" style="color:var(--muted);font-size:1.06rem">Three years of a $5-a-month subscription costs $180 per tool, or $720 for four. The AONF Local Tools 4-Pack is $24 once, and the work happens inside your browser tab — the only online request is the Gumroad license check when you activate Pro. Below is the cost math, five checks you can run on any browser tool before installing it, and exactly where the five AONF tools stand today.</p>
     </header>
 
@@ -100,7 +120,7 @@
         <li><strong>Three-year math:</strong> $5/month per tool = $180 per tool, $720 for four tools. The 4-Pack at $24 saves $696 over that same three years.</li>
         <li><strong>What local means:</strong> no server receives your profiles, tables, screenshots or PDFs. The only host permission is <code>api.gumroad.com</code>, and the free tier works offline.</li>
         <li><strong>How to verify any tool:</strong> run it with Wi-Fi off, watch the DevTools Network tab, read the permissions, try it without an account, and check the word after the price — “once” or “/month”.</li>
-        <li><strong>Status on 31 Dec 2026:</strong> Chrome — TableSnap live; Edge — SnipFill, TableSnap, LocalPDF and LocalPrint live; Firefox — all five in review. Store buttons on <a href="/tools/">/tools/</a> link only to live listings.</li>
+        <li><strong>Status on 31 Dec 2026:</strong> Chrome — TableSnap live, SnipFill in review, BlurSafe/LocalPDF/LocalPrint drafts; Edge — SnipFill, TableSnap, LocalPDF (v1.0.1, live 14:36 KST) and LocalPrint live, BlurSafe in review; Firefox — all five in review. Store buttons on <a href="/tools/">/tools/</a> link only to live listings.</li>
       </ul>
     </div>
 
@@ -154,17 +174,17 @@
     <p>The slogan is “No account. No server. No subscription. Pay once, keep the file.” Each tool has a free tier; Pro is $9.</p>
     <div class="table-scroll">
       <table>
-        <thead><tr><th>Tool</th><th>What it does</th><th>Free</th><th>Pro — $9</th><th>Live listings (31 Dec 2026)</th></tr></thead>
+        <thead><tr><th>Tool</th><th>What it does</th><th>Free</th><th>Pro — $9</th><th>Store status (31 Dec 2026)</th></tr></thead>
         <tbody>
-          <tr><td><strong><a href="/tools/#snipfill">SnipFill</a></strong></td><td>Fills web forms in one click; expands short snippets such as <code>;addr</code> and <code>;mail</code></td><td>2 profiles, unlimited snippets</td><td>Unlimited profiles, site auto-run rules</td><td>Edge live; Chrome, Firefox in review</td></tr>
-          <tr><td><strong><a href="/tools/#tablesnap">TableSnap</a></strong></td><td>Turns a web table into a clean <code>.xlsx</code> or <code>.csv</code></td><td>One table at a time, unlimited rows</td><td>Multi-table workbook, saved presets</td><td>Chrome, Edge live; Firefox in review</td></tr>
+          <tr><td><strong><a href="/tools/#snipfill">SnipFill</a></strong></td><td>Fills web forms in one click; expands short snippets such as <code>;addr</code> and <code>;mail</code></td><td>2 profiles, unlimited snippets</td><td>Unlimited profiles, site auto-run rules</td><td>Edge live (v1.0.0; v1.0.1 in review); Chrome, Firefox in review</td></tr>
+          <tr><td><strong><a href="/tools/#tablesnap">TableSnap</a></strong></td><td>Turns a web table into a clean <code>.xlsx</code> or <code>.csv</code></td><td>One table at a time, unlimited rows</td><td>Multi-table workbook, saved presets</td><td>Chrome (v1.0.1 in review), Edge live (v1.0.0; v1.0.1 in review); Firefox in review</td></tr>
           <tr><td><strong><a href="/tools/#blursafe">BlurSafe</a></strong></td><td>Blurs or blacks out emails, cards and API keys, then captures a clean PNG</td><td>Click-to-hide (3 styles), email + phone detection, PNG capture</td><td>API key, card, IP and amount detection; custom keywords</td><td>Edge, Firefox in review; Chrome draft (not public yet)</td></tr>
-          <tr><td><strong><a href="/tools/#localpdf">LocalPDF</a></strong></td><td>Merges, splits and compresses PDFs offline</td><td>Merge, images → PDF, unlimited split, preset compression targets</td><td>Batch up to 10 files, custom KB target, CONFIDENTIAL watermark</td><td>Edge live; Chrome draft, Firefox in review</td></tr>
-          <tr><td><strong><a href="/tools/#localprint">LocalPrint</a></strong></td><td>Strips ads and clutter, then saves a clean vector PDF via Print → Save as PDF</td><td>Clean page, picker + undo, typography, no watermark</td><td>Clean HTML and Markdown download, per-site presets, custom header/footer</td><td>Edge live; Chrome draft, Firefox in review</td></tr>
+          <tr><td><strong><a href="/tools/#localpdf">LocalPDF</a></strong></td><td>Merges, splits and compresses PDFs offline</td><td>Merge, images → PDF, unlimited split, preset compression targets</td><td>Batch up to 10 files, custom KB target, CONFIDENTIAL watermark</td><td>Edge live — v1.0.1 published 31 Dec, 14:36 KST; Chrome draft, Firefox in review</td></tr>
+          <tr><td><strong><a href="/tools/#localprint">LocalPrint</a></strong></td><td>Strips ads and clutter, then saves a clean vector PDF via Print → Save as PDF</td><td>Clean page, picker + undo, typography, no watermark</td><td>Clean HTML and Markdown download, per-site presets, custom header/footer</td><td>Edge live (v1.0.0; v1.0.1 in review); Chrome draft, Firefox in review</td></tr>
         </tbody>
       </table>
     </div>
-    <p><a href="/tools/">/tools/</a> publishes a store button only once a listing is actually live, so check there before installing. Every tool can also be installed from the Gumroad ZIP: unzip it, open <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>), turn on Developer mode, choose <b>Load unpacked</b>; in Firefox 140 or later use <code>about:debugging</code> → <b>Load Temporary Add-on</b>. The four live Edge listings are on 1.0.0 while a 1.0.1 update is in review, and Chrome TableSnap is updating to 1.0.1 as well.</p>
+    <p><a href="/tools/">/tools/</a> publishes a store button only once a listing is actually live, so check there before installing. Every tool can also be installed from the Gumroad ZIP: unzip it, open <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>), turn on Developer mode, choose <b>Load unpacked</b>; in Firefox 140 or later use <code>about:debugging</code> → <b>Load Temporary Add-on</b>. As of 31 December 2026, Edge LocalPDF's v1.0.1 update went live at 14:36 KST. Edge SnipFill, TableSnap and LocalPrint are live on 1.0.0 with their v1.0.1 update in review, and Edge BlurSafe is in its first review. On Chrome, TableSnap's v1.0.1 update is in review, SnipFill 1.0.0 is in review, and BlurSafe, LocalPDF and LocalPrint are 1.0.1 drafts. All five Firefox listings are 1.0.0 in review.</p>
     <p>A few honest limits, because a cost guide should state them: none of the five reaches inside iframes or shadow DOM; BlurSafe captures the visible viewport only; LocalPDF compression turns pages into images, so a compressed PDF loses selectable text (merge, split and images → PDF keep it); and LocalPrint does not bypass logins or paywalls. Check filled values and captures before you send them.</p>
 
     <h2>When a cloud subscription is still the better buy</h2>
