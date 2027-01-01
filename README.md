@@ -24,8 +24,8 @@ Official home of **AONF Local Tools**: six small, local-first browser extensions
 
 - **Single tool: $9** — [SnipFill](https://choimagic5.gumroad.com/l/aonf-snipfill) · [TableSnap](https://choimagic5.gumroad.com/l/aonf-tablesnap) · [BlurSafe](https://choimagic5.gumroad.com/l/aonf-blursafe) · [LocalPDF](https://choimagic5.gumroad.com/l/aonf-localpdf) · [LocalPrint](https://choimagic5.gumroad.com/l/aonf-localprint) · [LocalImg](https://choimagic5.gumroad.com/l/aonf-localimg)
 - **2-Pack: $15** — SnipFill + TableSnap · https://choimagic5.gumroad.com/l/aonf-2pack-bundle
-- **4-Pack: $24** — SnipFill, TableSnap, BlurSafe and LocalPDF (save $12 vs. $36) · https://choimagic5.gumroad.com/l/aonf-4pack-bundle
-- **6-Pack Bundle (01–06): $33** — all six Pro tools (save $21 vs. $54 · 39% off) · https://choimagic5.gumroad.com/l/aonf-6pack-bundle
+- **4-Pack: $24** — the original four Pro tools (01–04): SnipFill, TableSnap, BlurSafe and LocalPDF (save $12 vs. $36; LocalPrint and LocalImg are not included) · https://choimagic5.gumroad.com/l/aonf-4pack-bundle
+- **6-Pack Bundle (01–06): $33** — all six Pro tools (save $21 vs. $54 · 39% off) · https://choimagic5.gumroad.com/l/aonf-6pack-bundle — already own the 4-Pack and want all six? Email hjchoi199426@gmail.com and we will explain the $9 difference upgrade.
 
 Every tool has a free tier. v1.x updates are included. Refunds: within 7 days of purchase if the tool does not work as described (email with your Gumroad order ID).
 
@@ -40,11 +40,11 @@ Every tool has a free tier. v1.x updates are included. Refunds: within 7 days of
 | AONF LocalPrint | draft (listing limit 2/2) | [Install free](https://microsoftedge.microsoft.com/addons/detail/kgfhfjkjnmjmmopkleokcgmnbiopdfpo) | in review |
 | AONF LocalImg | draft (listing limit 2/2) | in review (v1.0.0) | awaiting review (v1.0.0) |
 
-Free installs are through Chrome Web Store / Microsoft Edge Add-ons for the listings that are live (linked in the table above). The other listings are in store review — a direct install button will appear on https://aonf01.github.io/tools/ once approved. No free manual ZIP link is hosted on the site yet. LocalImg is on sale now on Gumroad ($9); its Microsoft Edge Add-ons (Product ID `66036e56-ec07-4ac4-adb0-72a5b4db3944`) and Firefox Add-ons (`aonf-localimg`) v1.0.0 listings are in review, and its Chrome Web Store listing (item `ejbnjpdkdljebpgakljegodbmkdhpgdh`) is a complete draft held by the account's 2/2 published-listing limit.
+Free installs are through Chrome Web Store / Microsoft Edge Add-ons for the listings that are live (linked in the table above). The other listings are in store review — a direct install button will appear on https://aonf01.github.io/tools/ once approved. No free manual ZIP link is hosted on the site. Buying on Gumroad before a store listing is live works today: the receipt includes the ZIP file and step-by-step manual install notes (chrome://extensions or edge://extensions → Developer mode → Load unpacked) for BlurSafe ($9), LocalImg ($9), the 6-Pack ($33) and every single tool. LocalImg is on sale now on Gumroad ($9); its Microsoft Edge Add-ons (Product ID `66036e56-ec07-4ac4-adb0-72a5b4db3944`) and Firefox Add-ons (`aonf-localimg`) v1.0.0 listings are in review, and its Chrome Web Store listing (item `ejbnjpdkdljebpgakljegodbmkdhpgdh`) is a complete draft held by the account's 2/2 published-listing limit.
 
 The demo GIFs under `/tools/demo/` are six short silent clips (3.6–4.8 s, neutral `LOCAL EXTENSION · MV3` badge): SnipFill, TableSnap, BlurSafe, LocalPDF, LocalPrint and LocalImg (`localimg-demo.gif`, 800×500, 4.4 s, 55 frames, 0.78 MiB — cover → real popup).
 
-The five v1.0.x tools (SnipFill, TableSnap, BlurSafe, LocalPDF, LocalPrint) have a Japanese (日本語) UI added in a local v1.0.2 build; store rollout is queued. LocalImg v1.0.0 ships with EN · 한국어 · 日本語 from day one.
+The five v1.0.x tools (SnipFill, TableSnap, BlurSafe, LocalPDF, LocalPrint) got a Japanese (日本語) UI in v1.0.2 — as of 2027-01-01 the ZIP delivered on Gumroad is v1.0.2. Store builds are still v1.0.0–v1.0.1 (English · 한국어 UI) and will roll to v1.0.2 as each store approves the update. LocalImg v1.0.0 ships with EN · 한국어 · 日本語 from day one.
 
 ## Articles
 
