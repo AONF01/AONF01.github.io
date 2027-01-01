@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AONF Local Tools landing page — live 2026-12-29, updated 2026-12-31: ads-free by policy (no AdSense script, no analytics); 5 tools (SnipFill, TableSnap, BlurSafe, LocalPDF, LocalPrint) for Chrome · Edge · Firefox; verified store links only (TableSnap Chrome+Edge; SnipFill Chrome+Edge; LocalPDF, LocalPrint Edge). Gumroad links: 5 single tools ($9), 4-Pack ($24), 2-Pack ($15); 6-Pack (01–06) $33 is listed as coming soon only (no Gumroad product until 06 LocalImg ships). Demo clips: 5 short neutral-badge GIFs (LOCAL EXTENSION · MV3, 3.6–4.8 s, 800×448 / LocalPrint 800×500) served from /tools/demo/ with loading=lazy + width/height. Social card: /tools/img/localtools-5pack-og.png (1280×720: 5 tools + slogan + $9 · $15 · $24 · $33, numbers only). -->
+<!-- AONF Local Tools landing page — live 2026-12-29, updated 2026-12-31: ads-free by policy (no AdSense script, no analytics); 5 tools (SnipFill, TableSnap, BlurSafe, LocalPDF, LocalPrint) for Chrome · Edge · Firefox; verified store links only (TableSnap Chrome+Edge; SnipFill Chrome+Edge; LocalPDF, LocalPrint Edge). Gumroad links: 5 single tools ($9), 4-Pack ($24), 2-Pack ($15); 6-Pack (01–06) $33 is listed as coming soon only (no Gumroad product until 06 LocalImg ships). Demo clips: 5 short neutral-badge GIFs (LOCAL EXTENSION · MV3, 3.6–4.8 s, 800×448 / LocalPrint 800×500) served from /tools/demo/ with loading=lazy + width/height. Trust/customer-view blocks (2027-01-01, EN·KO·JA): 3-second find chips above the tools, a "Don't buy if" honest badge per tool, and a support section (refund mailto, new-PC key, work-laptop check, public changelog v1.0.0–v1.0.2). Social card: /tools/img/localtools-5pack-og.png (1280×720: 5 tools + slogan + $9 · $15 · $24 · $33, numbers only). -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -123,6 +123,28 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
 .warn-box p { margin: 0; }
 .warn-box p + p { margin-top: 6px; }
 .warn-box--lock { background: #ecfdf5; border-color: #6ee7b7; border-left-color: #059669; color: #064e3b; }
+
+/* Trust & customer-view blocks (2027-01-01): 3-second find chips, "Don't buy if" badge, support/refund, new-PC key, work-laptop check, changelog */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.find-section { padding: 4px 0 26px; }
+.find-title { font-size: 1.02rem; font-weight: 800; color: var(--ink); margin: 0 0 12px; }
+.find-chips { display: flex; flex-wrap: wrap; gap: 9px; }
+.find-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 9px 14px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink-soft); font-size: .9rem; font-weight: 700; line-height: 1.35; text-decoration: none; }
+.find-chip:hover { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-dark); text-decoration: none; }
+.find-chip .fc-arrow { color: var(--brand); font-weight: 800; }
+.find-chip b { color: var(--brand-dark); font-weight: 800; }
+.skip-line { margin: 8px 0 0; padding: 9px 12px; border: 1px dashed #cbd5e1; border-radius: 11px; background: var(--surface-2); font-size: .86rem; line-height: 1.5; color: var(--muted); }
+.skip-line b { color: var(--ink); font-weight: 800; }
+.skip-line .skip-x { color: var(--danger); font-weight: 900; margin-right: 4px; }
+.trust-card .btn { margin-top: 12px; }
+.trust-fine { margin: 10px 0 0; font-size: .8rem; color: var(--muted-2); }
+.changelog { list-style: none; margin: 0; padding: 0; }
+.changelog li { position: relative; padding-left: 16px; margin-bottom: 10px; font-size: .9rem; line-height: 1.55; color: var(--ink-soft); }
+.changelog li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
+.changelog li:last-child { margin-bottom: 0; }
+.changelog b { color: var(--brand-dark); font-weight: 800; }
+[data-l="ko"] .skip-line, [data-l="ko"] .find-title, [data-l="ko"] .find-chip, [data-l="ko"] .changelog li, [data-l="ko"] .trust-fine { word-break: keep-all; }
+[data-l="ja"] .skip-line, [data-l="ja"] .find-title, [data-l="ja"] .find-chip, [data-l="ja"] .changelog li, [data-l="ja"] .trust-fine { overflow-wrap: anywhere; }
 </style>
 </head>
 <body class="page-root">
@@ -228,6 +250,19 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
     </div>
   </section>
 
+  <section class="find-section" id="find" aria-labelledby="find-title">
+    <div class="wrap">
+      <h2 class="find-title" id="find-title">Find the right tool in 3 seconds</h2>
+      <div class="find-chips">
+        <a class="find-chip" href="#snipfill">Tired of typing the same details into forms <span class="fc-arrow" aria-hidden="true">→</span> <b>SnipFill</b></a>
+        <a class="find-chip" href="#tablesnap">A web table you need in Excel <span class="fc-arrow" aria-hidden="true">→</span> <b>TableSnap</b></a>
+        <a class="find-chip" href="#blursafe">Hide personal info in a screenshot <span class="fc-arrow" aria-hidden="true">→</span> <b>BlurSafe</b></a>
+        <a class="find-chip" href="#localpdf">Merge PDFs or make one smaller <span class="fc-arrow" aria-hidden="true">→</span> <b>LocalPDF</b></a>
+        <a class="find-chip" href="#localprint">Print a web article cleanly <span class="fc-arrow" aria-hidden="true">→</span> <b>LocalPrint</b></a>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="tools">
     <div class="wrap">
       <div class="section-head">
@@ -254,6 +289,7 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
             <li>JSON backup and restore of your own profiles</li>
           </ul>
           <p class="tier-line"><b>Free</b> — 2 profiles + unlimited snippets &nbsp;·&nbsp; <b>Pro $9</b> — unlimited profiles + site auto-run rules</p>
+          <p class="skip-line"><span class="skip-x" aria-hidden="true">✕</span><b>Don't buy if</b> — you need cloud team sharing or profiles synced across devices.</p>
           <div class="tool-cta">
             <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-snipfill" target="_blank" rel="noopener">Get SnipFill Pro — $9</a>
             <a href="#limits" data-ko-href="#limits-ko" data-ja-href="#limits-ja">Limits ↓</a>
@@ -286,6 +322,7 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
             <li><code>.xlsx</code> with no external library · <code>.csv</code> with UTF-8 BOM · TSV to clipboard</li>
           </ul>
           <p class="tier-line"><b>Free</b> — one table at a time, unlimited rows &nbsp;·&nbsp; <b>Pro $9</b> — multi-table workbook (one sheet per table) + saved presets</p>
+          <p class="skip-line"><span class="skip-x" aria-hidden="true">✕</span><b>Don't buy if</b> — you need live, automatic sync with Excel or Google Sheets.</p>
           <div class="tool-cta">
             <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-tablesnap" target="_blank" rel="noopener">Get TableSnap Pro — $9</a>
             <a href="#limits" data-ko-href="#limits-ko" data-ja-href="#limits-ja">Limits ↓</a>
@@ -319,6 +356,7 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
             <li>Pro: custom keywords, and redactions that come back when the page reloads</li>
           </ul>
           <p class="tier-line"><b>Free</b> — click-to-hide, all 3 styles, email + phone detection, PNG capture &nbsp;·&nbsp; <b>Pro $9</b> — API key / card / IP / money detection, custom keywords, keep redactions after reload</p>
+          <p class="skip-line"><span class="skip-x" aria-hidden="true">✕</span><b>Don't buy if</b> — you are looking for a PDF editor.</p>
           <div class="tool-cta">
             <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-blursafe" target="_blank" rel="noopener">Get BlurSafe Pro — $9</a>
             <a href="#limits" data-ko-href="#limits-ko" data-ja-href="#limits-ja">Limits ↓</a>
@@ -348,6 +386,7 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
             <li>Fully offline — pdf.js and pdf-lib are bundled inside the extension: no CDN, no upload, no network request</li>
           </ul>
           <p class="tier-line"><b>Free</b> — merge, images → PDF and split unlimited; compress one PDF to the 4 preset targets &nbsp;·&nbsp; <b>Pro $9</b> — batch (10 files), custom KB target, CONFIDENTIAL watermark</p>
+          <p class="skip-line"><span class="skip-x" aria-hidden="true">✕</span><b>Don't buy if</b> — you need OCR or text extraction from scanned PDFs.</p>
           <div class="tool-cta">
             <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-localpdf" target="_blank" rel="noopener">Get LocalPDF Pro — $9</a>
             <a href="#limits" data-ko-href="#limits-ko" data-ja-href="#limits-ja">Limits ↓</a>
@@ -379,6 +418,7 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
             <li>EN / KR interface · JSON backup of your settings and presets · Chrome, Edge and Firefox 140+</li>
           </ul>
           <p class="tier-line"><b>Free</b> — clean page, picker + undo + restore, typography, Print → Save as PDF — unlimited, no watermark &nbsp;·&nbsp; <b>Pro $9</b> — clean HTML &amp; Markdown download, per-site presets, custom print header &amp; footer</p>
+          <p class="skip-line"><span class="skip-x" aria-hidden="true">✕</span><b>Don't buy if</b> — you need a design editor.</p>
           <div class="tool-cta">
             <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-localprint" target="_blank" rel="noopener">Get LocalPrint Pro — $9</a>
             <a href="#limits" data-ko-href="#limits-ko" data-ja-href="#limits-ja">Limits ↓</a>
@@ -434,6 +474,38 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
           <p class="tool-fine">After checkout, Gumroad shows the license keys for both tools; paste each one into the matching extension's Settings.</p>
         </div>
       </article>
+    </div>
+  </section>
+
+  <section class="section" id="trust" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Before you buy — and after</h2>
+      </div>
+      <div class="grid grid-2">
+        <div class="card trust-card">
+          <h3>Not happy? Email us first.</h3>
+          <p>If something does not work, mail us before you rate it. If it can be fixed, we will fix it — and if it cannot, we refund within 7 days of purchase.</p>
+          <a class="btn" href="mailto:hjchoi199426@gmail.com?subject=AONF%20Local%20Tools%20Support">Email support — 1 minute</a>
+          <p class="trust-fine">Attach your Gumroad order ID and a screenshot if you can — it makes the fix faster.</p>
+        </div>
+        <div class="card">
+          <h3>New PC — where is my key?</h3>
+          <p>Your receipt email and the Gumroad Library keep your license key for life. On a new PC, paste the same key once and Pro is back.</p>
+        </div>
+        <div class="card">
+          <h3>Can I use it on a work laptop?</h3>
+          <p><b>10-second check:</b> no file or page content leaves your browser — the only request is the Gumroad license check when you activate a key (re-checked at most weekly). Runs on Windows and Mac in Chrome, Edge and Firefox. Check your company's software policy first.</p>
+        </div>
+        <div class="card">
+          <h3>Changelog</h3>
+          <ul class="changelog">
+            <li><b>2027-01-01 · v1.0.2</b> — Japanese (日本語) UI added to all 5 tools (local build ready; store rollout queued).</li>
+            <li><b>2026-12-31 · v1.0.1</b> — Offline Pro retention hotfix (429/5xx grace), neutral MV3 badges, 5-tool GIF demos.</li>
+            <li><b>2026-12-29 · v1.0.0</b> — Initial local-only MV3 release (Chrome · Edge · Firefox).</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -677,6 +749,19 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
     </div>
   </section>
 
+  <section class="find-section" id="find-ko" aria-labelledby="find-title-ko">
+    <div class="wrap">
+      <h2 class="find-title" id="find-title-ko">내 상황에 맞는 툴 3초 찾기</h2>
+      <div class="find-chips">
+        <a class="find-chip" href="#snipfill-ko">반복 입력이 귀찮음 <span class="fc-arrow" aria-hidden="true">→</span> <b>SnipFill</b></a>
+        <a class="find-chip" href="#tablesnap-ko">웹 표를 엑셀로 <span class="fc-arrow" aria-hidden="true">→</span> <b>TableSnap</b></a>
+        <a class="find-chip" href="#blursafe-ko">스크린샷 개인정보 가리기 <span class="fc-arrow" aria-hidden="true">→</span> <b>BlurSafe</b></a>
+        <a class="find-chip" href="#localpdf-ko">PDF 합치기·용량 줄이기 <span class="fc-arrow" aria-hidden="true">→</span> <b>LocalPDF</b></a>
+        <a class="find-chip" href="#localprint-ko">웹 기사 깔끔하게 인쇄 <span class="fc-arrow" aria-hidden="true">→</span> <b>LocalPrint</b></a>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="tools-ko">
     <div class="wrap">
       <div class="section-head">
@@ -703,6 +788,7 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
             <li>내 프로필의 JSON 백업 · 복원</li>
           </ul>
           <p class="tier-line"><b>무료</b> — 프로필 2개 + 상용구 무제한 &nbsp;·&nbsp; <b>Pro $9</b> — 프로필 무제한 + 사이트 자동실행 규칙</p>
+          <p class="skip-line"><span class="skip-x" aria-hidden="true">✕</span><b>이런 분은 사지 마세요</b> — 클라우드로 팀 공유하거나 기기끼리 프로필을 동기화해야 한다면.</p>
           <div class="tool-cta">
             <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-snipfill" target="_blank" rel="noopener">SnipFill Pro 구매 — $9</a>
             <a href="#limits-ko">한계 보기 ↓</a>
@@ -735,6 +821,7 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
             <li>외부 라이브러리 없는 <code>.xlsx</code> · UTF-8 BOM <code>.csv</code> · 클립보드 TSV</li>
           </ul>
           <p class="tier-line"><b>무료</b> — 표 1개씩, 행 수 무제한 &nbsp;·&nbsp; <b>Pro $9</b> — 여러 표 통합문서(시트별) + 저장 프리셋</p>
+          <p class="skip-line"><span class="skip-x" aria-hidden="true">✕</span><b>이런 분은 사지 마세요</b> — 엑셀·구글 시트와 실시간 자동 연동이 필요하다면.</p>
           <div class="tool-cta">
             <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-tablesnap" target="_blank" rel="noopener">TableSnap Pro 구매 — $9</a>
             <a href="#limits-ko">한계 보기 ↓</a>
@@ -768,6 +855,7 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
             <li>Pro: 커스텀 키워드, 새로고침 후에도 가리기 유지</li>
           </ul>
           <p class="tier-line"><b>무료</b> — 클릭 가리기, 가리기 방식 3종, 이메일·전화 감지, PNG 캡처 &nbsp;·&nbsp; <b>Pro $9</b> — API 키·카드·IP·금액 감지, 커스텀 키워드, 새로고침 후 유지</p>
+          <p class="skip-line"><span class="skip-x" aria-hidden="true">✕</span><b>이런 분은 사지 마세요</b> — PDF 편집기 대용으로 찾고 있다면.</p>
           <div class="tool-cta">
             <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-blursafe" target="_blank" rel="noopener">BlurSafe Pro 구매 — $9</a>
             <a href="#limits-ko">한계 보기 ↓</a>
@@ -797,6 +885,7 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
             <li>완전 오프라인 — pdf.js·pdf-lib가 확장 안에 번들돼 있어 CDN·업로드·외부 요청이 없습니다</li>
           </ul>
           <p class="tier-line"><b>무료</b> — 합치기·이미지→PDF·분리 무제한, PDF 1개를 4가지 목표로 압축 &nbsp;·&nbsp; <b>Pro $9</b> — 일괄(10개), 목표 KB 직접 입력, CONFIDENTIAL 워터마크</p>
+          <p class="skip-line"><span class="skip-x" aria-hidden="true">✕</span><b>이런 분은 사지 마세요</b> — 스캔 PDF의 OCR이나 텍스트 추출이 필요하다면.</p>
           <div class="tool-cta">
             <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-localpdf" target="_blank" rel="noopener">LocalPDF Pro 구매 — $9</a>
             <a href="#limits-ko">한계 보기 ↓</a>
@@ -828,6 +917,7 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
             <li>한국어·영어 UI · 설정·프리셋 JSON 백업 · Chrome·Edge·Firefox 140+</li>
           </ul>
           <p class="tier-line"><b>무료</b> — 페이지 정리, 집어서 지우기+되돌리기+복원, 글꼴 조절, 인쇄 → PDF로 저장 무제한·워터마크 없음 &nbsp;·&nbsp; <b>Pro $9</b> — 클린 HTML·Markdown 다운로드, 사이트별 프리셋, 커스텀 인쇄 헤더/푸터</p>
+          <p class="skip-line"><span class="skip-x" aria-hidden="true">✕</span><b>이런 분은 사지 마세요</b> — 디자인 편집기가 필요하다면.</p>
           <div class="tool-cta">
             <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-localprint" target="_blank" rel="noopener">LocalPrint Pro 구매 — $9</a>
             <a href="#limits-ko">한계 보기 ↓</a>
@@ -883,6 +973,38 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
           <p class="tool-fine">결제 후 Gumroad에 표시되는 두 도구의 라이선스 키를 각 확장의 Settings에 붙여넣으면 됩니다.</p>
         </div>
       </article>
+    </div>
+  </section>
+
+  <section class="section" id="trust-ko" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>사기 전에, 사고 나서</h2>
+      </div>
+      <div class="grid grid-2">
+        <div class="card trust-card">
+          <h3>별점 남기기 전에, 먼저 메일 주세요</h3>
+          <p>문제가 있으면 별점을 남기기 전에 먼저 메일 주세요. 해결할 수 있으면 해결해 드리고, 안 되면 구매 후 7일 안에 조건부로 환불해 드립니다.</p>
+          <a class="btn" href="mailto:hjchoi199426@gmail.com?subject=AONF%20Local%20Tools%20Support">1분 만에 메일로 문의하기</a>
+          <p class="trust-fine">Gumroad 주문 번호와 화면 캡처를 함께 보내 주시면 더 빠르게 확인할 수 있습니다.</p>
+        </div>
+        <div class="card">
+          <h3>새 PC에서는 키를 어떻게 하나요?</h3>
+          <p>결제 때 받은 이메일 영수증과 Gumroad Library에 라이선스 키가 평생 보관됩니다. 새 PC에서도 같은 키를 한 번 붙여 넣으면 그대로 Pro입니다.</p>
+        </div>
+        <div class="card">
+          <h3>회사 노트북에서 써도 되나요?</h3>
+          <p><b>10초 체크:</b> 파일이나 페이지 내용은 브라우저 밖으로 나가지 않습니다. 외부 요청은 Pro 키를 등록할 때의 Gumroad 라이선스 확인뿐입니다(이후 최대 주 1회 재확인). Windows·Mac에서 Chrome·Edge·Firefox로 동작합니다. 회사 보안 규정은 먼저 확인해 보세요.</p>
+        </div>
+        <div class="card">
+          <h3>업데이트 기록</h3>
+          <ul class="changelog">
+            <li><b>2027-01-01 · v1.0.2</b> — 다섯 도구 모두에 일본어(日本語) UI 추가 (로컬 빌드 완료, 스토어 반영 대기)</li>
+            <li><b>2026-12-31 · v1.0.1</b> — 오프라인 Pro 유지 핫픽스(429/5xx 유예), 중립 MV3 배지, 5종 GIF 시연</li>
+            <li><b>2026-12-29 · v1.0.0</b> — 로컬 전용 MV3 첫 출시 (Chrome · Edge · Firefox)</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1127,6 +1249,19 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
     </div>
   </section>
 
+  <section class="find-section" id="find-ja" aria-labelledby="find-title-ja">
+    <div class="wrap">
+      <h2 class="find-title" id="find-title-ja">自分に合うツールを3秒で見つける</h2>
+      <div class="find-chips">
+        <a class="find-chip" href="#snipfill-ja">同じ入力の繰り返しが面倒 <span class="fc-arrow" aria-hidden="true">→</span> <b>SnipFill</b></a>
+        <a class="find-chip" href="#tablesnap-ja">ウェブの表を Excel に <span class="fc-arrow" aria-hidden="true">→</span> <b>TableSnap</b></a>
+        <a class="find-chip" href="#blursafe-ja">スクリーンショットの個人情報を隠す <span class="fc-arrow" aria-hidden="true">→</span> <b>BlurSafe</b></a>
+        <a class="find-chip" href="#localpdf-ja">PDF の結合・容量を減らす <span class="fc-arrow" aria-hidden="true">→</span> <b>LocalPDF</b></a>
+        <a class="find-chip" href="#localprint-ja">ウェブ記事をすっきり印刷 <span class="fc-arrow" aria-hidden="true">→</span> <b>LocalPrint</b></a>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="tools-ja">
     <div class="wrap">
       <div class="section-head">
@@ -1153,6 +1288,7 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
             <li>自分のプロフィールの JSON バックアップと復元</li>
           </ul>
           <p class="tier-line"><b>無料</b> — プロフィール2件 + スニペット無制限 &nbsp;·&nbsp; <b>Pro $9</b> — プロフィール無制限 + サイトごとの自動実行ルール</p>
+          <p class="skip-line"><span class="skip-x" aria-hidden="true">✕</span><b>こんな人にはおすすめしません</b> — クラウドでチーム共有したり、端末間でプロフィールを同期する必要がある場合。</p>
           <div class="tool-cta">
             <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-snipfill" target="_blank" rel="noopener">SnipFill Pro を購入 — $9</a>
             <a href="#limits-ja">限界を見る ↓</a>
@@ -1185,6 +1321,7 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
             <li>外部ライブラリなしの <code>.xlsx</code> · UTF-8 BOM 付き <code>.csv</code> · クリップボードへの TSV コピー</li>
           </ul>
           <p class="tier-line"><b>無料</b> — 一度に表1つ、行数無制限 &nbsp;·&nbsp; <b>Pro $9</b> — 複数の表を1つのワークブックに（表ごとに1シート）+ 保存プリセット</p>
+          <p class="skip-line"><span class="skip-x" aria-hidden="true">✕</span><b>こんな人にはおすすめしません</b> — Excel や Google スプレッドシートとのリアルタイム自動連携が必要な場合。</p>
           <div class="tool-cta">
             <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-tablesnap" target="_blank" rel="noopener">TableSnap Pro を購入 — $9</a>
             <a href="#limits-ja">限界を見る ↓</a>
@@ -1218,6 +1355,7 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
             <li>Pro：カスタムキーワード、ページを再読み込みしても隠した状態を維持</li>
           </ul>
           <p class="tier-line"><b>無料</b> — クリックで隠す、3つのスタイル、メール・電話番号の検出、PNG 撮影 &nbsp;·&nbsp; <b>Pro $9</b> — API キー・カード・IP・金額の検出、カスタムキーワード、再読み込み後も維持</p>
+          <p class="skip-line"><span class="skip-x" aria-hidden="true">✕</span><b>こんな人にはおすすめしません</b> — PDF エディターの代わりを探している場合。</p>
           <div class="tool-cta">
             <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-blursafe" target="_blank" rel="noopener">BlurSafe Pro を購入 — $9</a>
             <a href="#limits-ja">限界を見る ↓</a>
@@ -1247,6 +1385,7 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
             <li>完全オフライン — pdf.js と pdf-lib は拡張機能に同梱されており、CDN もアップロードも外部へのリクエストもありません</li>
           </ul>
           <p class="tier-line"><b>無料</b> — 結合、画像 → PDF、分割は無制限。PDF 1件を4つのプリセット目標に圧縮 &nbsp;·&nbsp; <b>Pro $9</b> — 一括（10ファイル）、KB 目標の直接入力、CONFIDENTIAL 透かし</p>
+          <p class="skip-line"><span class="skip-x" aria-hidden="true">✕</span><b>こんな人にはおすすめしません</b> — スキャン PDF の OCR やテキスト抽出が必要な場合。</p>
           <div class="tool-cta">
             <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-localpdf" target="_blank" rel="noopener">LocalPDF Pro を購入 — $9</a>
             <a href="#limits-ja">限界を見る ↓</a>
@@ -1278,6 +1417,7 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
             <li>拡張機能の画面は英語／韓国語 · 設定とプリセットの JSON バックアップ · Chrome、Edge、Firefox 140 以降</li>
           </ul>
           <p class="tier-line"><b>無料</b> — ページ整理、要素の選択と削除＋元に戻す＋復元、文字設定、印刷 → PDF として保存が無制限・透かしなし &nbsp;·&nbsp; <b>Pro $9</b> — きれいな HTML・Markdown のダウンロード、サイトごとのプリセット、印刷ヘッダー・フッターのカスタム</p>
+          <p class="skip-line"><span class="skip-x" aria-hidden="true">✕</span><b>こんな人にはおすすめしません</b> — デザインエディターが必要な場合。</p>
           <div class="tool-cta">
             <a class="btn" href="https://choimagic5.gumroad.com/l/aonf-localprint" target="_blank" rel="noopener">LocalPrint Pro を購入 — $9</a>
             <a href="#limits-ja">限界を見る ↓</a>
@@ -1333,6 +1473,38 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #bundle4,
           <p class="tool-fine">購入後、Gumroad に表示される2つのライセンスキーを、それぞれの拡張機能の Settings に貼り付けてください。</p>
         </div>
       </article>
+    </div>
+  </section>
+
+  <section class="section" id="trust-ja" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>買う前に、買ったあとに</h2>
+      </div>
+      <div class="grid grid-2">
+        <div class="card trust-card">
+          <h3>うまくいかないときは、まずメールを</h3>
+          <p>評価を書く前に、まずメールでご連絡ください。直せるものは直します。直せない場合は、購入から7日以内に条件付きで返金します。</p>
+          <a class="btn" href="mailto:hjchoi199426@gmail.com?subject=AONF%20Local%20Tools%20Support">メールで問い合わせる（1分）</a>
+          <p class="trust-fine">Gumroad の注文番号とスクリーンショットを添えていただくと、確認が早くなります。</p>
+        </div>
+        <div class="card">
+          <h3>新しい PC ではキーはどうする？</h3>
+          <p>購入時のメールレシートと Gumroad Library にライセンスキーがずっと保存されます。新しい PC でも、同じキーを一度貼り付けるだけで Pro のまま使えます。</p>
+        </div>
+        <div class="card">
+          <h3>会社のノート PC で使えますか？</h3>
+          <p><b>10秒チェック：</b>ファイルやページの内容が外部に送られることはありません。外部への通信は、Pro キーを登録するときの Gumroad ライセンス確認だけです（その後の再確認は最大で週1回）。Windows・Mac の Chrome・Edge・Firefox で動きます。会社のセキュリティ規定は一度ご確認ください。</p>
+        </div>
+        <div class="card">
+          <h3>更新履歴（Changelog）</h3>
+          <ul class="changelog">
+            <li><b>2027-01-01 · v1.0.2</b> — 5つのツールすべてに日本語 UI を追加（ローカルビルド完了、ストア反映は順次）</li>
+            <li><b>2026-12-31 · v1.0.1</b> — オフライン時の Pro 維持ホットフィックス（429/5xx 猶予）、中立の MV3 バッジ、5ツールの GIF デモ</li>
+            <li><b>2026-12-29 · v1.0.0</b> — ローカル完結の MV3 初回リリース（Chrome・Edge・Firefox）</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
