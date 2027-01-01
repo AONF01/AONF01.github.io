@@ -1,15 +1,15 @@
 # AONF Local Tools — aonf01.github.io
 
-Official home of **AONF Local Tools**: five small, local-first browser extensions for Chrome, Microsoft Edge and Firefox.
+Official home of **AONF Local Tools**: six small, local-first browser extensions for Chrome, Microsoft Edge and Firefox.
 
 > **No account. No server. No subscription. Pay once, keep the file.**
 
 - Official home: https://aonf01.github.io/
-- All five tools, demos, honest limits and FAQ: https://aonf01.github.io/tools/
+- All six tools, demos, honest limits and FAQ: https://aonf01.github.io/tools/
 - Store: https://choimagic5.gumroad.com/
 - X: https://x.com/AONF01
 
-## The five tools
+## The six tools
 
 | Tool | What it does | Free tier | Pro (one-time $9) |
 |---|---|---|---|
@@ -18,17 +18,18 @@ Official home of **AONF Local Tools**: five small, local-first browser extension
 | **AONF BlurSafe** | Hides emails, phones, cards, API keys and more on the page, then captures a clean PNG | Click-to-hide (blur, mosaic, black box), email + phone detection, PNG capture | API key / card / IP / money detection, custom keywords, redactions kept after reload |
 | **AONF LocalPDF** | Merges, splits, converts images to PDF and compresses PDFs offline (pdf.js + pdf-lib bundled) | Merge, images → PDF, split unlimited; compress one file to preset targets | Batch up to 10 files, custom KB target, CONFIDENTIAL watermark |
 | **AONF LocalPrint** | Strips ads, cookie banners, fixed headers, sidebars and popups, then saves a clean vector PDF with the browser's own Print → Save as PDF | Clean page, picker + undo + restore, typography, image toggle, print (no watermark), JSON backup | Clean HTML & Markdown download, per-site presets, custom print header/footer |
+| **AONF LocalImg** | Resizes, compresses and converts images (PNG · JPEG · WebP) on a canvas inside the browser, shows the real before → after size and strips EXIF/GPS (keeps your original if the result would be bigger) | One image at a time: resize, compress, convert, EXIF/GPS removal, before → after comparison, local download | Batch up to 20 images → one ZIP, target-KB auto-fit, size presets (blog · Instagram · shop), filename pattern + EXIF/GPS report |
 
 ## Pricing (USD, one-time)
 
-- **Single tool: $9** — [SnipFill](https://choimagic5.gumroad.com/l/aonf-snipfill) · [TableSnap](https://choimagic5.gumroad.com/l/aonf-tablesnap) · [BlurSafe](https://choimagic5.gumroad.com/l/aonf-blursafe) · [LocalPDF](https://choimagic5.gumroad.com/l/aonf-localpdf) · [LocalPrint](https://choimagic5.gumroad.com/l/aonf-localprint)
+- **Single tool: $9** — [SnipFill](https://choimagic5.gumroad.com/l/aonf-snipfill) · [TableSnap](https://choimagic5.gumroad.com/l/aonf-tablesnap) · [BlurSafe](https://choimagic5.gumroad.com/l/aonf-blursafe) · [LocalPDF](https://choimagic5.gumroad.com/l/aonf-localpdf) · [LocalPrint](https://choimagic5.gumroad.com/l/aonf-localprint) · [LocalImg](https://choimagic5.gumroad.com/l/aonf-localimg)
 - **2-Pack: $15** — SnipFill + TableSnap · https://choimagic5.gumroad.com/l/aonf-2pack-bundle
 - **4-Pack: $24** — SnipFill, TableSnap, BlurSafe and LocalPDF (save $12 vs. $36) · https://choimagic5.gumroad.com/l/aonf-4pack-bundle
-- **6-Pack (01–06): $33 (coming soon)**
+- **6-Pack Bundle (01–06): $33** — all six Pro tools (save $21 vs. $54 · 39% off) · https://choimagic5.gumroad.com/l/aonf-6pack-bundle
 
 Every tool has a free tier. v1.x updates are included. Refunds: within 7 days of purchase if the tool does not work as described (email with your Gumroad order ID).
 
-## Where each tool is listed (as of 2026-12-31)
+## Where each tool is listed (as of 2027-01-01)
 
 | Tool | Chrome Web Store | Microsoft Edge Add-ons | Firefox Add-ons |
 |---|---|---|---|
@@ -37,8 +38,11 @@ Every tool has a free tier. v1.x updates are included. Refunds: within 7 days of
 | AONF BlurSafe | draft (listing limit 2/2) | in review | in review |
 | AONF LocalPDF | draft (listing limit 2/2) | [Install free](https://microsoftedge.microsoft.com/addons/detail/eofmfldegjmnlhmjmimlnmedmnicncdd) | in review |
 | AONF LocalPrint | draft (listing limit 2/2) | [Install free](https://microsoftedge.microsoft.com/addons/detail/kgfhfjkjnmjmmopkleokcgmnbiopdfpo) | in review |
+| AONF LocalImg | upcoming (not submitted yet) | upcoming | upcoming |
 
-Free installs are through Chrome Web Store / Microsoft Edge Add-ons for the listings that are live (linked in the table above). The other listings are in store review — a direct install button will appear on https://aonf01.github.io/tools/ once approved. No free manual ZIP link is hosted on the site yet.
+Free installs are through Chrome Web Store / Microsoft Edge Add-ons for the listings that are live (linked in the table above). The other listings are in store review — a direct install button will appear on https://aonf01.github.io/tools/ once approved. No free manual ZIP link is hosted on the site yet. LocalImg is on sale now on Gumroad ($9); its Chrome, Edge and Firefox store listings are upcoming (not submitted yet).
+
+The five v1.0.x tools (SnipFill, TableSnap, BlurSafe, LocalPDF, LocalPrint) have a Japanese (日本語) UI added in a local v1.0.2 build; store rollout is queued. LocalImg v1.0.0 ships with EN · 한국어 · 日本語 from day one.
 
 ## Articles
 
@@ -51,7 +55,7 @@ Free installs are through Chrome Web Store / Microsoft Edge Add-ons for the list
 
 - No analytics, no ads, no remote code, no CDN inside any extension.
 - Profiles, settings and files stay on your device (`chrome.storage.local` and your Downloads folder).
-- The only network request is the Gumroad license check when you activate Pro (re-checked at most once a week). LocalPrint's Free mode makes no network requests at all.
+- The only network request is the Gumroad license check when you activate Pro (re-checked at most once a week). LocalPrint Free and LocalImg Free make no network requests at all.
 - This root home page and `/tools/` load no ad scripts, no analytics and no cookies.
 
 ## What is in this repository
@@ -59,7 +63,7 @@ Free installs are through Chrome Web Store / Microsoft Edge Add-ons for the list
 This repository is the GitHub Pages site:
 
 - `index.html` — the ads-free AONF Local Tools official home (EN)
-- `tools/` — all five tools with demos, honest limits, FAQ and store links
+- `tools/` — all six tools with demos, honest limits, FAQ and store links
 - `ko/`, `en/`, `ja/` — free salary, tax and finance calculators and guides (separate content; these pages may show Google AdSense ads)
 - `assets/`, `sitemap.xml`, `robots.txt`, `404.html`
 
