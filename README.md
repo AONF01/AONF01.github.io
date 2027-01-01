@@ -38,9 +38,11 @@ Every tool has a free tier. v1.x updates are included. Refunds: within 7 days of
 | AONF BlurSafe | draft (listing limit 2/2) | in review | in review |
 | AONF LocalPDF | draft (listing limit 2/2) | [Install free](https://microsoftedge.microsoft.com/addons/detail/eofmfldegjmnlhmjmimlnmedmnicncdd) | in review |
 | AONF LocalPrint | draft (listing limit 2/2) | [Install free](https://microsoftedge.microsoft.com/addons/detail/kgfhfjkjnmjmmopkleokcgmnbiopdfpo) | in review |
-| AONF LocalImg | upcoming (not submitted yet) | upcoming | upcoming |
+| AONF LocalImg | draft (listing limit 2/2) | in review (v1.0.0) | awaiting review (v1.0.0) |
 
-Free installs are through Chrome Web Store / Microsoft Edge Add-ons for the listings that are live (linked in the table above). The other listings are in store review — a direct install button will appear on https://aonf01.github.io/tools/ once approved. No free manual ZIP link is hosted on the site yet. LocalImg is on sale now on Gumroad ($9); its Chrome, Edge and Firefox store listings are upcoming (not submitted yet).
+Free installs are through Chrome Web Store / Microsoft Edge Add-ons for the listings that are live (linked in the table above). The other listings are in store review — a direct install button will appear on https://aonf01.github.io/tools/ once approved. No free manual ZIP link is hosted on the site yet. LocalImg is on sale now on Gumroad ($9); its Microsoft Edge Add-ons (Product ID `66036e56-ec07-4ac4-adb0-72a5b4db3944`) and Firefox Add-ons (`aonf-localimg`) v1.0.0 listings are in review, and its Chrome Web Store listing (item `ejbnjpdkdljebpgakljegodbmkdhpgdh`) is a complete draft held by the account's 2/2 published-listing limit.
+
+The demo GIFs under `/tools/demo/` are six short silent clips (3.6–4.8 s, neutral `LOCAL EXTENSION · MV3` badge): SnipFill, TableSnap, BlurSafe, LocalPDF, LocalPrint and LocalImg (`localimg-demo.gif`, 800×500, 4.4 s, 55 frames, 0.78 MiB — cover → real popup).
 
 The five v1.0.x tools (SnipFill, TableSnap, BlurSafe, LocalPDF, LocalPrint) have a Japanese (日本語) UI added in a local v1.0.2 build; store rollout is queued. LocalImg v1.0.0 ships with EN · 한국어 · 日本語 from day one.
 
