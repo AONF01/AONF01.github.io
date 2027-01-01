@@ -40,6 +40,13 @@ Every tool has a free tier. v1.x updates are included. Refunds: within 7 days of
 
 Free installs are through Chrome Web Store / Microsoft Edge Add-ons for the listings that are live (linked in the table above). The other listings are in store review — a direct install button will appear on https://aonf01.github.io/tools/ once approved. No free manual ZIP link is hosted on the site yet.
 
+## Articles
+
+- EN — DEV.to: https://dev.to/aonf01/i-built-4-small-chrome-extensions-that-run-100-locally-no-accounts-no-servers-no-subscriptions-2o3d
+- EN — Medium: https://medium.com/@hjchoi199426/9-once-vs-720-over-3-years-five-browser-tools-that-dont-upload-your-files-7bdc5ffd4ff4
+- 日本語 — Qiita: https://qiita.com/aonf01/items/ccb282f5c73e8583c42c
+- 日本語 — Zenn: https://zenn.dev/aonf01/articles/c516c79a35a37d
+
 ## Privacy
 
 - No analytics, no ads, no remote code, no CDN inside any extension.
