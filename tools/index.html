@@ -152,7 +152,7 @@ section[id], #snipfill, #tablesnap, #blursafe, #localpdf, #localprint, #localimg
 .pc-refund { margin: 9px 0 0; font-size: .82rem; line-height: 1.5; color: var(--ink-soft); text-align: center; }
 .pc-refund a { color: var(--brand-dark); font-weight: 700; text-decoration: underline; }
 .pg-intro { margin: 0 0 16px; max-width: 70ch; font-size: .95rem; color: var(--muted); }
-.pg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.pg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
 .pg-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); min-width: 0; }
 .pg-card--wide { grid-column: 1 / -1; }
 .pg-card h3 { margin: 8px 0 6px; font-size: 1.1rem; }
@@ -166,6 +166,8 @@ table.pg-table th:first-child, table.pg-table td:first-child { text-align: left;
 table.pg-table thead th { background: var(--surface-2); font-size: .78rem; text-transform: none; letter-spacing: 0; color: var(--muted); font-weight: 800; border-bottom: 1px solid var(--line-strong); vertical-align: middle; }
 table.pg-table thead tr:first-child th[colspan] { text-align: center; }
 table.pg-table tbody tr:last-child td { border-bottom: 0; }
+table.pg-table th.l, table.pg-table td.l { text-align: left; }
+table.pg-table th.c, table.pg-table td.c { text-align: center; }
 table.pg-table td.date { vertical-align: middle; font-weight: 700; color: var(--ink); }
 table.pg-table td.neg { color: var(--danger); font-weight: 700; }
 table.pg-table td.pos { color: var(--brand-dark); font-weight: 700; }
@@ -608,37 +610,37 @@ table.pg-table td.pos { color: var(--brand-dark); font-weight: 700; }
               <thead>
                 <tr>
                   <th scope="col" rowspan="2">Order date</th>
-                  <th scope="col" rowspan="2">Customer</th>
-                  <th scope="col" rowspan="2">Phone</th>
+                  <th scope="col" rowspan="2" class="l">Customer</th>
+                  <th scope="col" rowspan="2" class="l">Phone</th>
                   <th scope="colgroup" colspan="2">Payment</th>
                   <th scope="col" rowspan="2">Change</th>
                 </tr>
                 <tr>
-                  <th scope="col">Currency</th>
+                  <th scope="col" class="c">Currency</th>
                   <th scope="col">Amount</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td class="date" rowspan="2">2027-01-02</td>
-                  <td>Hong Gil-dong (sample)</td>
-                  <td>010-0000-0000</td>
-                  <td>KRW</td>
+                  <td class="l">Hong Gil-dong (sample)</td>
+                  <td class="l">010-0000-0000</td>
+                  <td class="c">KRW</td>
                   <td>₩125,000</td>
                   <td class="neg">-3.2%</td>
                 </tr>
                 <tr>
-                  <td>Alex Doe (sample)</td>
-                  <td>010-0000-0001</td>
-                  <td>USD</td>
+                  <td class="l">Alex Doe (sample)</td>
+                  <td class="l">010-0000-0001</td>
+                  <td class="c">USD</td>
                   <td>$1,240.50</td>
                   <td class="pos">+1.8%</td>
                 </tr>
                 <tr>
                   <td class="date">2027-01-01</td>
-                  <td>Sample Trading Co.</td>
-                  <td>02-000-0000</td>
-                  <td>KRW</td>
+                  <td class="l">Sample Trading Co.</td>
+                  <td class="l">02-000-0000</td>
+                  <td class="c">KRW</td>
                   <td>₩48,000</td>
                   <td>0.0%</td>
                 </tr>
@@ -1285,37 +1287,37 @@ table.pg-table td.pos { color: var(--brand-dark); font-weight: 700; }
               <thead>
                 <tr>
                   <th scope="col" rowspan="2">주문일</th>
-                  <th scope="col" rowspan="2">고객</th>
-                  <th scope="col" rowspan="2">연락처</th>
+                  <th scope="col" rowspan="2" class="l">고객</th>
+                  <th scope="col" rowspan="2" class="l">연락처</th>
                   <th scope="colgroup" colspan="2">결제</th>
                   <th scope="col" rowspan="2">변동률</th>
                 </tr>
                 <tr>
-                  <th scope="col">통화</th>
+                  <th scope="col" class="c">통화</th>
                   <th scope="col">금액</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td class="date" rowspan="2">2027-01-02</td>
-                  <td>홍길동 (샘플)</td>
-                  <td>010-0000-0000</td>
-                  <td>KRW</td>
+                  <td class="l">홍길동 (샘플)</td>
+                  <td class="l">010-0000-0000</td>
+                  <td class="c">KRW</td>
                   <td>₩125,000</td>
                   <td class="neg">-3.2%</td>
                 </tr>
                 <tr>
-                  <td>Alex Doe (샘플)</td>
-                  <td>010-0000-0001</td>
-                  <td>USD</td>
+                  <td class="l">Alex Doe (샘플)</td>
+                  <td class="l">010-0000-0001</td>
+                  <td class="c">USD</td>
                   <td>$1,240.50</td>
                   <td class="pos">+1.8%</td>
                 </tr>
                 <tr>
                   <td class="date">2027-01-01</td>
-                  <td>샘플상사</td>
-                  <td>02-000-0000</td>
-                  <td>KRW</td>
+                  <td class="l">샘플상사</td>
+                  <td class="l">02-000-0000</td>
+                  <td class="c">KRW</td>
                   <td>₩48,000</td>
                   <td>0.0%</td>
                 </tr>
@@ -1965,37 +1967,37 @@ table.pg-table td.pos { color: var(--brand-dark); font-weight: 700; }
               <thead>
                 <tr>
                   <th scope="col" rowspan="2">注文日</th>
-                  <th scope="col" rowspan="2">お客様</th>
-                  <th scope="col" rowspan="2">電話番号</th>
+                  <th scope="col" rowspan="2" class="l">お客様</th>
+                  <th scope="col" rowspan="2" class="l">電話番号</th>
                   <th scope="colgroup" colspan="2">決済</th>
                   <th scope="col" rowspan="2">前日比</th>
                 </tr>
                 <tr>
-                  <th scope="col">通貨</th>
+                  <th scope="col" class="c">通貨</th>
                   <th scope="col">金額</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td class="date" rowspan="2">2027-01-02</td>
-                  <td>ホン・ギルドン（サンプル）</td>
-                  <td>010-0000-0000</td>
-                  <td>KRW</td>
+                  <td class="l">ホン・ギルドン（サンプル）</td>
+                  <td class="l">010-0000-0000</td>
+                  <td class="c">KRW</td>
                   <td>₩125,000</td>
                   <td class="neg">-3.2%</td>
                 </tr>
                 <tr>
-                  <td>Alex Doe（サンプル）</td>
-                  <td>010-0000-0001</td>
-                  <td>USD</td>
+                  <td class="l">Alex Doe（サンプル）</td>
+                  <td class="l">010-0000-0001</td>
+                  <td class="c">USD</td>
                   <td>$1,240.50</td>
                   <td class="pos">+1.8%</td>
                 </tr>
                 <tr>
                   <td class="date">2027-01-01</td>
-                  <td>サンプル商会</td>
-                  <td>02-000-0000</td>
-                  <td>KRW</td>
+                  <td class="l">サンプル商会</td>
+                  <td class="l">02-000-0000</td>
+                  <td class="c">KRW</td>
                   <td>₩48,000</td>
                   <td>0.0%</td>
                 </tr>
