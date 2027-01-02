@@ -44,7 +44,7 @@ Free installs are through Chrome Web Store / Microsoft Edge Add-ons for the list
 
 The demo GIFs under `/tools/demo/` are six short silent clips (3.6–4.8 s, neutral `LOCAL EXTENSION · MV3` badge): SnipFill, TableSnap, BlurSafe, LocalPDF, LocalPrint and LocalImg (`localimg-demo.gif`, 800×500, 4.4 s, 55 frames, 0.78 MiB — cover → real popup).
 
-The five v1.0.x tools (SnipFill, TableSnap, BlurSafe, LocalPDF, LocalPrint) got a Japanese (日本語) UI in v1.0.2 — as of 2027-01-01 the ZIP delivered on Gumroad is v1.0.2. Store builds are still v1.0.0–v1.0.1 (English · 한국어 UI) and will roll to v1.0.2 as each store approves the update. LocalImg v1.0.0 ships with EN · 한국어 · 日本語 from day one.
+The five v1.0.x tools (SnipFill, TableSnap, BlurSafe, LocalPDF, LocalPrint) got a Japanese (日本語) UI in v1.0.2. As of 2027-01-02, 01–03 (SnipFill, TableSnap, BlurSafe) are now v1.0.3 (security patch, 907 PASS) on Gumroad; 04–05 are v1.0.2; 06 LocalImg is v1.0.0. Store builds stay v1.0.0–v1.0.1 until current reviews finish. LocalImg v1.0.0 ships with EN · 한국어 · 日本語 from day one.
 
 ## Articles
 
